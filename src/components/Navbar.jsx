@@ -22,10 +22,8 @@ function Navbar() {
   const navLinks = [
     { to: "/", label: "Home" },
     { to: "/about", label: "About" },
-    { to: "/skills", label: "Skills" },
-    { to: "/experience", label: "Experience" },
-    { to: "/projects", label: "Projects" },
-    { to: "/devtools", label: "DevTools" },
+    { to: "/services", label: "Services" },
+    { to: "/portfolio", label: "Portfolio" },
     { to: "/contact", label: "Contact" },
   ];
 

@@ -4,11 +4,11 @@ import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
 import About from './pages/About';
-import Skills from './pages/Skills';
-import Experience from './pages/Experience';
-import Projects from './pages/Projects';
-import DevTools from './pages/DevTools';
+import Services from './pages/Services';
+import Portfolio from './pages/Portfolio';
 import Contact from './pages/Contact';
+// Import other pages as needed
+
 
 function App() {
   return (
@@ -17,10 +17,8 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
-        <Route path="/skills" element={<Skills />} />
-        <Route path="/experience" element={<Experience />} />
-        <Route path="/projects" element={<Projects />} />
-        <Route path="/devtools" element={<DevTools />} />
+        <Route path="/services" element={<Services />} />
+        <Route path="/porfolio" element={<Portfolio />} />
         <Route path="/contact" element={<Contact />} />
       </Routes>
     </div>
