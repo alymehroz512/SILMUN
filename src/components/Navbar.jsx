@@ -3,8 +3,9 @@ import { Link, useLocation } from "react-router-dom";
 import { useSpring, animated as Animated } from "@react-spring/web";
 import { Navbar as BSNavbar, Nav, Container } from "react-bootstrap";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
-import { FaWhatsapp, FaGithub, FaLinkedin } from "react-icons/fa";
+import { FaWhatsapp, FaLinkedin, FaEnvelope } from "react-icons/fa";
 import "./Navbar.css";
+import SilmunLogo from "../assets/LogoImage.svg"; // Adjust the path to your logo image
 
 function Navbar() {
   const [expanded, setExpanded] = useState(false);
@@ -13,7 +14,7 @@ function Navbar() {
   const animation = useSpring({
     from: { opacity: 0 },
     to: { opacity: 1 },
-    config: { duration: 300 }, // Shortened duration for quick appearance
+    config: { duration: 300 },
   });
 
   const handleToggle = () => setExpanded((prev) => !prev);
@@ -33,16 +34,12 @@ function Navbar() {
         expand="lg"
         expanded={expanded}
         onToggle={handleToggle}
-        className="custom-navbar fixed-top"
+        className="custom-navbar fixed-top mt-3"
       >
         <Container className="navbar-container">
-          {/* Left: Brand */}
-          <BSNavbar.Brand
-            as={Link}
-            to="/"
-            className="navbar-brand-text sticky-top"
-          >
-            DevFolio
+          {/* Left: Logo */}
+          <BSNavbar.Brand as={Link} to="/" className="navbar-brand-logo">
+            <img src={SilmunLogo} alt="Logo" className="navbar-logo" />
           </BSNavbar.Brand>
 
           {/* Toggler Icon */}
@@ -82,20 +79,20 @@ function Navbar() {
                   <FaWhatsapp />
                 </a>
                 <a
-                  href="https://github.com/yourusername"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="icon-link"
-                >
-                  <FaGithub />
-                </a>
-                <a
                   href="https://linkedin.com/in/yourusername"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="icon-link"
                 >
                   <FaLinkedin />
+                </a>
+                <a
+                  href="mailto:your.email@example.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="icon-link"
+                >
+                  <FaEnvelope />
                 </a>
               </div>
             </Nav>
@@ -119,12 +116,12 @@ function Navbar() {
                 <FaLinkedin />
               </a>
               <a
-                href="https://github.com/alymehroz512?tab=overview&from=2024-08-01&to=2024-08-04"
+                href="mailto:your.email@example.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="icon-link"
               >
-                <FaGithub />
+                <FaEnvelope />
               </a>
             </div>
           </BSNavbar.Collapse>

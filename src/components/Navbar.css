@@ -1,25 +1,26 @@
 @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap');
 
 .custom-navbar {
-  background-color: #BDB5D5 !important;
+  /* background-color: #000 !important; */
   font-family: 'Quicksand';
   padding: 0.75rem 1rem;
-  border-bottom: 5px solid #4c3b6e;
-    /* These make the fixed navbar behave cleanly */
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   z-index: 999;
-
-  backdrop-filter: blur(8px); /* optional glassmorphism effect */
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15); /* subtle shadow */
+  /* backdrop-filter: blur(20px); */
+  /* box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15); */
 }
 
-.navbar-brand-text {
-  color: white !important;
-  font-weight: 600;
-  font-size: 1.5rem;
+.navbar-brand-logo {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-logo {
+  height: 40px; /* Adjust as needed */
+  width: auto;
 }
 
 .navbar-container {
@@ -44,35 +45,31 @@
   padding: 6px 14px;
   border-radius: 0px;
   position: relative;
-  transition: all 0.5s ease-in-out; /* Increased duration for smoother effect */
-  transform: translateY(0);
-  overflow: hidden;
-  z-index: 1;
+  transition: color 0.3s ease;
+  display: inline-block; /* Ensure the link width matches the text content */
 }
 
-.nav-center .nav-link::before {
+.nav-center .nav-link::after {
   content: '';
   position: absolute;
-  left: 0;
-  top: 0;
-  height: 100%;
+  bottom: 0;
+  left: 50%;
   width: 0;
-  background-color: rgba(255, 255, 255, 0.2);
-  transition: width 0.5s ease-in-out; /* Increased duration for smoother effect */
-  z-index: -1;
+  height: 2px;
+  background-color: #07FBFF; /* Turquoise (ferozi) color */
+  transition: width 0.3s ease, left 0.3s ease;
+  transform-origin: center;
 }
 
-.nav-center .nav-link:hover::before,
-.nav-center .nav-link.active-link::before {
-  width: 100%;
+.nav-center .nav-link:hover::after,
+.nav-center .nav-link.active-link::after {
+  width: calc(100% - 28px); /* Subtract padding (14px * 2) to match text width */
+  left: 14px; /* Adjust for padding to center the border under the text */
 }
 
 .nav-center .nav-link:hover,
 .nav-center .nav-link.active-link {
-  color: #4c3b6e !important;
-  border-left: 2px solid white;
-  border-right: 2px solid white;
-  transform: translateY(-2px); /* Subtle lift effect for smoothness */
+  color: white !important;
 }
 
 .custom-toggler {
@@ -97,12 +94,12 @@
 .icon-link {
   color: white;
   font-size: 1.25rem;
-  transition: color 0.3s ease;
+  transition: transform 0.3s ease;
 }
 
 .icon-link:hover {
-  color: #4c3b6e;
-  transform: translateY(-1px);
+  color: white;
+  transform: translateY(-3px); /* Lift effect on hover */
 }
 
 /* For Desktop */
@@ -120,7 +117,7 @@
     margin-top: 1rem;
   }
 
-  .navbar-brand-text {
+  .navbar-brand-logo {
     margin-left: 1rem;
   }
 
