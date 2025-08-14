@@ -34,7 +34,7 @@ function Navbar() {
         expand="lg"
         expanded={expanded}
         onToggle={handleToggle}
-        className="custom-navbar fixed-top mt-3"
+        className="custom-navbar fixed-top"
       >
         <Container className="navbar-container">
           {/* Left: Logo */}

@@ -1,35 +1,13 @@
-import React, { useCallback, useState, useEffect } from "react";
+import React, { useCallback } from "react";
 import { Link } from "react-router-dom";
 import { useSpring, animated as Animated } from "react-spring";
 import { FiMail } from "react-icons/fi";
-import { TypeAnimation } from "react-type-animation";
+import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 import Particles from "react-tsparticles";
 import { loadSlim } from "tsparticles-slim";
 import "../styles/Home.css";
 
 function Home() {
-  const [isSmallScreen, setIsSmallScreen] = useState(false);
-
-  // Check screen size on mount and resize
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(max-width: 320px)");
-
-    // Set initial state
-    setIsSmallScreen(mediaQuery.matches);
-
-    // Handle resize
-    const handleResize = (e) => {
-      setIsSmallScreen(e.matches);
-    };
-
-    mediaQuery.addEventListener("change", handleResize);
-
-    // Cleanup listener on unmount
-    return () => {
-      mediaQuery.removeEventListener("change", handleResize);
-    };
-  }, []);
-
   const fadeIn = useSpring({
     from: { opacity: 0, transform: "translateY(20px)" },
     to: { opacity: 1, transform: "translateY(0)" },
@@ -88,31 +66,15 @@ function Home() {
         className="particles-bg"
       />
 
-      <Animated.div style={fadeIn} className="container-fluid home-container mt-5">
+      <Animated.div
+        style={fadeIn}
+        className="container-fluid home-container mt-5"
+      >
         <div className="row align-items-center">
-          <div className="col-12 home-left">
+          <div className="col-12 col-md-8 home-left order-2 order-lg-1">
             <h1 className="home-heading">
-              {isSmallScreen ? (
-                <span>
-                  <span className="heading-part1">Transforming Ideas</span>
-                  <span className="heading-part2"> into Powerful Websites</span>
-                </span>
-              ) : (
-                <TypeAnimation
-                  sequence={[
-                    "Transforming Ideas into Powerful Websites",
-                    2000,
-                    "",
-                    500,
-                  ]}
-                  speed={50}
-                  wrapper="span"
-                  cursor={true}
-                  repeat={Infinity}
-                  preRenderFirstString={true}
-                  className="type-animation-wrapper"
-                />
-              )}
+              <span className="heading-part1">Transforming Ideas</span>
+              <span className="heading-part2"> into Powerful Websites</span>
             </h1>
 
             <p className="home-description">
@@ -124,10 +86,17 @@ function Home() {
 
             <div className="home-buttons">
               <Link to="/contact" className="btn-primary">
-                <FiMail style={{ marginRight: "8px" }} />
+                <FiMail style={{ marginRight: "8px", marginTop: "-2.5px" }} />
                 Contact Us
               </Link>
             </div>
+          </div>
+          <div className="col-12 col-md-4 home-right order-1 order-md-2">
+            <DotLottieReact
+              src="https://lottie.host/cb5a572c-d479-4639-af72-c06fd4241191/QX01o2DOau.lottie"
+              loop
+              autoplay
+            />
           </div>
         </div>
       </Animated.div>
