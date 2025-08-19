@@ -109,7 +109,7 @@ html, body { overflow-x: hidden; }
   box-shadow: var(--shadow-soft);
   border-radius: 30px;
   padding: 1.75rem;
-  margin-top: 1.5rem;
+  margin-top: 5rem;
 }
 
 .first__split { margin-top: 0.25rem; margin-bottom: 1.25rem; }
@@ -253,8 +253,7 @@ html, body { overflow-x: hidden; }
 @media (max-width: 575px) {
   .recruitment-card { gap: 12px; border-radius: 16px; }
   .recruitment-card__icon { width: 56px; height: 56px; min-width: 56px; border-radius: 12px; }
-  .re
-cruitment-card__icon img { width: 32px; height: 32px; }
+  .recruitment-card__icon img { width: 32px; height: 32px; }
 }
 
 /* ==========================================================

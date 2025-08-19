@@ -22,14 +22,14 @@ import FirstSectionCardImg2 from "../assets/home/FirstSectionCardImg2.svg";
 import FirstSectionCardImg3 from "../assets/home/FirstSectionCardImg3.svg";
 
 // Local images for the industries carousel
-import CarouselImage1 from "../assets/home/CarouselImage1.svg";
-import CarouselImage2 from "../assets/home/CarouselImage2.svg";
-import CarouselImage3 from "../assets/home/CarouselImage3.svg";
-import CarouselImage4 from "../assets/home/CarouselImage4.svg";
-import CarouselImage5 from "../assets/home/CarouselImage1.svg";
-import CarouselImage6 from "../assets/home/CarouselImage2.svg";
-import CarouselImage7 from "../assets/home/CarouselImage3.svg";
-import CarouselImage8 from "../assets/home/CarouselImage4.svg";
+import CarouselImage1 from "../assets/home/CarouselImage1.png";
+import CarouselImage2 from "../assets/home/CarouselImage2.png";
+import CarouselImage3 from "../assets/home/CarouselImage3.png";
+import CarouselImage4 from "../assets/home/CarouselImage4.png";
+import CarouselImage5 from "../assets/home/CarouselImage1.png";
+import CarouselImage6 from "../assets/home/CarouselImage2.png";
+import CarouselImage7 from "../assets/home/CarouselImage3.png";
+import CarouselImage8 from "../assets/home/CarouselImage4.png";
 
 // Recruitment Solutions icons (SVGs)
 import RS1 from "../assets/home/RS1.svg";
@@ -60,24 +60,84 @@ function Home() {
 
   // What We Do (cards data)
   const services = [
-    { title: "WEB DEVELOPMENT", img: WebDev, alt: "Web development illustration" },
-    { title: "MOBILE APP DEVELOPMENT", img: MobileDev, alt: "Mobile app development illustration" },
-    { title: "GAME DEVELOPMENT", img: GameDev, alt: "Game development illustration" },
+    {
+      title: "WEB DEVELOPMENT",
+      img: WebDev,
+      alt: "Web development illustration",
+    },
+    {
+      title: "MOBILE APP DEVELOPMENT",
+      img: MobileDev,
+      alt: "Mobile app development illustration",
+    },
+    {
+      title: "GAME DEVELOPMENT",
+      img: GameDev,
+      alt: "Game development illustration",
+    },
     { title: "UI UX DESIGN", img: UIUXDev, alt: "UI/UX design illustration" },
-    { title: "DEVOPS DEVELOPMENT", img: DevOps, alt: "DevOps development illustration" },
-    { title: "SOFTWARE QUALITY ASSURANCE", img: SQADev, alt: "Software quality assurance illustration" },
+    {
+      title: "DEVOPS DEVELOPMENT",
+      img: DevOps,
+      alt: "DevOps development illustration",
+    },
+    {
+      title: "SOFTWARE QUALITY ASSURANCE",
+      img: SQADev,
+      alt: "Software quality assurance illustration",
+    },
   ];
 
-  // Industries data
+  // Industries data with unique titles and descriptions
   const industries = [
-    { name: "Healthcare", image: CarouselImage1 },
-    { name: "FinTech & Banking", image: CarouselImage2 },
-    { name: "E-Commerce & Retail", image: CarouselImage3 },
-    { name: "EdTech & E-learning", image: CarouselImage4 },
-    { name: "E-commerce", image: CarouselImage5 },
-    { name: "Education", image: CarouselImage6 },
-    { name: "Automotive", image: CarouselImage7 },
-    { name: "Media", image: CarouselImage8 },
+    {
+      name: "Healthcare Services",
+      image: CarouselImage1,
+      description:
+        "Providing innovative solutions to enhance patient care, streamline operations, and improve overall healthcare outcomes across the industry.",
+    },
+    {
+      name: "FinTech & Banking",
+      image: CarouselImage2,
+      description:
+        "Offering advanced technology solutions that improve security, efficiency, and customer experience in the financial and banking sectors.",
+    },
+    {
+      name: "E-Commerce & Retail",
+      image: CarouselImage3,
+      description:
+        "Delivering end-to-end e-commerce solutions, from custom storefronts to secure payment systems, for a seamless online shopping experience.",
+    },
+    {
+      name: "Edu. Techs & E-learning",
+      image: CarouselImage4,
+      description:
+        "Creating scalable, technology-driven platforms that enhance learning engagement, accessibility, and educational outcomes across all sectors.",
+    },
+    {
+      name: "Logistics & Supply Chain",
+      image: CarouselImage5,
+      description:
+        "Streamlining logistics and supply chain operations with technology-driven solutions for improved efficiency, visibility, and performance.",
+    },
+    {
+      name: "CRM Services",
+      image: CarouselImage6,
+      description:
+        "Offering CRM solutions with Salesforce and ServiceNow to automate workflows, optimize customer relationships, and drive business efficiency.",
+    },
+    {
+      name: "Startups & SMBs",
+      image: CarouselImage7,
+      description:
+        "Providing scalable solutions, strategic planning, and technology to foster the growth and long-term success of startups and SMBs.",
+    },
+    {
+      name: "AI Driven Solutions",
+      image: CarouselImage8,
+      description:
+        "Leveraging AI technology to optimize business operations with data-driven insights, automation, and intelligent decision-making for growth.",
+    },
   ];
 
   // Embla Carousel hook
@@ -121,13 +181,26 @@ function Home() {
             background: { color: { value: "transparent" } },
             fpsLimit: 60,
             interactivity: {
-              events: { onHover: { enable: true, mode: "repulse" }, resize: true },
+              events: {
+                onHover: { enable: true, mode: "repulse" },
+                resize: true,
+              },
               modes: { repulse: { distance: 100, duration: 0.4 } },
             },
             particles: {
               color: { value: "#07FBFF" },
-              links: { color: "#07FBFF", distance: 150, enable: true, opacity: 0.5, width: 1 },
-              move: { enable: true, speed: 1.5, outModes: { default: "bounce" } },
+              links: {
+                color: "#07FBFF",
+                distance: 150,
+                enable: true,
+                opacity: 0.5,
+                width: 1,
+              },
+              move: {
+                enable: true,
+                speed: 1.5,
+                outModes: { default: "bounce" },
+              },
               number: { value: 50, density: { enable: true, area: 800 } },
               opacity: { value: 0.5 },
               shape: { type: "circle" },
@@ -154,21 +227,31 @@ function Home() {
                 </span>
               </h1>
               <p className="hero__subtitle">
-                We deliver specialized talent across diverse technology
-                domains, helping organizations build the teams that turn vision
-                into reality.
+                We deliver specialized talent across diverse technology domains,
+                helping organizations build the teams that turn vision into
+                reality.
               </p>
               <div className="hero__keywords d-flex align-items-center gap-2 flex-wrap flex-lg-nowrap">
-                <span className="hero__badge" style={{ marginTop: "-3px" }}>INNOVATIVE</span>
+                <span className="hero__badge" style={{ marginTop: "-3px" }}>
+                  INNOVATIVE
+                </span>
                 <div className="vr hero__vr d-none d-sm-inline-block"></div>
-                <span className="hero__badge" style={{ marginTop: "-3px" }}>RELIABLE</span>
+                <span className="hero__badge" style={{ marginTop: "-3px" }}>
+                  RELIABLE
+                </span>
                 <div className="vr hero__vr d-none d-sm-inline-block"></div>
-                <span className="hero__badge" style={{ marginTop: "-3px" }}>EFFICIENT</span>
+                <span className="hero__badge" style={{ marginTop: "-3px" }}>
+                  EFFICIENT
+                </span>
                 <div className="vr hero__vr d-none d-sm-inline-block"></div>
-                <span className="hero__badge" style={{ marginTop: "-3px" }}>COST EFFECTIVE</span>
+                <span className="hero__badge" style={{ marginTop: "-3px" }}>
+                  COST EFFECTIVE
+                </span>
               </div>
               <div className="hero__actions">
-                <Link to="/contact" className="btn btn--outline">Contact Us</Link>
+                <Link to="/contact" className="btn btn--outline">
+                  Contact Us
+                </Link>
               </div>
             </Animated.div>
           </div>
@@ -176,24 +259,29 @@ function Home() {
       </section>
 
       {/* FIRST SECTION */}
-      <section className="section section--first">
+      <section className="section section--first mt-5 mb-5">
         <div className="container first">
           <header className="first__header">
             <h1 className="first__eyebrow">WHO WE ARE</h1>
             <p className="first__lead">
-              We are a trusted recruitment partner helping businesses secure
-              the right talent to excel in the digital era. With expertise
-              across multiple technology domains, we match organizations with
-              skilled professionals who bring innovation, agility, and results.
-              Our mission is simple — connect great companies with great people.
+              We are a trusted recruitment partner helping businesses secure the
+              right talent to excel in the digital era. With expertise across
+              multiple technology domains, we match organizations with skilled
+              professionals who bring innovation, agility, and results. Besides
+              Being a service provider we specialize in providing tailored
+              solutions.
             </p>
           </header>
           <div className="first__sec">
             <div className="row g-4 first__split p-2 mt-2 mb-2">
               <div className="col-12 col-lg-6 mb-2">
                 <div className="first__panel first__panel--left">
-                  <p className="first__subheading">Solution for your Business</p>
-                  <h3 className="first__title-lg">Creating A Better Tech Solution</h3>
+                  <p className="first__subheading">
+                    Solution for your Business
+                  </p>
+                  <h3 className="first__title-lg">
+                    Strategic Solutions for Optimized Growth
+                  </h3>
                 </div>
               </div>
               <div className="col-12 col-lg-6 mb-2">
@@ -207,49 +295,63 @@ function Home() {
                 </div>
               </div>
             </div>
-            <div className="row g-4 first__cards mt-5">
+            <div className="row g-4 first__cards mt-2">
               <div className="col-12 col-md-4">
                 <div className="first-card text-start">
                   <div className="first-card__icon">
-                    <img src={FirstSectionCardImg} alt="First section card image" className="card-img img-fluid" />
+                    <img
+                      src={FirstSectionCardImg}
+                      alt="First section card image"
+                      className="card-img img-fluid"
+                    />
                   </div>
-                  <h4 className="first-card__title mt-1">Best Business Solution</h4>
+                  <h4 className="first-card__title mt-1">
+                    Best Business Solution
+                  </h4>
                   <p className="first-card__text">
-                    Guiding your organization toward measurable growth through
-                    strategic talent placement and technology expertise. Our
-                    approach empowers you to seize new opportunities, enhance
-                    capabilities, and remain adaptable in an ever-changing
-                    market landscape.
+                    Aligning exceptional talent with your business objectives to
+                    create sustainable, high-impact solutions. We deliver
+                    recruitment strategies that seamlessly integrate into your
+                    operations, ensuring measurable value and long-term
+                    strength.
                   </p>
                 </div>
               </div>
               <div className="col-12 col-md-4">
                 <div className="first-card text-start">
                   <div className="first-card__icon">
-                    <img src={FirstSectionCardImg2} alt="Second section card image" className="card-img img-fluid" />
+                    <img
+                      src={FirstSectionCardImg2}
+                      alt="Second section card image"
+                      className="card-img img-fluid"
+                    />
                   </div>
-                  <h4 className="first-card__title">Business Growth Planning</h4>
+                  <h4 className="first-card__title">
+                    Business Growth Planning
+                  </h4>
                   <p className="first-card__text">
-                    Guiding your organization toward measurable growth through
-                    strategic talent placement and technology expertise. Our
-                    approach empowers you to seize new opportunities, enhance
-                    capabilities, and remain adaptable in an ever-changing
-                    market landscape.
+                    Guiding your organization toward growth through strategic
+                    talent placement and technology expertise. Our approach
+                    empowers you to seize opportunities, enhance capabilities,
+                    and remain adaptable in an evolving market.
                   </p>
                 </div>
               </div>
               <div className="col-12 col-md-4">
                 <div className="first-card text-start">
                   <div className="first-card__icon">
-                    <img src={FirstSectionCardImg3} alt="Third section card image" className="card-img img-fluid" />
+                    <img
+                      src={FirstSectionCardImg3}
+                      alt="Third section card image"
+                      className="card-img img-fluid"
+                    />
                   </div>
                   <h4 className="first-card__title">Search Optimization</h4>
                   <p className="first-card__text">
-                    Optimizing the recruitment lifecycle with precision
-                    sourcing methods to ensure you secure the right talent,
-                    every time. By leveraging advanced analytics and industry
-                    insights, we accelerate hiring while ensuring exceptional
-                    talent retention.
+                    Optimizing the recruitment lifecycle with precision sourcing
+                    to secure the right talent every time. Leveraging advanced
+                    analytics and industry insights, we accelerate hiring and
+                    ensure exceptional talent retention.
                   </p>
                 </div>
               </div>
@@ -267,17 +369,32 @@ function Home() {
                 Industries We Serve
               </h1>
               <div className="industries__controls mt-3">
-                <button onClick={scrollPrev} className="btn industries__btn me-2 text-center text-white" style={{backgroundColor: "#234756"}}>
+                <button
+                  onClick={scrollPrev}
+                  className="btn industries__btn me-2 text-center text-white"
+                  style={{ backgroundColor: "#234756" }}
+                >
                   <FaChevronLeft className="industries__icon" />
                 </button>
-                <button onClick={scrollNext} className="btn industries__btn text-center text-white" style={{backgroundColor: "#234756"}}>
+                <button
+                  onClick={scrollNext}
+                  className="btn industries__btn text-center text-white"
+                  style={{ backgroundColor: "#234756" }}
+                >
                   <FaChevronRight className="industries__icon" />
                 </button>
               </div>
             </div>
             <div className="col-12 col-lg-6 mt-4 mt-lg-0">
-              <p className="industries__description" style={{ color: "#6C6C6C" }}>
-                Lorem Ipsum. Proin gravida nibh vel velit auctor aliquet. Aenean sollicitudin, lorem is simply free text quis bibendum. There are many variations of passages of available Lorem Ipsum. Lorem Ipsum. Proin gravida nibh vel velit auctor aliquet. Aenean sollicitudin.
+              <p
+                className="industries__description"
+                style={{ color: "#6C6C6C" }}
+              >
+                At Silmun, we partner with a wide range of industries, providing
+                tailored recruitment and technology solutions that foster growth
+                and innovation. By collaborating closely with each sector, we
+                leverage our expertise to streamline hiring processes, enhance
+                operational capabilities, and drive sustainable success.
               </p>
             </div>
           </div>
@@ -285,11 +402,16 @@ function Home() {
             <div className="industries__carousel-container">
               {industries.map((industry, i) => (
                 <div className="industries__carousel-slide" key={i}>
-                  <div className="industries__item" style={{ backgroundImage: `url(${industry.image})` }}>
+                  <div
+                    className="industries__item"
+                    style={{ backgroundImage: `url(${industry.image})` }}
+                  >
                     <div className="industries__item-content">
-                      <h3 className="industries__item-title">{industry.name}</h3>
+                      <h3 className="industries__item-title">
+                        {industry.name}
+                      </h3>
                       <p className="industries__item-text">
-                        We provide top-tier talent tailored to the unique needs of the {industry.name.toLowerCase()} sector.
+                        {industry.description}
                       </p>
                     </div>
                   </div>
@@ -306,11 +428,11 @@ function Home() {
           <header className="whatwedo__header text-center mb-5">
             <h2 className="whatwedo__title">HAVE A LOOK AT WHAT WE DO</h2>
             <p className="whatwedo__description">
-              We specialize in offering comprehensive recruitment solutions
-              across a wide range of technology domains, ensuring that each
-              client receives the right talent to meet their unique business
-              needs. From web development to quality assurance, we cater to
-              businesses seeking highly skilled professionals in various fields.
+              We specialize in providing tailored recruitment solutions that
+              connect businesses with exceptional talent across diverse
+              technology domains. From building high-performing teams to driving
+              digital transformation, our focus is on delivering results that
+              propel your business forward.
             </p>
           </header>
           <div className="row g-4 whatwedo__grid mt-5">
