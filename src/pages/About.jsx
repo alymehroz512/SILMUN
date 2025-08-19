@@ -444,7 +444,7 @@ function About() {
               <div className="vertical-line"></div>
               <div className="about-fourth__card right" style={{ marginTop: '2rem', marginBottom: '2rem' }}>
                 <h2 className="card-number">01</h2>
-                <h3 className="card-subheading">ServiceNow</h3>
+                <h3 className="card-subheading mx-lg-3">ServiceNow</h3>
                 <p className="card-desc">
                   ServiceNow streamlines IT service management (ITSM) and
                   operations (ITOM) with automation, offering solutions for
@@ -454,7 +454,7 @@ function About() {
               </div>
               <div className="about-fourth__card left" style={{ marginTop: '6rem', marginBottom: '2rem' }}>
                 <h2 className="card-number">02</h2>
-                <h3 className="card-subheading">Salesforce</h3>
+                <h3 className="card-subheading mx-lg-3">Salesforce</h3>
                 <p className="card-desc">
                   Salesforce is a CRM platform that integrates sales, service,
                   and marketing tools, enabling businesses to optimize customer
@@ -464,7 +464,7 @@ function About() {
               </div>
               <div className="about-fourth__card right" style={{ marginTop: '6rem', marginBottom: '2rem' }}>
                 <h2 className="card-number">03</h2>
-                <h3 className="card-subheading">AI and Machine Learning</h3>
+                <h3 className="card-subheading mx-lg-3">AI and Machine Learning</h3>
                 <p className="card-desc">
                   AI and ML technologies empower businesses to harness data for
                   predictive insights, automation, and intelligent
@@ -474,7 +474,7 @@ function About() {
               </div>
               <div className="about-fourth__card left" style={{ marginTop: '6rem', marginBottom: '8rem' }}>
                 <h2 className="card-number">04</h2>
-                <h3 className="card-subheading">DevOps</h3>
+                <h3 className="card-subheading mx-lg-3">DevOps</h3>
                 <p className="card-desc">
                   DevOps integrates development and IT operations to accelerate
                   software delivery through CI/CD pipelines, infrastructure
@@ -484,7 +484,7 @@ function About() {
               </div>
               <div className="about-fourth__card center">
                 <h2 className="card-number">05</h2>
-                <h3 className="card-subheading">Software Development</h3>
+                <h3 className="card-subheading mx-lg-3">Software Development</h3>
                 <p className="card-desc">
                   Software development involves creating tailored web and mobile
                   applications, APIs, and system integrations, focusing on
