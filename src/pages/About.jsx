@@ -502,7 +502,7 @@ function About() {
         <div className="container">
           <Animated.div
             style={fifthSectionSpring}
-            className="row justify-content-center mb-5"
+            className="row justify-content-center mb-2"
           >
             <div className="col-12 text-center">
               <h2 className="about-fifth__title">Projects</h2>
@@ -511,7 +511,7 @@ function About() {
               </p>
             </div>
           </Animated.div>
-          <div className="row gx-5 gy-5 mt-5 mb-5">
+          <div className="row gx-5 gy-5">
             {projects.slice(0, showMore ? 14 : 2).map((project, index) => (
               <Animated.div
                 key={index}
