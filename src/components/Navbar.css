@@ -1,14 +1,18 @@
-@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&display=swap');
+
+/* Optional: avoid horizontal scrollbar during slide-in */
+html, body { overflow-x: hidden; }
 
 .custom-navbar {
   background-color: rgba(0, 0, 0, 0.8) !important;
-  font-family: 'Quicksand';
+  font-family: 'Barlow', sans-serif !important;
   padding: 0.75rem 1rem;
-  position: fixed;
+  position: fixed;            /* keep fixed behavior */
   top: 0;
   left: 0;
   width: 100%;
   z-index: 999;
+  will-change: transform;     /* smoother GPU-accelerated anim */
 }
 
 .navbar-brand-logo {
@@ -17,7 +21,7 @@
 }
 
 .navbar-logo {
-  height: 40px; /* Adjust as needed */
+  height: 40px;
   width: auto;
 }
 
@@ -44,7 +48,7 @@
   border-radius: 0px;
   position: relative;
   transition: color 0.3s ease;
-  display: inline-block; /* Ensure the link width matches the text content */
+  display: inline-block;
 }
 
 .nav-center .nav-link::after {
@@ -54,15 +58,15 @@
   left: 50%;
   width: 0;
   height: 2px;
-  background-color: #07FBFF; /* Turquoise (ferozi) color */
+  background-color: #07FBFF;
   transition: width 0.3s ease, left 0.3s ease;
   transform-origin: center;
 }
 
 .nav-center .nav-link:hover::after,
 .nav-center .nav-link.active-link::after {
-  width: calc(100% - 28px); /* Subtract padding (14px * 2) to match text width */
-  left: 14px; /* Adjust for padding to center the border under the text */
+  width: calc(100% - 28px);
+  left: 14px;
 }
 
 .nav-center .nav-link:hover,
@@ -97,7 +101,7 @@
 
 .icon-link:hover {
   color: white;
-  transform: translateY(-3px); /* Lift effect on hover */
+  transform: translateY(-3px);
 }
 
 /* For Desktop */
