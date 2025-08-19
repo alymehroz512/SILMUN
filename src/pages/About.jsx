@@ -8,7 +8,6 @@ import AboutFirstSection from "../assets/about/abouthero.png";
 import AboutFirstSectionNew from "../assets/about/aboutfirstsection.svg";
 import SecondSectionImage1 from "../assets/about/secondsectionImage1.svg";
 import SecondSectionImage2 from "../assets/about/secondsectionImage2.svg";
-import ThirdSectionBackgroundImage from "../assets/about/fourthsectionbackgroundImage.svg";
 import FourthSectionImage from "../assets/about/sixsectionImage.svg";
 
 function About() {
@@ -20,7 +19,7 @@ function About() {
     delay: 200,
   });
 
-  // Animation for the second section (previously second)
+  // Animation for the second section
   const firstSectionSpringNew = useSpring({
     from: { opacity: 0, transform: "translateY(50px)" },
     to: { opacity: 1, transform: "translateY(0px)" },
@@ -28,7 +27,7 @@ function About() {
     delay: 400,
   });
 
-  // Animation for the third section (previously third)
+  // Animation for the third section
   const secondSectionSpring = useSpring({
     from: { opacity: 0, transform: "translateY(50px)" },
     to: { opacity: 1, transform: "translateY(0px)" },
@@ -36,15 +35,7 @@ function About() {
     delay: 600,
   });
 
-  // Animation for the fourth section (previously fifth)
-  const thirdSectionSpring = useSpring({
-    from: { opacity: 0, transform: "translateY(50px)" },
-    to: { opacity: 1, transform: "translateY(0px)" },
-    config: { tension: 50, friction: 12 },
-    delay: 800,
-  });
-
-  // Animation for the fifth section (previously seventh)
+  // Animation for the fourth section
   const fourthSectionSpring = useSpring({
     from: { opacity: 0, transform: "translateY(50px)" },
     to: { opacity: 1, transform: "translateY(0px)" },
@@ -67,7 +58,7 @@ function About() {
               className="col-md-8 first__col first__col--content text-start"
             >
               <h1
-                className="first__title text-uppercase mt-5"
+                className="first__title text-capitalize mt-5"
                 style={{ color: "#07FBFF" }}
               >
                 About Us
@@ -98,9 +89,9 @@ function About() {
               className="col-md-6 about-first__col--content order-md-1 order-1"
             >
               <h3 className="about-first__subheading">About Us</h3>
-              <h2 className="about-first__title">
-                Build trust and competitive edge.
-              </h2>
+              <h1 className="about-first__title">
+                Connecting businesses with exceptional talent to drive success.
+              </h1>
               <div className="about-first__image-container d-md-none">
                 <img
                   src={AboutFirstSectionNew}
@@ -111,19 +102,19 @@ function About() {
               <div className="about-first__content">
                 <ul className="about-first__list">
                   <li className="about-first__list-item">
-                    24/7 Global Support
+                    Round-the-Clock Global Support
                   </li>
                   <li className="about-first__list-item">
-                    98% Placement Success Rate
+                    Exceptional Placement Success
                   </li>
                   <li className="about-first__list-item">
-                    Access to 20,000+ Pre-Vetted IT Professionals
+                    Extensive Talent Network
                   </li>
                   <li className="about-first__list-item">
-                    Speed of Hiring (e.g., Talent in 48 Hours)
+                    Accelerated Hiring Process
                   </li>
                   <li className="about-first__list-item">
-                    Our Presence on Platforms: Upwork, Clutch, LinkedIn
+                    Established Presence on Leading Platforms
                   </li>
                 </ul>
               </div>
@@ -191,85 +182,6 @@ function About() {
       </section>
 
       {/* FOURTH SECTION */}
-      <section className="section section--about-third">
-        <div
-          className="third__background"
-          style={{ backgroundImage: `url(${ThirdSectionBackgroundImage})` }}
-        ></div>
-        <div className="container">
-          <Animated.div
-            style={thirdSectionSpring}
-            className="row justify-content-center mt-5 mb-5"
-          >
-            <div className="col-12 text-center">
-              <h2 className="about-third__title">Our Services and Works</h2>
-              <p className="about-third__description">
-                Silmun offers specialized recruitment solutions across
-                Salesforce, ServiceNow, AI, DevOps, and software development,
-                connecting businesses with top-tier professionals to drive
-                innovation, optimize processes, and ensure scalable growth.
-              </p>
-            </div>
-          </Animated.div>
-          <div className="row justify-content-center mt-5 mb-5">
-            <div className="col-12 position-relative">
-              <div className="vertical-line"></div>
-              <div className="about-third__card right" style={{ marginTop: '2rem', marginBottom: '2rem' }}>
-                <h2 className="card-number">01</h2>
-                <h3 className="card-subheading mx-lg-3">ServiceNow</h3>
-                <p className="card-desc">
-                  ServiceNow streamlines IT service management (ITSM) and
-                  operations (ITOM) with automation, offering solutions for
-                  incident management, workflow optimization, and custom
-                  application development to enhance enterprise efficiency.
-                </p>
-              </div>
-              <div className="about-third__card left" style={{ marginTop: '6rem', marginBottom: '2rem' }}>
-                <h2 className="card-number">02</h2>
-                <h3 className="card-subheading mx-lg-3">Salesforce</h3>
-                <p className="card-desc">
-                  Salesforce is a CRM platform that integrates sales, service,
-                  and marketing tools, enabling businesses to optimize customer
-                  engagement, automate processes, and drive growth through
-                  actionable insights.
-                </p>
-              </div>
-              <div className="about-third__card right" style={{ marginTop: '6rem', marginBottom: '2rem' }}>
-                <h2 className="card-number">03</h2>
-                <h3 className="card-subheading mx-lg-3">AI and Machine Learning</h3>
-                <p className="card-desc">
-                  AI and ML technologies empower businesses to harness data for
-                  predictive insights, automation, and intelligent
-                  decision-making, optimizing processes and driving innovation
-                  across industries.
-                </p>
-              </div>
-              <div className="about-third__card left" style={{ marginTop: '6rem', marginBottom: '8rem' }}>
-                <h2 className="card-number">04</h2>
-                <h3 className="card-subheading mx-lg-3">DevOps</h3>
-                <p className="card-desc">
-                  DevOps integrates development and IT operations to accelerate
-                  software delivery through CI/CD pipelines, infrastructure
-                  automation, and continuous monitoring, improving efficiency
-                  and collaboration.
-                </p>
-              </div>
-              <div className="about-third__card center">
-                <h2 className="card-number">05</h2>
-                <h3 className="card-subheading mx-lg-3">Software Development</h3>
-                <p className="card-desc">
-                  Software development involves creating tailored web and mobile
-                  applications, APIs, and system integrations, focusing on
-                  scalable, secure solutions that address business challenges
-                  and enhance operational performance.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* FIFTH SECTION */}
       <section className="section section--about-fourth">
         <div className="container">
           <div className="row align-items-end gx-5 mt-5 mb-5">
@@ -283,9 +195,9 @@ function About() {
                 className="about-fourth__image"
               />
               <div className="about-fourth__overlap-row">
-                <h3 className="about-fourth__overlap-subheading">Read Will Be Smart</h3>
                 <p className="about-fourth__overlap-description">
-                  Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.
+                  Enabling businesses with elite talent to drive innovation,
+                  optimize operations, and secure long-term growth and success.
                 </p>
               </div>
             </Animated.div>
@@ -295,9 +207,15 @@ function About() {
             >
               <div className="about-fourth__content">
                 <h3 className="about-fourth__subheading">Why Choose Us</h3>
-                <h1 className="about-fourth__title">Precision grafana, Excellence in Innovation.</h1>
+                <h1 className="about-fourth__title">
+                  Precision in Talent, Excellence in Innovation.
+                </h1>
                 <p className="about-fourth__description">
-                  Silmun provides tailored recruitment solutions, connecting businesses with top professionals in Salesforce, ServiceNow, AI, DevOps, and software development. Our strategic approach ensures access to the right talent, driving innovation and operational excellence to support long-term growth.
+                  Silmun provides tailored recruitment solutions, connecting
+                  businesses with top professionals in Salesforce, ServiceNow,
+                  AI, DevOps, and software development. Our strategic approach
+                  ensures access to the right talent, driving innovation and
+                  operational excellence to support long-term growth.
                 </p>
               </div>
             </Animated.div>
