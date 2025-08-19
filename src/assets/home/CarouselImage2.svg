@@ -1,23 +1,11 @@
-<svg width="355" height="460" viewBox="0 0 355 460" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g filter="url(#filter0_d_158_1860)">
-<path d="M30 45C30 22.9086 47.9086 5 70 5H285C307.091 5 325 22.9086 325 45V365C325 387.091 307.091 405 285 405H70C47.9086 405 30 387.091 30 365V45Z" fill="url(#pattern0_158_1860)" shape-rendering="crispEdges"/>
-<path d="M30 45C30 22.9086 47.9086 5 70 5H285C307.091 5 325 22.9086 325 45V365C325 387.091 307.091 405 285 405H70C47.9086 405 30 387.091 30 365V45Z" fill="url(#paint0_linear_158_1860)" shape-rendering="crispEdges"/>
-</g>
+<svg width="295" height="400" viewBox="0 0 295 400" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<path d="M0 40C0 17.9086 17.9086 0 40 0H255C277.091 0 295 17.9086 295 40V360C295 382.091 277.091 400 255 400H40C17.9086 400 0 382.091 0 360V40Z" fill="url(#pattern0_158_1860)"/>
+<path d="M0 40C0 17.9086 17.9086 0 40 0H255C277.091 0 295 17.9086 295 40V360C295 382.091 277.091 400 255 400H40C17.9086 400 0 382.091 0 360V40Z" fill="url(#paint0_linear_158_1860)"/>
 <defs>
-<filter id="filter0_d_158_1860" x="0" y="0" width="355" height="460" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-<feFlood flood-opacity="0" result="BackgroundImageFix"/>
-<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
-<feOffset dy="25"/>
-<feGaussianBlur stdDeviation="15"/>
-<feComposite in2="hardAlpha" operator="out"/>
-<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.08 0"/>
-<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_158_1860"/>
-<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_158_1860" result="shape"/>
-</filter>
 <pattern id="pattern0_158_1860" patternContentUnits="objectBoundingBox" width="1" height="1">
 <use xlink:href="#image0_158_1860" transform="matrix(0.000331038 0 0 0.000244141 -0.0147643 0)"/>
 </pattern>
-<linearGradient id="paint0_linear_158_1860" x1="177.5" y1="5" x2="177.5" y2="405" gradientUnits="userSpaceOnUse">
+<linearGradient id="paint0_linear_158_1860" x1="147.5" y1="0" x2="147.5" y2="400" gradientUnits="userSpaceOnUse">
 <stop stop-opacity="0.2"/>
 <stop offset="1"/>
 </linearGradient>

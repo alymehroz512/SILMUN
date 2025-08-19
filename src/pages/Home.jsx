@@ -15,7 +15,6 @@ import GameDev from "../assets/home/GamingDev.svg";
 import UIUXDev from "../assets/home/UIUXDev.svg";
 import DevOps from "../assets/home/DevOps.svg";
 import SQADev from "../assets/home/SQA.svg";
-import HeroPageVideo from "../assets/home/heroPagevideo.mp4";
 
 // Local images for the first section cards
 import FirstSectionCardImg from "../assets/home/FirstSectionCardImg.svg";
@@ -27,12 +26,12 @@ import CarouselImage1 from "../assets/home/CarouselImage1.svg";
 import CarouselImage2 from "../assets/home/CarouselImage2.svg";
 import CarouselImage3 from "../assets/home/CarouselImage3.svg";
 import CarouselImage4 from "../assets/home/CarouselImage4.svg";
-import CarouselImage5 from "../assets/home/CarouselImage5.svg";
-import CarouselImage6 from "../assets/home/CarouselImage6.svg";
-import CarouselImage7 from "../assets/home/CarouselImage7.svg";
-import CarouselImage8 from "../assets/home/CarouselImage8.svg";
+import CarouselImage5 from "../assets/home/CarouselImage1.svg";
+import CarouselImage6 from "../assets/home/CarouselImage2.svg";
+import CarouselImage7 from "../assets/home/CarouselImage3.svg";
+import CarouselImage8 from "../assets/home/CarouselImage4.svg";
 
-/* === Recruitment Solutions icons (SVGs) === */
+// Recruitment Solutions icons (SVGs)
 import RS1 from "../assets/home/RS1.svg";
 import RS2 from "../assets/home/RS2.svg";
 import RS3 from "../assets/home/RS3.svg";
@@ -42,7 +41,7 @@ import RS6 from "../assets/home/RS6.svg";
 import RS7 from "../assets/home/RS7.svg";
 import RS8 from "../assets/home/RS8.svg";
 
-/* === Why Choose Us image === */
+// Why Choose Us image
 import Choose from "../assets/home/Choose.svg";
 
 function Home() {
@@ -97,7 +96,7 @@ function Home() {
     if (emblaApi) emblaApi.scrollNext();
   }, [emblaApi]);
 
-  // === Recruitment Solutions (8 items) ===
+  // Recruitment Solutions (8 items)
   const recruitmentSolutions = [
     { title: "IT Staffing Services", icon: RS1 },
     { title: "Technical Talent Acquisition", icon: RS2 },
@@ -113,9 +112,6 @@ function Home() {
     <>
       {/* HERO SECTION */}
       <section className="section section--hero">
-        <video autoPlay loop muted className="hero__video">
-          <source src={HeroPageVideo} type="video/mp4" />
-        </video>
         <Particles
           id="tsparticles"
           init={particlesInit}
@@ -141,16 +137,10 @@ function Home() {
           }}
         />
         <div className="container hero">
-          <div
-            className="row justify-content-start hero__row mt-5 mb-5"
-            style={{
-              backgroundColor: "rgba(0, 0, 0, 0.5)",
-              boxShadow: "0 4px 20px rgba(0, 0, 0, 0.2)",
-            }}
-          >
+          <div className="row justify-content-start hero__row mt-5 mb-5">
             <Animated.div
               style={heroSpring}
-              className="container-fluid hero__col hero__col--content text-start hero__content-overlay"
+              className="col-md-8 hero__col hero__col--content text-start"
             >
               <h1 className="hero__title text-uppercase mt-5">
                 Empowering Businesses with <br />{" "}
@@ -360,7 +350,7 @@ function Home() {
         </div>
       </section>
 
-      {/* FIFTH SECTION: WHY CHOOSE US (spacing + strict mobile order) */}
+      {/* FIFTH SECTION: WHY CHOOSE US */}
       <section className="section section--choose">
         <div className="choose container">
           <div className="choose__grid">
