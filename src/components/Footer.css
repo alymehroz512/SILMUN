@@ -1,0 +1,213 @@
+.footer {
+  background-image: url("../assets/footer/footerbackground.svg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 2rem 0;
+  position: relative;
+  width: 100%;
+  min-height: 60vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+}
+
+.footer > * {
+  position: relative;
+  z-index: 2;
+}
+
+.footer-logo {
+  max-width: 150px;
+  height: auto;
+  display: block;
+}
+
+.footer-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.footer-nav a {
+  color: #fff;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+}
+
+.footer-nav a:hover {
+  color: #07fbff;
+  text-decoration: none;
+}
+
+.social-icons {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  text-decoration: none;
+  transition: border-color 0.3s ease, color 0.3s ease;
+  line-height: 1; /* Ensure no extra line height affects centering */
+  box-sizing: border-box; /* Ensure padding/border don't affect size */
+}
+
+.social-icon svg {
+  font-size: 1.2rem;
+  color: #fff;
+  transition: color 0.3s ease;
+  display: flex;
+  align-self: center; /* Explicitly center the SVG */
+}
+
+.social-icon:hover {
+  border-color: #07fbff;
+}
+
+.social-icon:hover svg {
+  color: #07fbff;
+}
+
+.contact-info {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.contact-info span {
+  color: #fff;
+  font-size: 1rem;
+}
+
+.copyright {
+  border-top: 1px solid #e0e0e0;
+  padding-top: 1rem;
+  margin-top: 2rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 425px) {
+  .footer {
+    padding: 1.5rem 0;
+    min-height: 70vh;
+  }
+
+  .footer-logo {
+    max-width: 120px;
+  }
+
+  .footer-nav {
+    gap: 0.5rem;
+  }
+
+  .footer-nav a {
+    font-size: 0.9rem;
+  }
+
+  .contact-info {
+    gap: 0.5rem;
+  }
+
+  .contact-info span {
+    font-size: 0.9rem;
+  }
+
+  .social-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .social-icon svg {
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 426px) and (max-width: 768px) {
+  .footer {
+    padding: 2rem 0;
+  }
+
+  .footer-logo {
+    max-width: 130px;
+  }
+
+  .footer-nav a {
+    font-size: 0.95rem;
+  }
+
+  .contact-info span {
+    font-size: 0.95rem;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .footer {
+    padding: 2.5rem 0;
+  }
+
+  .footer-logo {
+    max-width: 140px;
+  }
+}
+
+@media (min-width: 1025px) {
+  .footer {
+    padding: 3rem 0;
+  }
+
+  .footer-logo {
+    max-width: 150px;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-logo {
+    margin-top: 2rem;
+  }
+
+  .text-md-left,
+  .text-md-right {
+    text-align: start !important;
+  }
+
+  .contact-info {
+    justify-content: center;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+
+  .copyright .text-end {
+    text-align: center !important;
+    margin-top: 0.5rem;
+  }
+}
+
+@media (max-width: 770px) {
+  .footer-logo {
+    margin-top: 100px;
+  }
+}

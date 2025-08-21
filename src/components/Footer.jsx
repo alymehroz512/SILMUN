@@ -1,11 +1,112 @@
-import React from 'react'
+import React from "react";
+import { Container, Row, Col } from "react-bootstrap";
+import {
+  FaMapMarkerAlt,
+  FaEnvelope,
+  FaFacebookF,
+  FaLinkedinIn,
+  FaInstagram,
+  FaPhone,
+} from "react-icons/fa";
+import FooterLogo from "../assets/footer/footerLogo.svg";
+import "./Footer.css";
 
-function Footer() {
+const Footer = () => {
+  const currentYear = new Date().getFullYear();
+
   return (
-    <div>
-      
-    </div>
-  )
-}
+    <footer className="footer bg-cover bg-center text-white">
+      <Container className="h-100 d-flex flex-column">
+        <Row className="flex-grow-1 align-content-center">
+          {/* Left Column: Logo, Description */}
+          <Col md={6} className="text-start text-md-start mb-4 mt-5">
+            <img
+              src={FooterLogo}
+              alt="Company Logo"
+              className="footer-logo img-fluid"
+            />
+            <p className="mt-4">
+              Optimizing organizational growth with distinguished talent
+              acquisition solutions.
+            </p>
+          </Col>
 
-export default Footer
+          {/* Middle Column: Quick Links */}
+          <Col md={3} className="text-start mb-4">
+            <h5 className="mb-3 fw-semibold">Quick Links</h5>
+            <div className="footer-nav d-flex flex-column align-items-start">
+              <a href="/" className="text-white text-decoration-none">
+                Home
+              </a>
+              <a href="/about" className="text-white text-decoration-none">
+                About
+              </a>
+              <a href="/services" className="text-white text-decoration-none">
+                Services
+              </a>
+              <a href="/contact" className="text-white text-decoration-none">
+                Contact
+              </a>
+            </div>
+          </Col>
+
+          {/* Right Column: Contact Info */}
+          <Col md={3} className="text-start text-md-right mb-4">
+            <h5 className="mb-3 fw-semibold">Contact Us</h5>
+            <div className="contact-info d-flex flex-column align-items-start align-items-md-start">
+              <span className="mb-2">
+                <FaMapMarkerAlt className="me-2" />
+                123 Business St, City, Country
+              </span>
+              <span className="mb-2">
+                <FaEnvelope className="me-2" />
+                info@company.com
+              </span>
+              <span>
+                <FaPhone className="me-2" />
+                +123456789
+              </span>
+            </div>
+          </Col>
+        </Row>
+        <Row className="copyright align-items-center">
+          <Col xs={6} className="text-start py-0">
+            <p className="mb-0">
+              &copy; {currentYear} Company Name. All rights reserved.
+            </p>
+          </Col>
+          <Col xs={6} className="text-end py-0">
+            <div className="social-icons">
+              <a
+                href="https://linkedin.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mx-2 social-icon"
+              >
+                <FaLinkedinIn style={{marginLeft: '2px' , marginTop: '1px'}}/>
+              </a>
+              <a
+                href="https://facebook.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mx-2 social-icon"
+              >
+                <FaFacebookF style={{marginLeft: '2px' , marginTop: '1px'}}/>
+              </a>
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mx-2 social-icon"
+              >
+                <FaInstagram style={{marginLeft: '2px' , marginTop: '1px'}}/>
+              </a>
+            </div>
+          </Col>
+        </Row>
+      </Container>
+    </footer>
+  );
+};
+
+export default Footer;

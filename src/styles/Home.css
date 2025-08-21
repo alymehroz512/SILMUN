@@ -191,6 +191,32 @@ html, body { overflow-x: hidden; }
 .work-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-card-hover); }
 .work-card:hover .work-card__img { transform: scale(1.04); }
 
+/* What We Do Controls */
+.whatwedo__controls {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.whatwedo__btn {
+  border: 2px solid var(--brand); 
+  padding: 0.5rem 1.5rem; 
+  font-weight: 600; 
+  transition: background 0.3s ease, color 0.3s ease; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+}
+
+.whatwedo__btn:hover { 
+  background: var(--brand); 
+  color: var(--white); 
+}
+
+.whatwedo__icon { 
+  font-size: 3rem; 
+}
+
 /* ==========================================================
    THIRD SECTION: INDUSTRIES WE SERVE
    ========================================================== */
@@ -200,12 +226,15 @@ html, body { overflow-x: hidden; }
 .industries__title {
   font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.2rem); color: #222222; text-transform: uppercase; margin-bottom: 0;
 }
-.industries__controls { display: flex; gap: 1rem; }
-.industries__controls--desktop { display: flex; }
-.industries__controls--mobile { display: none; }
+.industries__controls {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+}
 .industries__btn {
   background: #234756; border: 2px solid var(--brand); color: var(--white);
-  padding: 0.5rem 1.5rem; border-radius: 50px; font-weight: 600;
+  padding: 0.5rem 1.5rem; border-radius: 50px; font-weight: 600; 
   transition: background 0.3s ease, color 0.3s ease; display: flex; align-items: center; justify-content: center;
 }
 .industries__btn:hover { background: var(--brand); color: var(--white); }
@@ -222,36 +251,35 @@ html, body { overflow-x: hidden; }
 .industries__item-title { font-size: 30px; color: #fff; margin-bottom: 0.75rem; text-align: left; }
 .industries__item-text { font-size: 1.1rem; color: #fff; line-height: 1.6; text-align: left; }
 
+/* Responsive adjustments for carousel */
 @media (max-width: 768px) {
   .industries__carousel-slide { flex: 0 0 100%; }
-  .industries__controls--desktop { display: none; }
-  .industries__controls--mobile { display: flex; justify-content: center; margin-top: 1.5rem; }
+  .industries__controls { justify-content: flex-end; margin-top: 1.5rem; }
   .industries__btn { padding: 0.5rem 1rem; }
   .industries__item { height: 400px; }
 }
 
 /* Specific adjustments for smaller screens */
 @media (max-width: 425px) {
-  .industries__controls--mobile { margin-top: 1rem; }
+  .industries__controls { margin-top: 1rem; }
   .industries__btn { padding: 0.4rem 0.8rem; }
   .industries__icon { font-size: 1rem; }
 }
 
 @media (max-width: 375px) {
-  .industries__controls--mobile { margin-top: 0.8rem; }
+  .industries__controls { margin-top: 0.8rem; }
   .industries__btn { padding: 0.35rem 0.7rem; }
 }
 
 @media (max-width: 320px) {
-  .industries__controls--mobile { margin-top: 0.7rem; }
+  .industries__controls { margin-top: 0.7rem; }
   .industries__btn { padding: 0.3rem 0.6rem; }
   .industries__icon { font-size: 0.9rem; }
 }
 
-/* Ensure desktop layout for 992px and above */
-@media (min-width: 992px) {
-  .industries__controls--desktop { display: flex; margin-top: 1rem; }
-  .industries__controls--mobile { display: none; }
+/* Ensure consistent layout for larger screens */
+@media (min-width: 769px) {
+  .industries__controls { justify-content: flex-end; margin-top: 1.5rem; }
 }
 
 /* ==========================================================

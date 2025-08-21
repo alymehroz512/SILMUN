@@ -1,15 +1,18 @@
-import React, { useCallback } from "react";
+import React, { useCallback, useState } from "react";
 import { Link } from "react-router-dom";
-import { useSpring, animated as Animated } from "react-spring";
+import { useSpring, animated as Animated, useTrail } from "react-spring";
 import Particles from "react-tsparticles";
 import { loadSlim } from "tsparticles-slim";
 import { TypeAnimation } from "react-type-animation";
 import useEmblaCarousel from "embla-carousel-react";
-import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
+import { FaChevronLeft, FaChevronRight, FaChevronDown, FaChevronUp } from "react-icons/fa";
 import "../styles/Home.css";
 import HomeHeroImage from '../assets/home/heroSection.png';
 
 // Local images for the second section
+import SalesForce from '../assets/home/SalesForce.svg';
+import ServiceNow from '../assets/home/ServiceNow.svg';
+import ECommerce from '../assets/home/E-Commerce.svg';
 import WebDev from "../assets/home/WebDev.svg";
 import MobileDev from "../assets/home/MobileDev.svg";
 import GameDev from "../assets/home/GamingDev.svg";
@@ -62,6 +65,21 @@ function Home() {
   // What We Do (cards data)
   const services = [
     {
+      title: "SALESFORCE",
+      img: SalesForce, // Placeholder; replace with actual Salesforce image import
+      alt: "Salesforce illustration",
+    },
+    {
+      title: "SERVICE NOW",
+      img: ServiceNow, // Placeholder; replace with actual Service Now image import
+      alt: "Service Now illustration",
+    },
+    {
+      title: "E-COMMERCE SITES",
+      img: ECommerce, // Placeholder; replace with actual E-commerce sites image import
+      alt: "E-commerce sites illustration",
+    },
+    {
       title: "MERN STACK",
       img: WebDev,
       alt: "Web development illustration",
@@ -88,6 +106,17 @@ function Home() {
       alt: "Artificial Intelligence illustration",
     },
   ];
+
+  // State for showing all cards
+  const [showAll, setShowAll] = useState(false);
+
+  const extraServices = services.slice(6);
+
+  const trails = useTrail(extraServices.length, {
+    from: { opacity: 0, transform: "translateY(50px)" },
+    to: { opacity: 1, transform: "translateY(0px)" },
+    config: { tension: 200, friction: 20 },
+  });
 
   // Industries data with unique titles and descriptions
   const industries = [
@@ -251,8 +280,8 @@ function Home() {
                 </span>
               </div>
               <div className="hero__actions">
-                <Link to="/contact" className="btn btn--outline">
-                  Contact Us
+                <Link to="/contact" className="btn btn--outline text-uppercase">
+                  get in touch
                 </Link>
               </div>
             </Animated.div>
@@ -367,25 +396,9 @@ function Home() {
         <div className="container industries">
           <div className="row align-items-start">
             <div className="col-12 col-lg-6">
-              <h1 className="industries__title" style={{ color: "#222222" }}>
+              <h1 className="industries__title" style={{ color: "#222222" , marginTop: '55px' }}>
                 Industries We Serve
               </h1>
-              <div className="industries__controls industries__controls--desktop mt-3">
-                <button
-                  onClick={scrollPrev}
-                  className="btn industries__btn me-2 text-center text-white"
-                  style={{ backgroundColor: "#234756" }}
-                >
-                  <FaChevronLeft className="industries__icon" />
-                </button>
-                <button
-                  onClick={scrollNext}
-                  className="btn industries__btn text-center text-white"
-                  style={{ backgroundColor: "#234756" }}
-                >
-                  <FaChevronRight className="industries__icon" />
-                </button>
-              </div>
             </div>
             <div className="col-12 col-lg-6 mt-4 mt-lg-0">
               <p
@@ -421,10 +434,10 @@ function Home() {
               ))}
             </div>
           </div>
-          <div className="industries__controls industries__controls--mobile">
+          <div className="industries__controls mx-3">
             <button
               onClick={scrollPrev}
-              className="btn industries__btn me-2 text-center text-white"
+              className="btn industries__btn text-center text-white"
               style={{ backgroundColor: "#234756" }}
             >
               <FaChevronLeft className="industries__icon" />
@@ -454,7 +467,7 @@ function Home() {
             </p>
           </header>
           <div className="row g-4 whatwedo__grid mt-5">
-            {services.map((s, i) => (
+            {services.slice(0, 6).map((s, i) => (
               <div className="col-12 col-sm-6 col-lg-4" key={i}>
                 <div className="work-card">
                   <div className="work-card__media">
@@ -464,6 +477,38 @@ function Home() {
                 </div>
               </div>
             ))}
+            {showAll && extraServices.map((s, i) => (
+              <div className="col-12 col-sm-6 col-lg-4" key={i + 6}>
+                <Animated.div style={trails[i]}>
+                  <div className="work-card">
+                    <div className="work-card__media">
+                      <img src={s.img} alt={s.alt} className="work-card__img" />
+                    </div>
+                    <h5 className="work-card__title">{s.title}</h5>
+                  </div>
+                </Animated.div>
+              </div>
+            ))}
+          </div>
+          <div className="whatwedo__controls text-center mt-4">
+            {!showAll && (
+              <button
+                onClick={() => setShowAll(true)}
+                className="btn whatwedo__btn text-center"
+                style={{color: "#7797A4"}}
+              >
+                <FaChevronDown className="whatwedo__icon" />
+              </button>
+            )}
+            {showAll && (
+              <button
+                onClick={() => setShowAll(false)}
+                className="btn whatwedo__btn text-center"
+                style={{color: "#7797A4"}}
+              >
+                <FaChevronUp className="whatwedo__icon" /> 
+              </button>
+            )}
           </div>
         </div>
       </section>
