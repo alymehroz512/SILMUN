@@ -19,7 +19,7 @@ const Footer = () => {
       <Container className="h-100 d-flex flex-column">
         <Row className="flex-grow-1 align-content-center">
           {/* Left Column: Logo, Description */}
-          <Col md={6} className="text-start text-md-start mb-4 mt-5">
+          <Col md={6} className="text-start text-md-start mb-4 mt-4">
             <img
               src={FooterLogo}
               alt="Company Logo"
