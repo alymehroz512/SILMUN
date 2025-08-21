@@ -536,7 +536,7 @@ function Home() {
       </section>
 
       {/* FIFTH SECTION: WHY CHOOSE US */}
-      <section className="section section--choose">
+      <section className="section section--choose mb-5">
         <div className="choose container">
           <div className="choose__grid">
             {/* Heading */}

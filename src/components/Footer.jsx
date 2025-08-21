@@ -25,7 +25,7 @@ const Footer = () => {
               alt="Company Logo"
               className="footer-logo img-fluid"
             />
-            <p className="mt-4">
+            <p className="mt-4 mb-0">
               Optimizing organizational growth with distinguished talent
               acquisition solutions.
             </p>
@@ -33,7 +33,7 @@ const Footer = () => {
 
           {/* Middle Column: Quick Links */}
           <Col md={3} className="text-start mb-4">
-            <h5 className="mb-3 fw-semibold">Quick Links</h5>
+            <h5 className="mb-3 fw-semibold quick-links">Quick Links</h5>
             <div className="footer-nav d-flex flex-column align-items-start">
               <a href="/" className="text-white text-decoration-none">
                 Home
@@ -52,7 +52,7 @@ const Footer = () => {
 
           {/* Right Column: Contact Info */}
           <Col md={3} className="text-start text-md-right mb-4">
-            <h5 className="mb-3 fw-semibold">Contact Us</h5>
+            <h5 className="mb-3 fw-semibold contact-links">Contact Us</h5>
             <div className="contact-info d-flex flex-column align-items-start align-items-md-start">
               <span className="mb-2">
                 <FaMapMarkerAlt className="me-2" />
@@ -83,7 +83,7 @@ const Footer = () => {
                 rel="noopener noreferrer"
                 className="mx-2 social-icon"
               >
-                <FaLinkedinIn style={{marginLeft: '2px' , marginTop: '1px'}}/>
+                <FaLinkedinIn style={{marginLeft: '2px'}}/>
               </a>
               <a
                 href="https://facebook.com"
@@ -91,7 +91,7 @@ const Footer = () => {
                 rel="noopener noreferrer"
                 className="mx-2 social-icon"
               >
-                <FaFacebookF style={{marginLeft: '2px' , marginTop: '1px'}}/>
+                <FaFacebookF style={{marginLeft: '2px'}}/>
               </a>
               <a
                 href="https://instagram.com"
@@ -99,7 +99,7 @@ const Footer = () => {
                 rel="noopener noreferrer"
                 className="mx-2 social-icon"
               >
-                <FaInstagram style={{marginLeft: '2px' , marginTop: '1px'}}/>
+                <FaInstagram style={{marginLeft: '2px'}}/>
               </a>
             </div>
           </Col>
