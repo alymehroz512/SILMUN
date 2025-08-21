@@ -34,7 +34,6 @@ html, body { overflow-x: hidden; }
   justify-content: center;
   overflow: visible;
   position: relative;
-  background-image: url('../assets/home/homebackgroundImage.png');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -57,12 +56,12 @@ html, body { overflow-x: hidden; }
 .hero__brand { color: var(--brand); text-transform: uppercase; letter-spacing: 1px; }
 .hero__subtitle { font-size: 1.4rem; color: var(--white); margin-bottom: 1.5rem; }
 
-.hero__keywords { font-size: 1rem; line-height: 1.6; margin-bottom: 2rem; color: var(--white); }
-.hero__vr { width: 2px; height: 1.25rem; background-color: var(--white); opacity: 0.85; }
+.hero__keywords { font-size: 1rem; line-height: 1.6; margin-bottom: 2rem; }
+.hero__vr { width: 2px; height: 1.25rem; background-color: var(--brand); opacity: 0.85; }
 
 .hero__divider, .hero__divider--lg-only { display: none; }
 
-.hero__badge { color: var(--brand); font-weight: 700; letter-spacing: 0.5px; white-space: nowrap; }
+.hero__badge { color: var(--white); font-weight: 700; letter-spacing: 0.5px; white-space: nowrap; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 1rem; }
 
 .btn.btn--outline {
@@ -202,6 +201,8 @@ html, body { overflow-x: hidden; }
   font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.2rem); color: #222222; text-transform: uppercase; margin-bottom: 0;
 }
 .industries__controls { display: flex; gap: 1rem; }
+.industries__controls--desktop { display: flex; }
+.industries__controls--mobile { display: none; }
 .industries__btn {
   background: #234756; border: 2px solid var(--brand); color: var(--white);
   padding: 0.5rem 1.5rem; border-radius: 50px; font-weight: 600;
@@ -213,7 +214,6 @@ html, body { overflow-x: hidden; }
 .industries__carousel { position: relative; margin-top: 2rem; overflow: hidden; }
 .industries__carousel-container { display: flex; }
 .industries__carousel-slide { flex: 0 0 25%; padding: 0 0.5rem; box-sizing: border-box; }
-@media (max-width: 991px) { .industries__carousel-slide { flex: 0 0 100%; } }
 .industries__item {
   width: 100%; height: 400px; padding: 2rem; text-align: center; background-size: cover; background-position: center;
   position: relative; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; border-radius: 40px;
@@ -221,10 +221,37 @@ html, body { overflow-x: hidden; }
 .industries__item-content { text-align: left; }
 .industries__item-title { font-size: 30px; color: #fff; margin-bottom: 0.75rem; text-align: left; }
 .industries__item-text { font-size: 1.1rem; color: #fff; line-height: 1.6; text-align: left; }
-@media (max-width: 991px) {
-  .industries__controls { flex-direction: row; justify-content: flex-start; gap: 1rem; }
+
+@media (max-width: 768px) {
+  .industries__carousel-slide { flex: 0 0 100%; }
+  .industries__controls--desktop { display: none; }
+  .industries__controls--mobile { display: flex; justify-content: center; margin-top: 1.5rem; }
   .industries__btn { padding: 0.5rem 1rem; }
-  .industries__item { height: 400px;}
+  .industries__item { height: 400px; }
+}
+
+/* Specific adjustments for smaller screens */
+@media (max-width: 425px) {
+  .industries__controls--mobile { margin-top: 1rem; }
+  .industries__btn { padding: 0.4rem 0.8rem; }
+  .industries__icon { font-size: 1rem; }
+}
+
+@media (max-width: 375px) {
+  .industries__controls--mobile { margin-top: 0.8rem; }
+  .industries__btn { padding: 0.35rem 0.7rem; }
+}
+
+@media (max-width: 320px) {
+  .industries__controls--mobile { margin-top: 0.7rem; }
+  .industries__btn { padding: 0.3rem 0.6rem; }
+  .industries__icon { font-size: 0.9rem; }
+}
+
+/* Ensure desktop layout for 992px and above */
+@media (min-width: 992px) {
+  .industries__controls--desktop { display: flex; margin-top: 1rem; }
+  .industries__controls--mobile { display: none; }
 }
 
 /* ==========================================================

@@ -1,10 +1,12 @@
-import React from "react";
+import React, { useCallback } from "react";
 import { Link } from "react-router-dom";
 import { useSpring, animated as Animated } from "react-spring";
+import Particles from "react-tsparticles";
+import { loadSlim } from "tsparticles-slim";
 import "../styles/About.css";
 
 // Local images
-import AboutFirstSection from "../assets/about/abouthero.png";
+import AboutHeroImage from '../assets/about/abouthero.svg'
 import AboutFirstSectionNew from "../assets/about/aboutfirstsection.svg";
 import SecondSectionImage1 from "../assets/about/secondsectionImage1.svg";
 import SecondSectionImage2 from "../assets/about/secondsectionImage2.svg";
@@ -43,40 +45,75 @@ function About() {
     delay: 1000,
   });
 
+  // tsParticles init
+  const particlesInit = useCallback(async (engine) => {
+    await loadSlim(engine);
+  }, []);
+
   return (
     <>
-      {/* FIRST SECTION */}
-      <section className="section section--first">
+      {/* FIRST SECTION (HERO) */}
+      <section className="section section--hero">
+        <Particles
+          id="tsparticles"
+          init={particlesInit}
+          className="hero__particles"
+          options={{
+            fullScreen: { enable: false },
+            background: { color: { value: "transparent" } },
+            fpsLimit: 60,
+            interactivity: {
+              events: {
+                onHover: { enable: true, mode: "repulse" },
+                resize: true,
+              },
+              modes: { repulse: { distance: 100, duration: 0.4 } },
+            },
+            particles: {
+              color: { value: "#07FBFF" },
+              links: {
+                color: "#07FBFF",
+                distance: 150,
+                enable: true,
+                opacity: 0.5,
+                width: 1,
+              },
+              move: {
+                enable: true,
+                speed: 1.5,
+                outModes: { default: "bounce" },
+              },
+              number: { value: 50, density: { enable: true, area: 800 } },
+              opacity: { value: 0.5 },
+              shape: { type: "circle" },
+              size: { value: { min: 1, max: 5 } },
+            },
+            detectRetina: true,
+          }}
+        />
         <div
-          className="first__background"
-          style={{ backgroundImage: `url(${AboutFirstSection})` }}
+          className="hero__background"
+          style={{ backgroundImage: `url(${AboutHeroImage})` }}
         ></div>
-        <div className="container first">
-          <div className="row justify-content-start first__row mt-5 mb-5">
-            <Animated.div
-              style={firstSectionSpring}
-              className="col-md-8 first__col first__col--content text-start"
-            >
-              <h1
-                className="first__title text-capitalize mt-5"
-                style={{ color: "#07FBFF" }}
-              >
-                About Us
+        <div className="container hero">
+          <Animated.div
+            style={firstSectionSpring}
+            className="row justify-content-start align-items-center hero__content"
+          >
+            <div className="col-md-8 hero__col hero__col--content text-start">
+              <h1 className="hero__title text-capitalize" style={{ color: '#07FBFF' }}>
+                about us
               </h1>
-              <p className="first__subtitle" style={{ color: "#FFFFFF" }}>
-                Silmun is a trusted recruitment agency specializing in
-                Salesforce, ServiceNow, AI, and DevOps talent acquisition. With
-                a focus on precision and excellence, we help businesses scale by
-                providing the right professionals to meet their technological
-                and operational needs.
+              <p className="hero__subtitle" style={{ color: '#FFFFFF' }}>
+                Being a software service provider, Silmun is a trusted recruitment agency specializing in Salesforce, ServiceNow, AI, and DevOps talent acquisition. With a focus on precision and excellence, we help businesses scale by providing the right professionals to meet their technological and operational needs.
               </p>
-              <div className="first__actions">
+              <div className="hero__actions">
                 <Link to="/about" className="btn btn--outline">
                   Read More
                 </Link>
               </div>
-            </Animated.div>
-          </div>
+            </div>
+          </Animated.div>
         </div>
       </section>
 
@@ -102,7 +139,7 @@ function About() {
               <div className="about-first__content">
                 <ul className="about-first__list">
                   <li className="about-first__list-item">
-                    Round-the-Clock Global Support
+                    24/7 Global Support
                   </li>
                   <li className="about-first__list-item">
                     Exceptional Placement Success
@@ -206,7 +243,7 @@ function About() {
               className="col-md-6 about-fourth__col--content order-md-2 order-1"
             >
               <div className="about-fourth__content">
-                <h3 className="about-fourth__subheading">Why Choose Us</h3>
+                <h3 className="about-fourth__subheading">Our Exceptional Strengths</h3>
                 <h1 className="about-fourth__title">
                   Precision in Talent, Excellence in Innovation.
                 </h1>

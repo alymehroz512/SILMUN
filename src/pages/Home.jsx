@@ -7,6 +7,7 @@ import { TypeAnimation } from "react-type-animation";
 import useEmblaCarousel from "embla-carousel-react";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import "../styles/Home.css";
+import HomeHeroImage from '../assets/home/heroSection.png';
 
 // Local images for the second section
 import WebDev from "../assets/home/WebDev.svg";
@@ -61,7 +62,7 @@ function Home() {
   // What We Do (cards data)
   const services = [
     {
-      title: "WEB DEVELOPMENT",
+      title: "MERN STACK",
       img: WebDev,
       alt: "Web development illustration",
     },
@@ -71,7 +72,7 @@ function Home() {
       alt: "Mobile app development illustration",
     },
     {
-      title: "GAME DEVELOPMENT",
+      title: ".Net DEVELOPMENT",
       img: GameDev,
       alt: "Game development illustration",
     },
@@ -82,9 +83,9 @@ function Home() {
       alt: "DevOps development illustration",
     },
     {
-      title: "SOFTWARE QUALITY ASSURANCE",
+      title: "ARTIFICIAL INTELLIGENCE",
       img: SQADev,
-      alt: "Software quality assurance illustration",
+      alt: "Artificial Intelligence illustration",
     },
   ];
 
@@ -171,7 +172,7 @@ function Home() {
   return (
     <>
       {/* HERO SECTION */}
-      <section className="section section--hero">
+      <section className="section section--hero" style={{ backgroundImage: `url(${HomeHeroImage})` }}>
         <Particles
           id="tsparticles"
           init={particlesInit}
@@ -216,13 +217,14 @@ function Home() {
               className="col-md-8 hero__col hero__col--content text-start"
             >
               <h1 className="hero__title text-uppercase mt-5">
-                Empowering Businesses with <br />{" "}
+                <span style={{ color: "#fff" }}>Empowering Businesses with</span>{" "}
                 <span className="hero__brand">
                   <TypeAnimation
                     sequence={["Exceptional Talent", 2000, "", 1000]}
                     wrapper="span"
                     cursor={true}
                     repeat={Infinity}
+                    style={{ color: "#07FBFF" }}
                   />
                 </span>
               </h1>
@@ -232,19 +234,19 @@ function Home() {
                 reality.
               </p>
               <div className="hero__keywords d-flex align-items-center gap-2 flex-wrap flex-lg-nowrap">
-                <span className="hero__badge" style={{ marginTop: "-3px" }}>
+                <span className="hero__badge" style={{ marginTop: "-3px", color: "#fff" }}>
                   INNOVATIVE
                 </span>
-                <div className="vr hero__vr d-none d-sm-inline-block"></div>
-                <span className="hero__badge" style={{ marginTop: "-3px" }}>
+                <div className="vr hero__vr d-none d-sm-inline-block" style={{ backgroundColor: "#07FBFF" }}></div>
+                <span className="hero__badge" style={{ marginTop: "-3px", color: "#fff" }}>
                   RELIABLE
                 </span>
-                <div className="vr hero__vr d-none d-sm-inline-block"></div>
-                <span className="hero__badge" style={{ marginTop: "-3px" }}>
+                <div className="vr hero__vr d-none d-sm-inline-block" style={{ backgroundColor: "#07FBFF" }}></div>
+                <span className="hero__badge" style={{ marginTop: "-3px", color: "#fff" }}>
                   EFFICIENT
                 </span>
-                <div className="vr hero__vr d-none d-sm-inline-block"></div>
-                <span className="hero__badge" style={{ marginTop: "-3px" }}>
+                <div className="vr hero__vr d-none d-sm-inline-block" style={{ backgroundColor: "#07FBFF" }}></div>
+                <span className="hero__badge" style={{ marginTop: "-3px", color: "#fff" }}>
                   COST EFFECTIVE
                 </span>
               </div>
@@ -368,7 +370,7 @@ function Home() {
               <h1 className="industries__title" style={{ color: "#222222" }}>
                 Industries We Serve
               </h1>
-              <div className="industries__controls mt-3">
+              <div className="industries__controls industries__controls--desktop mt-3">
                 <button
                   onClick={scrollPrev}
                   className="btn industries__btn me-2 text-center text-white"
@@ -418,6 +420,22 @@ function Home() {
                 </div>
               ))}
             </div>
+          </div>
+          <div className="industries__controls industries__controls--mobile">
+            <button
+              onClick={scrollPrev}
+              className="btn industries__btn me-2 text-center text-white"
+              style={{ backgroundColor: "#234756" }}
+            >
+              <FaChevronLeft className="industries__icon" />
+            </button>
+            <button
+              onClick={scrollNext}
+              className="btn industries__btn text-center text-white"
+              style={{ backgroundColor: "#234756" }}
+            >
+              <FaChevronRight className="industries__icon" />
+            </button>
           </div>
         </div>
       </section>
@@ -489,11 +507,11 @@ function Home() {
             {/* Bullets */}
             <div className="choose__bulletbox mt-5">
               <ul className="choose__list">
-                <li>24/7 Global Support.</li>
-                <li>98% Placement Success Rate.</li>
-                <li>Access to 20,000+ Pre-Vetted IT Professionals.</li>
-                <li>Speed of Hiring (e.g., Talent in 48 Hours).</li>
-                <li>Our Presence on Platforms: Upwork, Clutch, LinkedIn.</li>
+                <li>Round-the-Clock Global Support</li>
+                <li>98% Placement Success Rate</li>
+                <li>Access to 20,000+ Pre-Vetted IT Professionals</li>
+                <li>Speed of Hiring (e.g., Talent in 48 Hours)</li>
+                <li>Our Presence on Platforms: Upwork, Clutch, LinkedIn</li>
               </ul>
             </div>
           </div>

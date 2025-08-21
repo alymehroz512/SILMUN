@@ -11,8 +11,6 @@
   --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.07);
   --shadow-card-hover: 0 16px 38px rgba(0, 0, 0, 0.12);
   --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.08);
-  --card-button: #234756;
-  --card-button-hover: #222222;
 }
 
 *, *::before, *::after { font-family: 'Barlow', sans-serif !important; }
@@ -21,19 +19,18 @@ html, body { overflow-x: hidden; }
 .section { position: relative; }
 
 /* ==========================================================
-   FIRST SECTION
+   HERO SECTION (UPDATED)
    ========================================================== */
-.section--first {
-  min-height: 100vh;
-  padding: 3rem 1.5rem;
+.section--hero {
+  position: relative;
+  height: 100vh;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: visible;
-  position: relative;
 }
 
-.first__background {
+.hero__background {
   position: absolute;
   top: 0;
   left: 0;
@@ -41,40 +38,42 @@ html, body { overflow-x: hidden; }
   height: 100%;
   background-size: cover;
   background-position: center;
+  background-repeat: no-repeat;
   z-index: -1;
 }
 
-.first {
+.hero {
   position: relative;
   z-index: 1;
   width: 100%;
   max-width: 1200px;
 }
 
-.first__row {
-  margin-top: 2rem;
-  margin-bottom: 2rem;
+.hero__content {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
 }
 
-.first__col {
+.hero__col {
   min-width: 280px;
-  margin-top: 2rem;
-  margin-bottom: 2rem;
+  max-width: 100%;
   text-align: start;
 }
 
-.first__title {
+.hero__title {
   font-size: 2.8rem;
   margin-bottom: 1rem;
   font-weight: 500;
+  text-transform: capitalize;
 }
 
-.first__subtitle {
+.hero__subtitle {
   font-size: 1.4rem;
   margin-bottom: 1.5rem;
 }
 
-.first__actions {
+.hero__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
@@ -90,7 +89,6 @@ html, body { overflow-x: hidden; }
   border: 2px solid var(--brand);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
-
 .btn.btn--outline:hover {
   color: var(--white);
   transform: translateY(-4px);
@@ -98,7 +96,7 @@ html, body { overflow-x: hidden; }
 }
 
 /* ==========================================================
-   FIRST SECTION (NEW)
+   FIRST SECTION
    ========================================================== */
 .section--about-first {
   background-color: #FFFFFF;
@@ -163,7 +161,7 @@ html, body { overflow-x: hidden; }
 }
 
 /* ==========================================================
-   SECOND SECTION (NEW)
+   SECOND SECTION
    ========================================================== */
 .section--about-second {
   background-color: #F2F2F2;
@@ -189,7 +187,7 @@ html, body { overflow-x: hidden; }
 }
 
 /* ==========================================================
-   FOURTH SECTION (NEW)
+   FOURTH SECTION
    ========================================================== */
 .section--about-fourth {
   background-color: #FFFFFF;
@@ -274,7 +272,20 @@ html, body { overflow-x: hidden; }
 
 /* Responsive adjustments for specific screen sizes */
 @media (max-width: 768px) {
-  .section--first, .section--about-first, .section--about-second, .section--about-fourth {
+  .section--hero {
+    height: 80vh;
+    padding: 2rem 1rem;
+  }
+
+  .hero__title {
+    font-size: 2rem;
+  }
+
+  .hero__subtitle {
+    font-size: 1.1rem;
+  }
+
+  .section--about-first, .section--about-second, .section--about-fourth {
     padding: 2rem 1rem;
     margin-top: 2rem;
     margin-bottom: 2rem;
@@ -326,7 +337,20 @@ html, body { overflow-x: hidden; }
 }
 
 @media (max-width: 425px) {
-  .section--first, .section--about-first, .section--about-second, .section--about-fourth {
+  .section--hero {
+    height: 70vh;
+    padding: 1.5rem 0.75rem;
+  }
+
+  .hero__title {
+    font-size: 1.8rem;
+  }
+
+  .hero__subtitle {
+    font-size: 1rem;
+  }
+
+  .section--about-first, .section--about-second, .section--about-fourth {
     padding: 1.5rem 0.75rem;
     margin-top: 1.5rem;
     margin-bottom: 1.5rem;
@@ -380,7 +404,20 @@ html, body { overflow-x: hidden; }
 }
 
 @media (max-width: 375px) {
-  .section--first, .section--about-first, .section--about-second, .section--about-fourth {
+  .section--hero {
+    height: 60vh;
+    padding: 1.2rem 0.5rem;
+  }
+
+  .hero__title {
+    font-size: 1.6rem;
+  }
+
+  .hero__subtitle {
+    font-size: 0.9rem;
+  }
+
+  .section--about-first, .section--about-second, .section--about-fourth {
     padding: 1.2rem 0.5rem;
     margin-top: 1.2rem;
     margin-bottom: 1.2rem;
@@ -430,7 +467,20 @@ html, body { overflow-x: hidden; }
 }
 
 @media (max-width: 320px) {
-  .section--first, .section--about-first, .section--about-second, .section--about-fourth {
+  .section--hero {
+    height: 50vh;
+    padding: 1rem 0.4rem;
+  }
+
+  .hero__title {
+    font-size: 1.4rem;
+  }
+
+  .hero__subtitle {
+    font-size: 0.8rem;
+  }
+
+  .section--about-first, .section--about-second, .section--about-fourth {
     padding: 1rem 0.4rem;
     margin-top: 1rem;
     margin-bottom: 1rem;
