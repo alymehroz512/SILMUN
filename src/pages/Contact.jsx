@@ -124,7 +124,7 @@ function Contact() {
               </h1>
               <p
                 className="second__title text-capitalize text-start mb-5"
-                style={{ color: "#fff", fontSize: "1.4rem" }}
+                style={{ color: "#fff" }}
               >
                 Reach out to connect with top talent and enhance your business
                 performance.

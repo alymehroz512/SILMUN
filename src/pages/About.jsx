@@ -108,7 +108,7 @@ function About() {
                 Being a software service provider, Silmun is a trusted recruitment agency specializing in Salesforce, ServiceNow, AI, and DevOps talent acquisition. With a focus on precision and excellence, we help businesses scale by providing the right professionals to meet their technological and operational needs.
               </p>
               <div className="hero__actions">
-                <Link to="/about" className="btn btn--outline">
+                <Link to="/testimonials" className="btn btn--outline">
                   Read More
                 </Link>
               </div>
