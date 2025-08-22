@@ -40,20 +40,9 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 1rem;
+  gap: 0.5rem;
   flex-wrap: wrap;
-}
-
-.footer-nav a {
-  color: #fff;
-  font-size: 1rem;
-  transition: color 0.3s ease;
-  font-family: 'Barlow', sans-serif;
-}
-
-.footer-nav a:hover {
-  color: #07fbff;
-  text-decoration: none;
+  text-transform: uppercase;
 }
 
 .social-icons {
@@ -107,9 +96,15 @@
 }
 
 .copyright {
-  border-top: 1px solid #e0e0e0;
   padding-top: 1rem;
   margin-top: 2rem;
+}
+
+/* Styling for the animated hr */
+.footer-hr {
+  border: none;
+  height: 3px; /* Thick line */
+  margin: 2rem 0 1rem 0;
 }
 
 .copyright p {
@@ -144,8 +139,8 @@
   }
 
   .social-icon {
-    width: 30px;
-    height: 30px;
+    width: 35px;
+    height: 35px;
   }
 
   .social-icon svg {
@@ -206,7 +201,7 @@
   }
 
   .social-icons {
-    justify-content: center;
+    justify-content: end;
   }
 
   .copyright .text-end {
@@ -219,7 +214,7 @@
   .footer-logo {
     margin-top: 100px;
   }
-  .quick-links , .contact-links {
+  .quick-links, .contact-links {
     margin-top: 5rem;
   }
   .footer {
@@ -228,7 +223,60 @@
 }
 
 @media (max-width: 425px) {
-    .quick-links , .contact-links {
+  .quick-links, .contact-links {
     margin-top: 0rem;
   }
+}
+
+/* Mobile screens (320px, 375px, 425px) */
+@media (max-width: 425px) {
+  .copyright {
+    flex-direction: column-reverse !important;
+    text-align: center !important;
+  }
+
+  .copyright .col-6 {
+    width: 100% !important;
+    text-align: center !important;
+    margin: 0.3rem 0;
+  }
+
+  .social-icons {
+    display: flex;
+    justify-content: center !important;
+    align-items: center;
+    gap: 0px;
+    margin-bottom: 0.5rem;
+  }
+
+  .social-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .social-icon svg {
+    font-size: 1.2rem;
+  }
+}
+
+/* Keep links white by default (inside footer quick links) */
+.footer .footer-nav a,
+.footer .footer-nav a:link,
+.footer .footer-nav a:visited {
+  color: #fff !important;
+  text-decoration: none !important;
+  transition: color 0.25s ease;
+}
+
+/* Force hover/focus color to #07FBFF, overriding Bootstrap .text-white */
+.footer .footer-nav a:hover,
+.footer .footer-nav a:focus,
+.footer .footer-nav a:active,
+.footer .footer-nav a.text-white:hover {
+  color: #07FBFF !important;
+  text-decoration: none !important;
 }

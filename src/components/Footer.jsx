@@ -8,11 +8,26 @@ import {
   FaInstagram,
   FaPhone,
 } from "react-icons/fa";
+import { useSpring, animated as Animated} from "@react-spring/web";
 import FooterLogo from "../assets/footer/footerLogo.svg";
 import "./Footer.css";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+
+  // Pulse animation for hr with shadow and background color
+  const pulse = useSpring({
+    from: {
+      backgroundColor: "#FFFFFF",
+      boxShadow: "0 0 10px 2px rgba(255, 255, 255, 0.7)",
+    },
+    to: {
+      backgroundColor: "#07FBFF",
+      boxShadow: "0 0 10px 2px rgba(7, 251, 255, 0.7)",
+    },
+    config: { tension: 100, friction: 20, mass: 5 }, // Slow, fluid pulse
+    loop: { reverse: true },
+  });
 
   return (
     <footer className="footer bg-cover bg-center text-white">
@@ -69,10 +84,17 @@ const Footer = () => {
             </div>
           </Col>
         </Row>
+        {/* Animated HR with shadow */}
+        <Animated.hr style={pulse} className="footer-hr" />
         <Row className="copyright align-items-center">
           <Col xs={6} className="text-start py-0">
-            <p className="mb-0">
-              &copy; {currentYear} Company Name. All rights reserved.
+            <p className="mb-0 fs-5">
+              &copy; {currentYear}{" "}
+              <span className="text-uppercase" style={{ fontWeight: "bold" }}>
+                <span style={{ color: "#07FBFF" }}>S</span>
+                <span style={{ color: "#FFFFFF" }}>ilmun</span>
+              </span>{" "}
+              - Where Talent Meets Opportunity.
             </p>
           </Col>
           <Col xs={6} className="text-end py-0">
@@ -83,7 +105,7 @@ const Footer = () => {
                 rel="noopener noreferrer"
                 className="mx-2 social-icon"
               >
-                <FaLinkedinIn style={{marginLeft: '2px'}}/>
+                <FaLinkedinIn style={{ marginLeft: "1px" }} />
               </a>
               <a
                 href="https://facebook.com"
@@ -91,7 +113,7 @@ const Footer = () => {
                 rel="noopener noreferrer"
                 className="mx-2 social-icon"
               >
-                <FaFacebookF style={{marginLeft: '2px'}}/>
+                <FaFacebookF style={{ marginLeft: "1px" }} />
               </a>
               <a
                 href="https://instagram.com"
@@ -99,7 +121,7 @@ const Footer = () => {
                 rel="noopener noreferrer"
                 className="mx-2 social-icon"
               >
-                <FaInstagram style={{marginLeft: '2px'}}/>
+                <FaInstagram style={{ marginLeft: "1px" }} />
               </a>
             </div>
           </Col>
