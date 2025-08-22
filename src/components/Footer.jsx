@@ -8,7 +8,7 @@ import {
   FaInstagram,
   FaPhone,
 } from "react-icons/fa";
-import { useSpring, animated as Animated} from "@react-spring/web";
+import { useSpring, animated as Animated } from "@react-spring/web";
 import FooterLogo from "../assets/footer/footerLogo.svg";
 import "./Footer.css";
 
@@ -58,6 +58,9 @@ const Footer = () => {
               </a>
               <a href="/services" className="text-white text-decoration-none">
                 Services
+              </a>
+              <a href="/services" className="text-white text-decoration-none">
+                Testimonials
               </a>
               <a href="/contact" className="text-white text-decoration-none">
                 Contact
