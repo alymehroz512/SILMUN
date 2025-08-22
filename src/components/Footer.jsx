@@ -88,10 +88,10 @@ const Footer = () => {
           </Col>
         </Row>
         {/* Animated HR with shadow */}
-        <Animated.hr style={pulse} className="footer-hr" />
+        <Animated.hr style={pulse} className="footer-hr mb-0" />
         <Row className="copyright align-items-center">
           <Col xs={6} className="text-start py-0">
-            <p className="mb-0 fs-5">
+            <p className="mb-0">
               &copy; {currentYear}{" "}
               <span className="text-uppercase" style={{ fontWeight: "bold" }}>
                 <span style={{ color: "#07FBFF" }}>S</span>
@@ -106,25 +106,25 @@ const Footer = () => {
                 href="https://linkedin.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mx-2 social-icon"
+                className="mx-1 social-icon"
               >
-                <FaLinkedinIn style={{ marginLeft: "1px" }} />
+                <FaLinkedinIn style={{ marginLeft: "1px" , marginTop: '1px' }} />
               </a>
               <a
                 href="https://facebook.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mx-2 social-icon"
+                className="mx-1 social-icon"
               >
-                <FaFacebookF style={{ marginLeft: "1px" }} />
+                <FaFacebookF style={{ marginLeft: "1px" , marginTop: '1px' }} />
               </a>
               <a
                 href="https://instagram.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mx-2 social-icon"
+                className="mx-1 social-icon"
               >
-                <FaInstagram style={{ marginLeft: "1px" }} />
+                <FaInstagram style={{ marginLeft: "1px" , marginTop: '1px' }} />
               </a>
             </div>
           </Col>

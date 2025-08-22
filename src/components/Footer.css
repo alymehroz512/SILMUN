@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap');
 
+
 .footer {
   background-image: url("../assets/footer/footerbackground.svg");
   background-size: cover;
@@ -280,3 +281,5 @@
   color: #07FBFF !important;
   text-decoration: none !important;
 }
+
+
