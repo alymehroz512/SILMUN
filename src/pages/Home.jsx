@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useSpring, animated as Animated, useTrail } from "react-spring";
 import Particles from "react-tsparticles";
@@ -66,17 +66,17 @@ function Home() {
   const services = [
     {
       title: "SALESFORCE",
-      img: SalesForce, // Placeholder; replace with actual Salesforce image import
+      img: SalesForce,
       alt: "Salesforce illustration",
     },
     {
       title: "SERVICE NOW",
-      img: ServiceNow, // Placeholder; replace with actual Service Now image import
+      img: ServiceNow,
       alt: "Service Now illustration",
     },
     {
       title: "E-COMMERCE SITES",
-      img: ECommerce, // Placeholder; replace with actual E-commerce sites image import
+      img: ECommerce,
       alt: "E-commerce sites illustration",
     },
     {
@@ -109,13 +109,55 @@ function Home() {
 
   // State for showing all cards
   const [showAll, setShowAll] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+  const [extraHeight, setExtraHeight] = useState(400);
 
   const extraServices = services.slice(6);
 
+  useEffect(() => {
+    const updateHeight = () => {
+      if (window.innerWidth >= 992) {
+        setExtraHeight(400); // lg screens: 3 cards in one row
+      } else if (window.innerWidth >= 576) {
+        setExtraHeight(700); // sm screens: 2 cards per row
+      } else {
+        setExtraHeight(1000); // xs screens: 1 card per row
+      }
+    };
+
+    updateHeight();
+    window.addEventListener('resize', updateHeight);
+    return () => window.removeEventListener('resize', updateHeight);
+  }, []);
+
+  useEffect(() => {
+    if (showAll) {
+      setIsMounted(true);
+    }
+  }, [showAll]);
+
+  const heightProps = useSpring({
+    maxHeight: showAll ? extraHeight : 0,
+    config: { tension: 120, friction: 14 },
+    onRest: () => {
+      if (!showAll) {
+        setIsMounted(false);
+      }
+    },
+  });
+
   const trails = useTrail(extraServices.length, {
+    reset: showAll,
     from: { opacity: 0, transform: "translateY(50px)" },
-    to: { opacity: 1, transform: "translateY(0px)" },
+    to: { opacity: showAll ? 1 : 0, transform: showAll ? "translateY(0px)" : "translateY(50px)" },
     config: { tension: 200, friction: 20 },
+  });
+
+  const arrowProps = useSpring({
+    loop: { reverse: true },
+    from: { y: 0 },
+    to: { y: 10 },
+    config: { duration: 600 },
   });
 
   // Industries data with unique titles and descriptions
@@ -243,21 +285,21 @@ function Home() {
           <div className="row justify-content-start hero__row mt-5 mb-5">
             <Animated.div
               style={heroSpring}
-              className="col-md-8 hero__col hero__col--content text-start"
+              className="col-12 col-md-10 hero__col hero__col--content text-start"
             >
               <h1 className="hero__title text-uppercase mt-5">
-                <span style={{ color: "#fff" }}>Empowering Businesses with</span>{" "}
+                <span style={{ color: "#fff" }}>Empowering Businesses with <br /></span>{" "} 
                 <span className="hero__brand">
                   <TypeAnimation
                     sequence={["Exceptional Talent", 2000, "", 1000]}
                     wrapper="span"
                     cursor={true}
                     repeat={Infinity}
-                    style={{ color: "#07FBFF" }}
+                    style={{ color: "#07FBFF"}}
                   />
                 </span>
               </h1>
-              <p className="hero__subtitle">
+              <p className="hero__subtitle w-75">
                 We deliver specialized talent across diverse technology domains,
                 helping organizations build the teams that turn vision into
                 reality.
@@ -396,7 +438,7 @@ function Home() {
         <div className="container industries">
           <div className="row align-items-start">
             <div className="col-12 col-lg-6">
-              <h1 className="industries__title" style={{ color: "#222222" , marginTop: '55px' }}>
+              <h1 className="industries__title" style={{ color: "#222222", marginTop: '55px' }}>
                 Industries We Serve
               </h1>
             </div>
@@ -477,36 +519,56 @@ function Home() {
                 </div>
               </div>
             ))}
-            {showAll && extraServices.map((s, i) => (
-              <div className="col-12 col-sm-6 col-lg-4" key={i + 6}>
-                <Animated.div style={trails[i]}>
-                  <div className="work-card">
-                    <div className="work-card__media">
-                      <img src={s.img} alt={s.alt} className="work-card__img" />
-                    </div>
-                    <h5 className="work-card__title">{s.title}</h5>
-                  </div>
-                </Animated.div>
-              </div>
-            ))}
           </div>
+          {isMounted && (
+            <Animated.div style={{ overflow: 'hidden', ...heightProps}}>
+              <div className="row g-4 mt-1">
+                {extraServices.map((s, i) => (
+                  <div className="col-12 col-sm-6 col-lg-4" key={i + 6}>
+                    <Animated.div style={trails[i]}>
+                      <div className="work-card">
+                        <div className="work-card__media">
+                          <img src={s.img} alt={s.alt} className="work-card__img" />
+                        </div>
+                        <h5 className="work-card__title">{s.title}</h5>
+                      </div>
+                    </Animated.div>
+                  </div>
+                ))}
+              </div>
+            </Animated.div>
+          )}
           <div className="whatwedo__controls text-center mt-4">
             {!showAll && (
               <button
                 onClick={() => setShowAll(true)}
                 className="btn whatwedo__btn text-center"
-                style={{color: "#7797A4"}}
+                style={{ color: "#7797A4" }}
               >
-                <FaChevronDown className="whatwedo__icon" />
+                <Animated.span
+                  style={{
+                    display: 'inline-block',
+                    transform: arrowProps.y.to(y => `translateY(${y}px)`),
+                  }}
+                >
+                  <FaChevronDown className="whatwedo__icon" />
+                </Animated.span>
               </button>
             )}
             {showAll && (
               <button
                 onClick={() => setShowAll(false)}
                 className="btn whatwedo__btn text-center"
-                style={{color: "#7797A4"}}
+                style={{ color: "#7797A4" }}
               >
-                <FaChevronUp className="whatwedo__icon" /> 
+                <Animated.span
+                  style={{
+                    display: 'inline-block',
+                    transform: arrowProps.y.to(y => `translateY(${-y}px)`),
+                  }}
+                >
+                  <FaChevronUp className="whatwedo__icon" />
+                </Animated.span>
               </button>
             )}
           </div>

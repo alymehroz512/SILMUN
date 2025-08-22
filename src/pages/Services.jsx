@@ -87,7 +87,7 @@ function Services() {
             style={heroSectionSpring}
             className="row justify-content-start align-items-center hero__content"
           >
-            <div className="col-12 col-md-8 text-left">
+            <div className="col-12 col-md-12 text-left">
               <h1 className="hero__title">Recruitment & Staffing Services</h1>
               <p className="hero__description text-start text-white">
                 Our recruitment services deliver top-tier professionals across

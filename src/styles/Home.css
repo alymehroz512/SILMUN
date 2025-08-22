@@ -303,7 +303,7 @@ html, body { overflow-x: hidden; }
   display: flex; align-items: center; justify-content: center; overflow: hidden;
 }
 .recruitment-card__icon img { width: 36px; height: 36px; object-fit: contain; display: block; }
-.recruitment-card__title { color: #222222; font-size: 1.2rem; margin: 0; line-height: 1.35; }
+.recruitment-card__title { color: #222222; font-size: 1.1rem; margin: 0; line-height: 1.35; }
 @media (max-width: 991px) { .recruitment-card { padding: 14px; } }
 @media (max-width: 575px) {
   .recruitment-card { gap: 12px; border-radius: 16px; }
