@@ -53,7 +53,6 @@ html, body { overflow-x: hidden; }
   color: var(--brand);
   font-size: 3.5rem;
   text-align: left;
-  margin-bottom: 1.5rem;
 }
 
 .hero__description {
