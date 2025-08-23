@@ -123,7 +123,7 @@ function Contact() {
                 Contact Us
               </h1>
               <p
-                className="second__title text-capitalize text-start mb-5"
+                className="second__title text-start mb-5"
                 style={{ color: "#fff" }}
               >
                 Reach out to connect with top talent and enhance your business
@@ -135,7 +135,7 @@ function Contact() {
       </section>
 
       {/* SECOND SECTION */}
-      <section className="section section--second mt-5 mb-5">
+      <section className="section section--second mt-0 mb-5">
         <div className="container-fluid second">
           <Animated.div style={secondSectionSpring}>
             <div className="row g-5 mt-3 mb-3">

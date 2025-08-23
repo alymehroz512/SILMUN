@@ -79,7 +79,7 @@ function Testimonials() {
                 Testimonials
               </h1>
               <p
-                className="hero__subtitle text-capitalize text-start mb-5"
+                className="hero__subtitle text-start mb-5"
                 style={{ color: "#fff" }}
               >
                 At Silmun, we take pride in the success stories we've helped build. Our commitment to excellence in talent acquisition and bespoke software development has earned the trust of industry leaders across diverse sectors. Discover how our clients' experiences reflect the quality, reliability, and impact of our work.

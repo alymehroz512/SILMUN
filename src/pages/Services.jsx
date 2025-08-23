@@ -1,6 +1,6 @@
 import React, { useCallback } from "react";
 import { Link } from "react-router-dom";
-import { useSpring, animated as Animated } from "react-spring";
+import { useSpring, animated as Animated } from "@react-spring/web";
 import Particles from "react-tsparticles";
 import { loadSlim } from "tsparticles-slim";
 import "../styles/Services.css";
@@ -17,7 +17,7 @@ import ECommerceIcon from "../assets/services/CardIcon8.svg";
 
 function Services() {
   // Animation for the hero section
-  const heroSectionSpring = useSpring({
+  const firstSectionSpring = useSpring({
     from: { opacity: 0, transform: "translateY(-50px)" },
     to: { opacity: 1, transform: "translateY(0px)" },
     config: { tension: 50, friction: 12 },
@@ -40,7 +40,7 @@ function Services() {
   return (
     <>
       {/* HERO SECTION */}
-      <section className="section section--hero">
+      <section className="section section--first">
         <Particles
           id="tsparticles"
           init={particlesInit}
@@ -79,24 +79,32 @@ function Services() {
           }}
         />
         <div
-          className="hero__background"
+          className="first__background"
           style={{ backgroundImage: `url(${HeroBackgroundImage})` }}
         ></div>
-        <div className="container">
-          <Animated.div
-            style={heroSectionSpring}
-            className="row justify-content-start align-items-center hero__content"
-          >
-            <div className="col-12 col-md-12 text-left">
-              <h1 className="hero__title">Recruitment & Staffing Services</h1>
-              <p className="hero__description text-start text-white">
+        <div className="container first">
+          <div className="row justify-content-start first__row mt-5 mb-5">
+            <Animated.div
+              style={firstSectionSpring}
+              className="col-md-8 first__col first__col--content text-start"
+            >
+              <h1
+                className="first__title text-capitalize mt-5"
+                style={{ color: "#07FBFF" }}
+              >
+                Recruitment & Staffing Services
+              </h1>
+              <p
+                className="hero__subtitle text-start mb-5"
+                style={{ color: "#fff" }}
+              >
                 Our recruitment services deliver top-tier professionals across
                 key technology domains, driving innovation and operational
                 efficiency. We tailor our solutions to meet your unique needs,
                 ensuring seamless project execution and long-term success.
               </p>
-            </div>
-          </Animated.div>
+            </Animated.div>
+          </div>
         </div>
       </section>
 

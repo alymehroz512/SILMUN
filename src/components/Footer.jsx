@@ -59,7 +59,10 @@ const Footer = () => {
               <a href="/services" className="text-white text-decoration-none">
                 Services
               </a>
-              <a href="/services" className="text-white text-decoration-none">
+              <a href="/portfolio" className="text-white text-decoration-none">
+                Portfolio
+              </a>
+              <a href="/testimonials" className="text-white text-decoration-none">
                 Testimonials
               </a>
               <a href="/contact" className="text-white text-decoration-none">
@@ -108,7 +111,7 @@ const Footer = () => {
                 rel="noopener noreferrer"
                 className="mx-1 social-icon"
               >
-                <FaLinkedinIn style={{ marginLeft: "1px" , marginTop: '1px' }} />
+                <FaLinkedinIn style={{ marginLeft: "1px", marginTop: "1px" }} />
               </a>
               <a
                 href="https://facebook.com"
@@ -116,7 +119,7 @@ const Footer = () => {
                 rel="noopener noreferrer"
                 className="mx-1 social-icon"
               >
-                <FaFacebookF style={{ marginLeft: "1px" , marginTop: '1px' }} />
+                <FaFacebookF style={{ marginLeft: "1px", marginTop: "1px" }} />
               </a>
               <a
                 href="https://instagram.com"
@@ -124,7 +127,7 @@ const Footer = () => {
                 rel="noopener noreferrer"
                 className="mx-1 social-icon"
               >
-                <FaInstagram style={{ marginLeft: "1px" , marginTop: '1px' }} />
+                <FaInstagram style={{ marginLeft: "1px", marginTop: "1px" }} />
               </a>
             </div>
           </Col>
