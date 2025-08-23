@@ -1,6 +1,7 @@
-import React, { useCallback, useState, useEffect } from "react";
+import React, { useCallback, useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { useSpring, animated as Animated, useTrail } from "react-spring";
+import { useSpring, animated as Animated } from "react-spring";
+import { motion, useInView } from "framer-motion";
 import Particles from "react-tsparticles";
 import { loadSlim } from "tsparticles-slim";
 import { TypeAnimation } from "react-type-animation";
@@ -49,7 +50,7 @@ import RS8 from "../assets/home/RS8.svg";
 import Choose from "../assets/home/Choose.svg";
 
 function Home() {
-  // Hero column animations
+  // Hero column animations (retained react spring for hero)
   const heroSpring = useSpring({
     from: { opacity: 0, transform: "translateY(-50px)" },
     to: { opacity: 1, transform: "translateY(0px)" },
@@ -64,47 +65,15 @@ function Home() {
 
   // What We Do (cards data)
   const services = [
-    {
-      title: "SALESFORCE",
-      img: SalesForce,
-      alt: "Salesforce illustration",
-    },
-    {
-      title: "SERVICE NOW",
-      img: ServiceNow,
-      alt: "Service Now illustration",
-    },
-    {
-      title: "E-COMMERCE SITES",
-      img: ECommerce,
-      alt: "E-commerce sites illustration",
-    },
-    {
-      title: "MERN STACK",
-      img: WebDev,
-      alt: "Web development illustration",
-    },
-    {
-      title: "MOBILE APP DEVELOPMENT",
-      img: MobileDev,
-      alt: "Mobile app development illustration",
-    },
-    {
-      title: ".Net DEVELOPMENT",
-      img: GameDev,
-      alt: "Game development illustration",
-    },
+    { title: "SALESFORCE", img: SalesForce, alt: "Salesforce illustration" },
+    { title: "SERVICE NOW", img: ServiceNow, alt: "Service Now illustration" },
+    { title: "E-COMMERCE SITES", img: ECommerce, alt: "E-commerce sites illustration" },
+    { title: "MERN STACK", img: WebDev, alt: "Web development illustration" },
+    { title: "MOBILE APP DEVELOPMENT", img: MobileDev, alt: "Mobile app development illustration" },
+    { title: ".Net DEVELOPMENT", img: GameDev, alt: "Game development illustration" },
     { title: "UI UX DESIGN", img: UIUXDev, alt: "UI/UX design illustration" },
-    {
-      title: "DEVOPS DEVELOPMENT",
-      img: DevOps,
-      alt: "DevOps development illustration",
-    },
-    {
-      title: "ARTIFICIAL INTELLIGENCE",
-      img: SQADev,
-      alt: "Artificial Intelligence illustration",
-    },
+    { title: "DEVOPS DEVELOPMENT", img: DevOps, alt: "DevOps development illustration" },
+    { title: "ARTIFICIAL INTELLIGENCE", img: SQADev, alt: "Artificial Intelligence illustration" },
   ];
 
   // State for showing all cards
@@ -146,69 +115,83 @@ function Home() {
     },
   });
 
-  const trails = useTrail(extraServices.length, {
-    reset: showAll,
-    from: { opacity: 0, transform: "translateY(50px)" },
-    to: { opacity: showAll ? 1 : 0, transform: showAll ? "translateY(0px)" : "translateY(50px)" },
-    config: { tension: 200, friction: 20 },
-  });
+  // Framer Motion animation variants
+  const leftToRight = {
+    hidden: { opacity: 0, x: -100, filter: "blur(5px)" },
+    visible: { opacity: 1, x: 0, filter: "blur(0px)", transition: { duration: 0.8, ease: "easeOut" } },
+  };
 
-  const arrowProps = useSpring({
-    loop: { reverse: true },
-    from: { y: 0 },
-    to: { y: 10 },
-    config: { duration: 600 },
-  });
+  const rightToLeft = {
+    hidden: { opacity: 0, x: 100, filter: "blur(5px)" },
+    visible: { opacity: 1, x: 0, filter: "blur(0px)", transition: { duration: 0.8, ease: "easeOut" } },
+  };
 
-  // Industries data with unique titles and descriptions
+  const topToBottom = {
+    hidden: { opacity: 0, y: -100, filter: "blur(5px)" },
+    visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.8, ease: "easeOut" } },
+  };
+
+  const bottomToTop = {
+    hidden: { opacity: 0, y: 100, filter: "blur(5px)" },
+    visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.8, ease: "easeOut" } },
+  };
+
+  // Refs for in-view detection
+  const heroRef = useRef(null);
+  const firstSectionRef = useRef(null);
+  const industriesRef = useRef(null);
+  const whatWeDoRef = useRef(null);
+  const recruitmentRef = useRef(null);
+  const chooseRef = useRef(null);
+
+  const heroInView = useInView(heroRef, { once: false, margin: "-10% 0px" });
+  const firstSectionInView = useInView(firstSectionRef, { once: false, margin: "-10% 0px" });
+  const industriesInView = useInView(industriesRef, { once: false, margin: "-10% 0px" });
+  const whatWeDoInView = useInView(whatWeDoRef, { once: false, margin: "-10% 0px" });
+  const recruitmentInView = useInView(recruitmentRef, { once: false, margin: "-10% 0px" });
+  const chooseInView = useInView(chooseRef, { once: false, margin: "-10% 0px" });
+
+  // Industries data
   const industries = [
     {
       name: "Healthcare Services",
       image: CarouselImage1,
-      description:
-        "Providing innovative solutions to enhance patient care, streamline operations, and improve overall healthcare outcomes across the industry.",
+      description: "Providing innovative solutions to enhance patient care, streamline operations, and improve overall healthcare outcomes across the industry.",
     },
     {
       name: "FinTech & Banking",
       image: CarouselImage2,
-      description:
-        "Offering advanced technology solutions that improve security, efficiency, and customer experience in the financial and banking sectors.",
+      description: "Offering advanced technology solutions that improve security, efficiency, and customer experience in the financial and banking sectors.",
     },
     {
       name: "E-Commerce & Retail",
       image: CarouselImage3,
-      description:
-        "Delivering end-to-end e-commerce solutions, from custom storefronts to secure payment systems, for a seamless online shopping experience.",
+      description: "Delivering end-to-end e-commerce solutions, from custom storefronts to secure payment systems, for a seamless online shopping experience.",
     },
     {
       name: "Edu. Techs & E-learning",
       image: CarouselImage4,
-      description:
-        "Creating scalable, technology-driven platforms that enhance learning engagement, accessibility, and educational outcomes across all sectors.",
+      description: "Creating scalable, technology-driven platforms that enhance learning engagement, accessibility, and educational outcomes across all sectors.",
     },
     {
       name: "Logistics & Supply Chain",
       image: CarouselImage5,
-      description:
-        "Streamlining logistics and supply chain operations with technology-driven solutions for improved efficiency, visibility, and performance.",
+      description: "Streamlining logistics and supply chain operations with technology-driven solutions for improved efficiency, visibility, and performance.",
     },
     {
       name: "CRM Services",
       image: CarouselImage6,
-      description:
-        "Offering CRM solutions with Salesforce and ServiceNow to automate workflows, optimize customer relationships, and drive business efficiency.",
+      description: "Offering CRM solutions with Salesforce and ServiceNow to automate workflows, optimize customer relationships, and drive business efficiency.",
     },
     {
       name: "Startups & SMBs",
       image: CarouselImage7,
-      description:
-        "Providing scalable solutions, strategic planning, and technology to foster the growth and long-term success of startups and SMBs.",
+      description: "Providing scalable solutions, strategic planning, and technology to foster the growth and long-term success of startups and SMBs.",
     },
     {
       name: "AI Driven Solutions",
       image: CarouselImage8,
-      description:
-        "Leveraging AI technology to optimize business operations with data-driven insights, automation, and intelligent decision-making for growth.",
+      description: "Leveraging AI technology to optimize business operations with data-driven insights, automation, and intelligent decision-making for growth.",
     },
   ];
 
@@ -228,22 +211,32 @@ function Home() {
     if (emblaApi) emblaApi.scrollNext();
   }, [emblaApi]);
 
-  // Recruitment Solutions (8 items)
+  // Recruitment Solutions
   const recruitmentSolutions = [
     { title: "IT Staffing Services", icon: RS1 },
     { title: "Technical Talent Acquisition", icon: RS2 },
     { title: "Executive Search (CTO, CIO, etc.)", icon: RS3 },
     { title: "Contract & Remote Hiring", icon: RS4 },
-    { title: "Freelance & Project-Based ", icon: RS5 },
+    { title: "Freelance & Project-Based", icon: RS5 },
     { title: "Staff Augmentation", icon: RS6 },
     { title: "Recruitment Process Outsourcing (RPO)", icon: RS7 },
     { title: "Offshore / Nearshore Hiring Solutions", icon: RS8 },
   ];
 
+  // Keywords for the hero section
+  const keywords = ["INNOVATIVE", "RELIABLE", "EFFICIENT", "COST EFFECTIVE"];
+
   return (
     <>
       {/* HERO SECTION */}
-      <section className="section section--hero" style={{ backgroundImage: `url(${HomeHeroImage})` }}>
+      <motion.section
+        className="section section--hero"
+        style={{ backgroundImage: `url(${HomeHeroImage})` }}
+        ref={heroRef}
+        initial="hidden"
+        animate={heroInView ? "visible" : "hidden"}
+        variants={leftToRight}
+      >
         <Particles
           id="tsparticles"
           init={particlesInit}
@@ -261,18 +254,8 @@ function Home() {
             },
             particles: {
               color: { value: "#07FBFF" },
-              links: {
-                color: "#07FBFF",
-                distance: 150,
-                enable: true,
-                opacity: 0.5,
-                width: 1,
-              },
-              move: {
-                enable: true,
-                speed: 1.5,
-                outModes: { default: "bounce" },
-              },
+              links: { color: "#07FBFF", distance: 150, enable: true, opacity: 0.5, width: 1 },
+              move: { enable: true, speed: 1.5, outModes: { default: "bounce" } },
               number: { value: 50, density: { enable: true, area: 800 } },
               opacity: { value: 0.5 },
               shape: { type: "circle" },
@@ -285,345 +268,359 @@ function Home() {
           <div className="row justify-content-start hero__row mt-5 mb-5">
             <Animated.div
               style={heroSpring}
-              className="col-12 col-md-10 hero__col hero__col--content text-start"
+              className="col-12 col-md-12 hero__col hero__col--content text-start"
             >
-              <h1 className="hero__title text-uppercase mt-5">
-                <span style={{ color: "#fff" }}>Empowering Businesses with <br /></span>{" "} 
+              <motion.h1 className="hero__title text-uppercase mt-5" variants={leftToRight}>
+                <span style={{ color: "#fff" }}>Empowering Businesses with <br /></span>{" "}
                 <span className="hero__brand">
                   <TypeAnimation
                     sequence={["Exceptional Talent", 2000, "", 1000]}
                     wrapper="span"
                     cursor={true}
                     repeat={Infinity}
-                    style={{ color: "#07FBFF"}}
+                    style={{ color: "#07FBFF" }}
                   />
                 </span>
-              </h1>
-              <p className="hero__subtitle w-75">
+              </motion.h1>
+              <motion.p className="hero__subtitle w-75" variants={rightToLeft}>
                 We deliver specialized talent across diverse technology domains,
-                helping organizations build the teams that turn vision into
-                reality.
-              </p>
-              <div className="hero__keywords d-flex align-items-center gap-2 flex-wrap flex-lg-nowrap">
-                <span className="hero__badge" style={{ marginTop: "-3px", color: "#fff" }}>
-                  INNOVATIVE
-                </span>
-                <div className="vr hero__vr d-none d-sm-inline-block" style={{ backgroundColor: "#07FBFF" }}></div>
-                <span className="hero__badge" style={{ marginTop: "-3px", color: "#fff" }}>
-                  RELIABLE
-                </span>
-                <div className="vr hero__vr d-none d-sm-inline-block" style={{ backgroundColor: "#07FBFF" }}></div>
-                <span className="hero__badge" style={{ marginTop: "-3px", color: "#fff" }}>
-                  EFFICIENT
-                </span>
-                <div className="vr hero__vr d-none d-sm-inline-block" style={{ backgroundColor: "#07FBFF" }}></div>
-                <span className="hero__badge" style={{ marginTop: "-3px", color: "#fff" }}>
-                  COST EFFECTIVE
-                </span>
-              </div>
-              <div className="hero__actions">
+                helping organizations build the teams that turn vision into reality.
+              </motion.p>
+              <motion.div className="hero__keywords" variants={topToBottom}>
+                <div className="hero__keywords-inline d-none d-sm-flex align-items-center gap-2 flex-wrap flex-lg-nowrap">
+                  {keywords.map((keyword, index) => (
+                    <React.Fragment key={index}>
+                      <span className="hero__badge" style={{ marginTop: "-3px", color: "#fff" }}>
+                        {keyword}
+                      </span>
+                      {index < keywords.length - 1 && (
+                        <div className="vr hero__vr" style={{ backgroundColor: "#07FBFF" }}></div>
+                      )}
+                    </React.Fragment>
+                  ))}
+                </div>
+                <ul className="hero__keywords-list d-sm-none list-unstyled">
+                  {keywords.map((keyword, index) => (
+                    <li key={index} className="hero__badge">{keyword}</li>
+                  ))}
+                </ul>
+              </motion.div>
+              <motion.div className="hero__actions" variants={bottomToTop}>
                 <Link to="/contact" className="btn btn--outline text-uppercase">
                   get in touch
                 </Link>
-              </div>
+              </motion.div>
             </Animated.div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* FIRST SECTION */}
-      <section className="section section--first mt-5 mb-5">
+      <motion.section
+        className="section section--first mt-5 mb-5"
+        ref={firstSectionRef}
+        initial="hidden"
+        animate={firstSectionInView ? "visible" : "hidden"}
+        variants={leftToRight}
+      >
         <div className="container first">
-          <header className="first__header">
-            <h1 className="first__eyebrow">WHO WE ARE</h1>
-            <p className="first__lead">
+          <motion.header className="first__header" variants={leftToRight}>
+            <motion.h1 className="first__eyebrow" variants={leftToRight}>
+              WHO WE ARE
+            </motion.h1>
+            <motion.p className="first__lead" variants={rightToLeft}>
               We are a trusted recruitment partner helping businesses secure the
               right talent to excel in the digital era. With expertise across
               multiple technology domains, we match organizations with skilled
               professionals who bring innovation, agility, and results. Besides
-              Being a service provider we specialize in providing tailored
-              solutions.
-            </p>
-          </header>
-          <div className="first__sec">
+              being a service provider we specialize in providing tailored solutions.
+            </motion.p>
+          </motion.header>
+          <motion.div className="first__sec" variants={topToBottom}>
             <div className="row g-4 first__split p-2 mt-2 mb-2">
               <div className="col-12 col-lg-6 mb-2">
-                <div className="first__panel first__panel--left">
-                  <p className="first__subheading">
+                <motion.div className="first__panel first__panel--left" variants={leftToRight}>
+                  <motion.p className="first__subheading" variants={leftToRight}>
                     Solution for your Business
-                  </p>
-                  <h3 className="first__title-lg">
+                  </motion.p>
+                  <motion.h3 className="first__title-lg" variants={leftToRight}>
                     Strategic Solutions for Optimized Growth
-                  </h3>
-                </div>
+                  </motion.h3>
+                </motion.div>
               </div>
               <div className="col-12 col-lg-6 mb-2">
-                <div className="first__panel first__panel--right">
-                  <p className="first__statement">
+                <motion.div className="first__panel first__panel--right" variants={rightToLeft}>
+                  <motion.p className="first__statement" variants={rightToLeft}>
                     Our recruitment solutions are designed to meet the unique
                     needs of your business. With a focus on long-term success,
                     we ensure seamless integration of professionals who drive
                     innovation and deliver results.
-                  </p>
-                </div>
+                  </motion.p>
+                </motion.div>
               </div>
             </div>
             <div className="row g-4 first__cards mt-2">
-              <div className="col-12 col-md-4">
-                <div className="first-card text-start">
-                  <div className="first-card__icon">
-                    <img
-                      src={FirstSectionCardImg}
-                      alt="First section card image"
-                      className="card-img img-fluid"
-                    />
-                  </div>
-                  <h4 className="first-card__title mt-1">
-                    Best Business Solution
-                  </h4>
-                  <p className="first-card__text">
-                    Aligning exceptional talent with your business objectives to
-                    create sustainable, high-impact solutions. We deliver
-                    recruitment strategies that seamlessly integrate into your
-                    operations, ensuring measurable value and long-term
-                    strength.
-                  </p>
+              {[
+                {
+                  img: FirstSectionCardImg,
+                  title: "Best Business Solution",
+                  text: "Aligning exceptional talent with your business objectives to create sustainable, high-impact solutions. We deliver recruitment strategies that seamlessly integrate into your operations, ensuring measurable value and long-term strength.",
+                },
+                {
+                  img: FirstSectionCardImg2,
+                  title: "Business Growth Planning",
+                  text: "Guiding your organization toward growth through strategic talent placement and technology expertise. Our approach empowers you to seize opportunities, enhance capabilities, and remain adaptable in an evolving market.",
+                },
+                {
+                  img: FirstSectionCardImg3,
+                  title: "Search Optimization",
+                  text: "Optimizing the recruitment lifecycle with precision sourcing to secure the right talent every time. Leveraging advanced analytics and industry insights, we accelerate hiring and ensure exceptional talent retention.",
+                },
+              ].map((card, index) => (
+                <div className="col-12 col-md-4" key={index}>
+                  <motion.div className="first-card text-start" variants={topToBottom}>
+                    <div className="first-card__icon">
+                      <img src={card.img} alt={`Card image ${index + 1}`} className="card-img img-fluid" />
+                    </div>
+                    <motion.h4 className="first-card__title mt-1" variants={leftToRight}>
+                      {card.title}
+                    </motion.h4>
+                    <motion.p className="first-card__text" variants={rightToLeft}>
+                      {card.text}
+                    </motion.p>
+                  </motion.div>
                 </div>
-              </div>
-              <div className="col-12 col-md-4">
-                <div className="first-card text-start">
-                  <div className="first-card__icon">
-                    <img
-                      src={FirstSectionCardImg2}
-                      alt="Second section card image"
-                      className="card-img img-fluid"
-                    />
-                  </div>
-                  <h4 className="first-card__title">
-                    Business Growth Planning
-                  </h4>
-                  <p className="first-card__text">
-                    Guiding your organization toward growth through strategic
-                    talent placement and technology expertise. Our approach
-                    empowers you to seize opportunities, enhance capabilities,
-                    and remain adaptable in an evolving market.
-                  </p>
-                </div>
-              </div>
-              <div className="col-12 col-md-4">
-                <div className="first-card text-start">
-                  <div className="first-card__icon">
-                    <img
-                      src={FirstSectionCardImg3}
-                      alt="Third section card image"
-                      className="card-img img-fluid"
-                    />
-                  </div>
-                  <h4 className="first-card__title">Search Optimization</h4>
-                  <p className="first-card__text">
-                    Optimizing the recruitment lifecycle with precision sourcing
-                    to secure the right talent every time. Leveraging advanced
-                    analytics and industry insights, we accelerate hiring and
-                    ensure exceptional talent retention.
-                  </p>
-                </div>
-              </div>
+              ))}
             </div>
-          </div>
+          </motion.div>
         </div>
-      </section>
+      </motion.section>
 
       {/* THIRD SECTION: INDUSTRIES WE SERVE */}
-      <section className="section section--industries">
+      <motion.section
+        className="section section--industries"
+        ref={industriesRef}
+        initial="hidden"
+        animate={industriesInView ? "visible" : "hidden"}
+        variants={leftToRight}
+      >
         <div className="container industries">
           <div className="row align-items-start">
             <div className="col-12 col-lg-6">
-              <h1 className="industries__title" style={{ color: "#222222", marginTop: '55px' }}>
+              <motion.h1
+                className="industries__title"
+                style={{ color: "#222222", marginTop: '55px' }}
+                variants={leftToRight}
+              >
                 Industries We Serve
-              </h1>
+              </motion.h1>
             </div>
             <div className="col-12 col-lg-6 mt-4 mt-lg-0">
-              <p
-                className="industries__description"
-                style={{ color: "#6C6C6C" }}
-              >
+              <motion.p className="industries__description" style={{ color: "#6C6C6C" }} variants={rightToLeft}>
                 At Silmun, we partner with a wide range of industries, providing
                 tailored recruitment and technology solutions that foster growth
                 and innovation. By collaborating closely with each sector, we
                 leverage our expertise to streamline hiring processes, enhance
                 operational capabilities, and drive sustainable success.
-              </p>
+              </motion.p>
             </div>
           </div>
           <div className="industries__carousel mt-5 mb-5" ref={emblaRef}>
             <div className="industries__carousel-container">
               {industries.map((industry, i) => (
-                <div className="industries__carousel-slide" key={i}>
-                  <div
-                    className="industries__item"
-                    style={{ backgroundImage: `url(${industry.image})` }}
-                  >
-                    <div className="industries__item-content">
-                      <h3 className="industries__item-title">
+                <motion.div
+                  className="industries__carousel-slide"
+                  key={i}
+                  initial="hidden"
+                  animate={industriesInView ? "visible" : "hidden"}
+                  variants={bottomToTop}
+                >
+                  <div className="industries__item" style={{ backgroundImage: `url(${industry.image})` }}>
+                    <motion.div className="industries__item-content" variants={bottomToTop}>
+                      <motion.h3 className="industries__item-title" variants={leftToRight}>
                         {industry.name}
-                      </h3>
-                      <p className="industries__item-text">
+                      </motion.h3>
+                      <motion.p className="industries__item-text" variants={rightToLeft}>
                         {industry.description}
-                      </p>
-                    </div>
+                      </motion.p>
+                    </motion.div>
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>
-          <div className="industries__controls mx-3">
-            <button
+          <motion.div className="industries__controls mx-3" variants={bottomToTop}>
+            <motion.button
               onClick={scrollPrev}
               className="btn industries__btn text-center text-white"
               style={{ backgroundColor: "#234756" }}
+              variants={leftToRight}
             >
               <FaChevronLeft className="industries__icon" />
-            </button>
-            <button
+            </motion.button>
+            <motion.button
               onClick={scrollNext}
               className="btn industries__btn text-center text-white"
               style={{ backgroundColor: "#234756" }}
+              variants={rightToLeft}
             >
               <FaChevronRight className="industries__icon" />
-            </button>
-          </div>
+            </motion.button>
+          </motion.div>
         </div>
-      </section>
+      </motion.section>
 
       {/* SECOND SECTION: WHAT WE DO */}
-      <section className="section section--whatwedo">
+      <motion.section
+        className="section section--whatwedo"
+        ref={whatWeDoRef}
+        initial="hidden"
+        animate={whatWeDoInView ? "visible" : "hidden"}
+        variants={leftToRight}
+      >
         <div className="container whatwedo">
-          <header className="whatwedo__header text-center mb-5">
-            <h2 className="whatwedo__title">HAVE A LOOK AT WHAT WE DO</h2>
-            <p className="whatwedo__description">
+          <motion.header className="whatwedo__header text-center mb-5" variants={leftToRight}>
+            <motion.h2 className="whatwedo__title" variants={leftToRight}>
+              HAVE A LOOK AT WHAT WE DO
+            </motion.h2>
+            <motion.p className="whatwedo__description" variants={rightToLeft}>
               We specialize in providing tailored recruitment solutions that
               connect businesses with exceptional talent across diverse
               technology domains. From building high-performing teams to driving
               digital transformation, our focus is on delivering results that
               propel your business forward.
-            </p>
-          </header>
+            </motion.p>
+          </motion.header>
           <div className="row g-4 whatwedo__grid mt-5">
             {services.slice(0, 6).map((s, i) => (
               <div className="col-12 col-sm-6 col-lg-4" key={i}>
-                <div className="work-card">
-                  <div className="work-card__media">
+                <motion.div className="work-card" variants={topToBottom}>
+                  <motion.div className="work-card__media" variants={topToBottom}>
                     <img src={s.img} alt={s.alt} className="work-card__img" />
-                  </div>
-                  <h5 className="work-card__title">{s.title}</h5>
-                </div>
+                  </motion.div>
+                  <motion.h5 className="work-card__title" variants={leftToRight}>
+                    {s.title}
+                  </motion.h5>
+                </motion.div>
               </div>
             ))}
           </div>
           {isMounted && (
-            <Animated.div style={{ overflow: 'hidden', ...heightProps}}>
+            <Animated.div style={{ overflow: 'hidden', ...heightProps }}>
               <div className="row g-4 mt-1">
                 {extraServices.map((s, i) => (
                   <div className="col-12 col-sm-6 col-lg-4" key={i + 6}>
-                    <Animated.div style={trails[i]}>
-                      <div className="work-card">
-                        <div className="work-card__media">
+                    <Animated.div>
+                      <motion.div className="work-card" variants={topToBottom}>
+                        <motion.div className="work-card__media" variants={topToBottom}>
                           <img src={s.img} alt={s.alt} className="work-card__img" />
-                        </div>
-                        <h5 className="work-card__title">{s.title}</h5>
-                      </div>
+                        </motion.div>
+                        <motion.h5 className="work-card__title" variants={leftToRight}>
+                          {s.title}
+                        </motion.h5>
+                      </motion.div>
                     </Animated.div>
                   </div>
                 ))}
               </div>
             </Animated.div>
           )}
-          <div className="whatwedo__controls text-center mt-4">
+          <motion.div className="whatwedo__controls text-center mt-4" variants={bottomToTop}>
             {!showAll && (
-              <button
+              <motion.button
                 onClick={() => setShowAll(true)}
                 className="btn whatwedo__btn text-center"
                 style={{ color: "#7797A4" }}
+                variants={bottomToTop}
               >
-                <Animated.span
-                  style={{
-                    display: 'inline-block',
-                    transform: arrowProps.y.to(y => `translateY(${y}px)`),
-                  }}
-                >
+                <Animated.span style={{ display: 'inline-block' }}>
                   <FaChevronDown className="whatwedo__icon" />
                 </Animated.span>
-              </button>
+              </motion.button>
             )}
             {showAll && (
-              <button
+              <motion.button
                 onClick={() => setShowAll(false)}
                 className="btn whatwedo__btn text-center"
                 style={{ color: "#7797A4" }}
+                variants={bottomToTop}
               >
-                <Animated.span
-                  style={{
-                    display: 'inline-block',
-                    transform: arrowProps.y.to(y => `translateY(${-y}px)`),
-                  }}
-                >
+                <Animated.span style={{ display: 'inline-block' }}>
                   <FaChevronUp className="whatwedo__icon" />
                 </Animated.span>
-              </button>
+              </motion.button>
             )}
-          </div>
+          </motion.div>
         </div>
-      </section>
+      </motion.section>
 
       {/* FOURTH SECTION: RECRUITMENT SOLUTIONS */}
-      <section className="section section--recruitment">
-        <div className="recruitment container">
-          <header className="recruitment__header text-center mb-5">
-            <h2 className="recruitment__title">Recruitment Solutions</h2>
-          </header>
-
+      <motion.section
+        className="section section--recruitment"
+        ref={recruitmentRef}
+        initial="hidden"
+        animate={recruitmentInView ? "visible" : "hidden"}
+        variants={leftToRight}
+      >
+        <div className="container recruitment">
+          <motion.header className="recruitment__header text-center mb-5" variants={leftToRight}>
+            <motion.h2 className="recruitment__title" variants={leftToRight}>
+              Recruitment Solutions
+            </motion.h2>
+          </motion.header>
           <div className="row g-4 recruitment__grid mb-3">
             {recruitmentSolutions.map((item, idx) => (
               <div className="col-12 col-sm-6 col-lg-3" key={idx}>
-                <div className="recruitment-card">
-                  <div className="recruitment-card__icon">
+                <motion.div className="recruitment-card" variants={topToBottom}>
+                  <motion.div className="recruitment-card__icon" variants={topToBottom}>
                     <img src={item.icon} alt={`${item.title} icon`} />
-                  </div>
-                  <h5 className="recruitment-card__title">{item.title}</h5>
-                </div>
+                  </motion.div>
+                  <motion.h5 className="recruitment-card__title" variants={leftToRight}>
+                    {item.title}
+                  </motion.h5>
+                </motion.div>
               </div>
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* FIFTH SECTION: WHY CHOOSE US */}
-      <section className="section section--choose mb-5">
-        <div className="choose container">
+      <motion.section
+        className="section section--choose mb-5"
+        ref={chooseRef}
+        initial="hidden"
+        animate={chooseInView ? "visible" : "hidden"}
+        variants={leftToRight}
+      >
+        <div className="container choose">
           <div className="choose__grid">
-            {/* Heading */}
-            <div className="choose__heading mt-3">
-              <h1 className="choose__title">Why Choose Us</h1>
-            </div>
-
-            {/* Image */}
-            <div className="choose__image-wrap">
-              <img src={Choose} alt="Why Choose Us" className="choose__image" />
-            </div>
-
-            {/* Bullets */}
-            <div className="choose__bulletbox mt-5">
+            <motion.div className="choose__heading mt-3" variants={leftToRight}>
+              <motion.h1 className="choose__title" variants={leftToRight}>
+                Why Choose Us
+              </motion.h1>
+            </motion.div>
+            <motion.div className="choose__image-wrap" variants={rightToLeft}>
+              <motion.img src={Choose} alt="Why Choose Us" className="choose__image" variants={rightToLeft} />
+            </motion.div>
+            <motion.div className="choose__bulletbox mt-5" variants={topToBottom}>
               <ul className="choose__list">
-                <li>Round-the-Clock Global Support</li>
-                <li>98% Placement Success Rate</li>
-                <li>Access to 20,000+ Pre-Vetted IT Professionals</li>
-                <li>Speed of Hiring (e.g., Talent in 48 Hours)</li>
-                <li>Our Presence on Platforms: Upwork, Clutch, LinkedIn</li>
+                {[
+                  "Round-the-Clock Global Support",
+                  "98% Placement Success Rate",
+                  "Access to 20,000+ Pre-Vetted IT Professionals",
+                  "Speed of Hiring (e.g., Talent in 48 Hours)",
+                  "Our Presence on Platforms: Upwork, Clutch, LinkedIn",
+                ].map((item, index) => (
+                  <motion.li key={index} variants={bottomToTop}>
+                    {item}
+                  </motion.li>
+                ))}
               </ul>
-            </div>
+            </motion.div>
           </div>
         </div>
-      </section>
+      </motion.section>
     </>
   );
 }
