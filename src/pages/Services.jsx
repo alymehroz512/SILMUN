@@ -115,11 +115,11 @@ function Services() {
                 efficiency. We tailor our solutions to meet your unique needs,
                 ensuring seamless project execution and long-term success.
               </motion.p>
-              <motion.div className="hero__actions" variants={bottomToTop}>
+              {/* <motion.div className="hero__actions" variants={bottomToTop}>
                 <Link to="#" className="btn btn--outline">
                   Read More
                 </Link>
-              </motion.div>
+              </motion.div> */}
             </motion.div>
           </motion.div>
         </div>
