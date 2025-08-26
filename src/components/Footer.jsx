@@ -1,5 +1,6 @@
 import React from "react";
 import { Container, Row, Col } from "react-bootstrap";
+import { Link } from "react-router-dom";
 import {
   FaMapMarkerAlt,
   FaEnvelope,
@@ -50,24 +51,24 @@ const Footer = () => {
           <Col md={3} className="text-start mb-4">
             <h5 className="mb-3 fw-semibold quick-links">Quick Links</h5>
             <div className="footer-nav d-flex flex-column align-items-start">
-              <a href="/" className="text-white text-decoration-none">
+              <Link to="/" className="text-white text-decoration-none">
                 Home
-              </a>
-              <a href="/about" className="text-white text-decoration-none">
+              </Link>
+              <Link to="/about" className="text-white text-decoration-none">
                 About
-              </a>
-              <a href="/services" className="text-white text-decoration-none">
+              </Link>
+              <Link to="/services" className="text-white text-decoration-none">
                 Services
-              </a>
-              <a href="/portfolio" className="text-white text-decoration-none">
+              </Link>
+              <Link to="/portfolio" className="text-white text-decoration-none">
                 Portfolio
-              </a>
-              <a href="/testimonials" className="text-white text-decoration-none">
+              </Link>
+              <Link to="/testimonials" className="text-white text-decoration-none">
                 Testimonials
-              </a>
-              <a href="/contact" className="text-white text-decoration-none">
+              </Link>
+              <Link to="/contact" className="text-white text-decoration-none">
                 Contact
-              </a>
+              </Link>
             </div>
           </Col>
 
