@@ -540,7 +540,7 @@ function Home() {
           <div className="row g-4 recruitment__grid mb-3">
             {recruitmentSolutions.map((item, idx) => (
               <div className="col-12 col-sm-6 col-lg-3" key={idx}>
-                <motion.div className="work-card" variants={bottomToTop}>
+                <motion.div className="recruitment-card" variants={bottomToTop}>
                   <motion.div className="recruitment-card__icon" variants={bottomToTop}>
                     <motion.img src={item.icon} alt={`${item.title} icon`} variants={bottomToTop} />
                   </motion.div>
