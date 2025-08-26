@@ -131,7 +131,7 @@ html, body { overflow-x: hidden; }
   font-size: 1.2rem; 
   font-weight: 900;
 }
-.hero__vr { width: 2px; height: 1.25rem; background-color: var(--brand); opacity: 0.85; }
+.hero__vr { width: 5px; height: 1.25rem; background-color: var(--brand); opacity: 0.85; }
 
 .hero__divider, .hero__divider--lg-only { display: none; }
 
@@ -245,7 +245,8 @@ html, body { overflow-x: hidden; }
 .section--first { 
   padding: 4rem 1rem 4.5rem; 
   background: transparent; 
-  margin: 0; 
+  margin: 0;
+  
 }
 
 .first { width: 100%; max-width: 1200px; margin: 0 auto; }

@@ -31,24 +31,20 @@ html, body {
    FIRST SECTION
    ========================================================== */
 .section--first {
-  min-height: 60vh;
+  min-height: 100vh;
   padding: 3rem 1.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: visible;
   position: relative;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .first__background {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-size: cover;
-  background-position: center;
-  z-index: -1;
+  display: none; /* Background now applied directly to section--first */
 }
 
 .first {

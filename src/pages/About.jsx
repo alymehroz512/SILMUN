@@ -1,264 +1,304 @@
-import React, { useCallback } from "react";
+import React, { useRef } from "react";
 import { Link } from "react-router-dom";
-import { useSpring, animated as Animated } from "react-spring";
-import Particles from "react-tsparticles";
-import { loadSlim } from "tsparticles-slim";
+import { motion, useInView } from "framer-motion";
 import "../styles/About.css";
 
 // Local images
-import AboutHeroImage from '../assets/about/abouthero.svg'
+import AboutHeroImage from '../assets/about/abouthero.png';
 import AboutFirstSectionNew from "../assets/about/aboutfirstsection.svg";
 import SecondSectionImage1 from "../assets/about/secondsectionImage1.svg";
 import SecondSectionImage2 from "../assets/about/secondsectionImage2.svg";
 import FourthSectionImage from "../assets/about/sixsectionImage.svg";
 
 function About() {
-  // First section animations
-  const firstSectionSpring = useSpring({
-    from: { opacity: 0, transform: "translateY(-50px)" },
-    to: { opacity: 1, transform: "translateY(0px)" },
-    config: { tension: 50, friction: 12 },
-    delay: 200,
-  });
+  // Framer Motion animation variants
+  const topToBottom = {
+    hidden: { opacity: 0, y: -100, filter: "blur(5px)" },
+    visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.8, ease: "easeOut" } },
+  };
 
-  // Animation for the second section
-  const firstSectionSpringNew = useSpring({
-    from: { opacity: 0, transform: "translateY(50px)" },
-    to: { opacity: 1, transform: "translateY(0px)" },
-    config: { tension: 50, friction: 12 },
-    delay: 400,
-  });
+  const bottomToTop = {
+    hidden: { opacity: 0, y: 100, filter: "blur(5px)" },
+    visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.8, ease: "easeOut" } },
+  };
 
-  // Animation for the third section
-  const secondSectionSpring = useSpring({
-    from: { opacity: 0, transform: "translateY(50px)" },
-    to: { opacity: 1, transform: "translateY(0px)" },
-    config: { tension: 50, friction: 12 },
-    delay: 600,
-  });
+  // Refs for in-view detection
+  const heroRef = useRef(null);
+  const firstSectionRef = useRef(null);
+  const secondSectionRef = useRef(null);
+  const fourthSectionRef = useRef(null);
 
-  // Animation for the fourth section
-  const fourthSectionSpring = useSpring({
-    from: { opacity: 0, transform: "translateY(50px)" },
-    to: { opacity: 1, transform: "translateY(0px)" },
-    config: { tension: 50, friction: 12 },
-    delay: 1000,
-  });
-
-  // tsParticles init
-  const particlesInit = useCallback(async (engine) => {
-    await loadSlim(engine);
-  }, []);
+  // Adjusted margin to ensure sections animate only when fully in view
+  const heroInView = useInView(heroRef, { once: false, margin: "-20% 0px" });
+  const firstSectionInView = useInView(firstSectionRef, { once: false, margin: "-20% 0px" });
+  const secondSectionInView = useInView(secondSectionRef, { once: false, margin: "-20% 0px" });
+  const fourthSectionInView = useInView(fourthSectionRef, { once: false, margin: "-20% 0px" });
 
   return (
     <>
-      {/* FIRST SECTION (HERO) */}
-      <section className="section section--hero">
-        <Particles
-          id="tsparticles"
-          init={particlesInit}
-          className="hero__particles"
-          options={{
-            fullScreen: { enable: false },
-            background: { color: { value: "transparent" } },
-            fpsLimit: 60,
-            interactivity: {
-              events: {
-                onHover: { enable: true, mode: "repulse" },
-                resize: true,
-              },
-              modes: { repulse: { distance: 100, duration: 0.4 } },
-            },
-            particles: {
-              color: { value: "#07FBFF" },
-              links: {
-                color: "#07FBFF",
-                distance: 150,
-                enable: true,
-                opacity: 0.5,
-                width: 1,
-              },
-              move: {
-                enable: true,
-                speed: 1.5,
-                outModes: { default: "bounce" },
-              },
-              number: { value: 50, density: { enable: true, area: 800 } },
-              opacity: { value: 0.5 },
-              shape: { type: "circle" },
-              size: { value: { min: 1, max: 5 } },
-            },
-            detectRetina: true,
-          }}
-        />
-        <div
-          className="hero__background"
-          style={{ backgroundImage: `url(${AboutHeroImage})` }}
-        ></div>
+      {/* HERO SECTION */}
+      <motion.section
+        className="section section--hero"
+        style={{ backgroundImage: `url(${AboutHeroImage})` }}
+        ref={heroRef}
+        initial="hidden"
+        animate={heroInView ? "visible" : "hidden"}
+        variants={topToBottom}
+      >
         <div className="container hero">
-          <Animated.div
-            style={firstSectionSpring}
-            className="row justify-content-start align-items-center hero__content"
+          <motion.div
+            className="row justify-content-start hero__row mt-5 mb-5"
+            variants={topToBottom}
           >
-            <div className="col-md-8 hero__col hero__col--content text-start">
-              <h1 className="hero__title text-capitalize" style={{ color: '#07FBFF' }}>
+            <motion.div
+              className="col-12 col-md-12 hero__col hero__col--content text-start"
+              variants={bottomToTop}
+            >
+              <motion.h1
+                className="hero__title text-capitalize"
+                style={{ color: '#07FBFF' }}
+                variants={topToBottom}
+              >
                 about us
-              </h1>
-              <p className="hero__subtitle" style={{ color: '#FFFFFF' }}>
+              </motion.h1>
+              <motion.p
+                className="hero__subtitle w-75"
+                style={{ color: '#FFFFFF' }}
+                variants={bottomToTop}
+              >
                 Being a software service provider, Silmun is a trusted recruitment agency specializing in Salesforce, ServiceNow, AI, and DevOps talent acquisition. With a focus on precision and excellence, we help businesses scale by providing the right professionals to meet their technological and operational needs.
-              </p>
-              <div className="hero__actions">
-                <Link to="/testimonials" className="btn btn--outline">
+              </motion.p>
+              <motion.div className="hero__actions" variants={bottomToTop}>
+                <Link to="#" className="btn btn--outline">
                   Read More
                 </Link>
-              </div>
-            </div>
-          </Animated.div>
+              </motion.div>
+            </motion.div>
+          </motion.div>
         </div>
-      </section>
+      </motion.section>
 
       {/* SECOND SECTION */}
-      <section className="section section--about-first">
+      <motion.section
+        className="section section--about-first"
+        ref={firstSectionRef}
+        initial="hidden"
+        animate={firstSectionInView ? "visible" : "hidden"}
+        variants={topToBottom}
+      >
         <div className="container">
           <div className="row align-items-center gx-4 mt-5">
-            <Animated.div
-              style={firstSectionSpringNew}
+            <motion.div
               className="col-md-6 about-first__col--content order-md-1 order-1"
+              variants={bottomToTop}
             >
-              <h3 className="about-first__subheading">About Us</h3>
-              <h1 className="about-first__title">
+              <motion.h3
+                className="about-first__subheading"
+                variants={topToBottom}
+              >
+                About Us
+              </motion.h3>
+              <motion.h1
+                className="about-first__title"
+                variants={topToBottom}
+              >
                 Connecting businesses with exceptional talent to drive success.
-              </h1>
+              </motion.h1>
               <div className="about-first__image-container d-md-none">
-                <img
+                <motion.img
                   src={AboutFirstSectionNew}
                   alt="About First Section"
                   className="about-first__image"
+                  variants={bottomToTop}
                 />
               </div>
-              <div className="about-first__content">
+              <motion.div
+                className="about-first__content"
+                variants={bottomToTop}
+              >
                 <ul className="about-first__list">
-                  <li className="about-first__list-item">
-                    24/7 Global Support
-                  </li>
-                  <li className="about-first__list-item">
-                    Exceptional Placement Success
-                  </li>
-                  <li className="about-first__list-item">
-                    Extensive Talent Network
-                  </li>
-                  <li className="about-first__list-item">
-                    Accelerated Hiring Process
-                  </li>
-                  <li className="about-first__list-item">
-                    Established Presence on Leading Platforms
-                  </li>
+                  {[
+                    "24/7 Global Support",
+                    "Exceptional Placement Success",
+                    "Extensive Talent Network",
+                    "Accelerated Hiring Process",
+                    "Established Presence on Leading Platforms",
+                  ].map((item, index) => (
+                    <motion.li
+                      key={index}
+                      className="about-first__list-item"
+                      variants={bottomToTop}
+                    >
+                      {item}
+                    </motion.li>
+                  ))}
                 </ul>
-              </div>
-            </Animated.div>
-            <div className="col-md-6 about-first__col--image order-md-2 order-2 d-none d-md-block">
-              <img
+              </motion.div>
+            </motion.div>
+            <motion.div
+              className="col-md-6 about-first__col--image order-md-2 order-2 d-none d-md-block"
+              variants={bottomToTop}
+            >
+              <motion.img
                 src={AboutFirstSectionNew}
                 alt="About First Section"
                 className="about-first__image"
+                variants={bottomToTop}
               />
-            </div>
+            </motion.div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* THIRD SECTION */}
-      <section className="section section--about-second">
+      <motion.section
+        className="section section--about-second"
+        ref={secondSectionRef}
+        initial="hidden"
+        animate={secondSectionInView ? "visible" : "hidden"}
+        variants={topToBottom}
+      >
         <div className="container">
           <div className="row align-items-center gx-5 mt-5 mb-5">
-            <Animated.div
-              style={secondSectionSpring}
+            <motion.div
               className="col-md-6 about-second__col--content order-md-1 order-1"
+              variants={bottomToTop}
             >
-              <h2 className="about-second__title">Mission</h2>
-              <p className="about-second__description">
+              <motion.h2
+                className="about-second__title"
+                variants={topToBottom}
+              >
+                Mission
+              </motion.h2>
+              <motion.p
+                className="about-second__description"
+                variants={bottomToTop}
+              >
                 Silmun is focused on providing exceptional recruitment solutions
                 that drive business success. We specialize in sourcing top-tier
                 talent in Salesforce, ServiceNow, AI, and DevOps, empowering
                 organizations with the expertise needed to driving innovation,
                 efficiency, and sustained growth.
-              </p>
-            </Animated.div>
-            <div className="col-md-6 about-second__col--image order-md-2 order-2">
-              <img
+              </motion.p>
+            </motion.div>
+            <motion.div
+              className="col-md-6 about-second__col--image order-md-2 order-2"
+              variants={bottomToTop}
+            >
+              <motion.img
                 src={SecondSectionImage1}
                 alt="Second Section Image 1"
                 className="about-second__image"
+                variants={bottomToTop}
               />
-            </div>
+            </motion.div>
           </div>
           <div className="row align-items-center gx-5 mt-5 mb-5">
-            <div className="col-md-6 about-second__col--image order-md-1 order-2">
-              <img
+            <motion.div
+              className="col-md-6 about-second__col--image order-md-1 order-2"
+              variants={bottomToTop}
+            >
+              <motion.img
                 src={SecondSectionImage2}
                 alt="Second Section Image 2"
                 className="about-second__image"
+                variants={bottomToTop}
               />
-            </div>
-            <Animated.div
-              style={secondSectionSpring}
+            </motion.div>
+            <motion.div
               className="col-md-6 about-second__col--content order-md-2 order-1"
+              variants={bottomToTop}
             >
-              <h2 className="about-second__title">Vision</h2>
-              <p className="about-second__description">
+              <motion.h2
+                className="about-second__title"
+                variants={topToBottom}
+              >
+                Vision
+              </motion.h2>
+              <motion.p
+                className="about-second__description"
+                variants={bottomToTop}
+              >
                 At Silmun, our vision is to be the leading recruitment agency
                 that shapes the future of business by connecting organizations
                 with exceptional talent across emerging technology sectors. We
                 aim to build a dynamic network of highly skilled professionals
                 in Salesforce, ServiceNow, AI, and DevOps, empowering businesses
                 to drive innovation and achieve operational excellence.
-              </p>
-            </Animated.div>
+              </motion.p>
+            </motion.div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* FOURTH SECTION */}
-      <section className="section section--about-fourth">
+      <motion.section
+        className="section section--about-fourth"
+        ref={fourthSectionRef}
+        initial="hidden"
+        animate={fourthSectionInView ? "visible" : "hidden"}
+        variants={topToBottom}
+      >
         <div className="container">
           <div className="row align-items-end gx-5 mt-5 mb-5">
-            <Animated.div
-              style={fourthSectionSpring}
+            <motion.div
               className="col-md-6 about-fourth__col--image order-md-1 order-2"
+              variants={bottomToTop}
             >
-              <img
+              <motion.img
                 src={FourthSectionImage}
                 alt="Fourth Section Image"
                 className="about-fourth__image"
+                variants={bottomToTop}
               />
-              <div className="about-fourth__overlap-row">
-                <p className="about-fourth__overlap-description">
+              <motion.div
+                className="about-fourth__overlap-row"
+                variants={bottomToTop}
+              >
+                <motion.p
+                  className="about-fourth__overlap-description"
+                  variants={bottomToTop}
+                >
                   Enabling businesses with elite talent to drive innovation,
                   optimize operations, and secure long-term growth and success.
-                </p>
-              </div>
-            </Animated.div>
-            <Animated.div
-              style={fourthSectionSpring}
+                </motion.p>
+              </motion.div>
+            </motion.div>
+            <motion.div
               className="col-md-6 about-fourth__col--content order-md-2 order-1"
+              variants={bottomToTop}
             >
-              <div className="about-fourth__content">
-                <h3 className="about-fourth__subheading">Our Exceptional Strengths</h3>
-                <h1 className="about-fourth__title">
+              <motion.div
+                className="about-fourth__content"
+                variants={bottomToTop}
+              >
+                <motion.h3
+                  className="about-fourth__subheading"
+                  variants={topToBottom}
+                >
+                  Our Exceptional Strengths
+                </motion.h3>
+                <motion.h1
+                  className="about-fourth__title"
+                  variants={topToBottom}
+                >
                   Precision in Talent, Excellence in Innovation.
-                </h1>
-                <p className="about-fourth__description">
+                </motion.h1>
+                <motion.p
+                  className="about-fourth__description"
+                  variants={bottomToTop}
+                >
                   Silmun provides tailored recruitment solutions, connecting
                   businesses with top professionals in Salesforce, ServiceNow,
                   AI, DevOps, and software development. Our strategic approach
                   ensures access to the right talent, driving innovation and
                   operational excellence to support long-term growth.
-                </p>
-              </div>
-            </Animated.div>
+                </motion.p>
+              </motion.div>
+            </motion.div>
           </div>
         </div>
-      </section>
+      </motion.section>
     </>
   );
 }

@@ -1,5 +1,5 @@
 /* ==========================================================
-   GLOBAL / BASE (Reused from Home.css where applicable)
+   GLOBAL / BASE
    ========================================================== */
 :root {
   --brand: #07FBFF;
@@ -11,15 +11,36 @@
   --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.07);
   --shadow-card-hover: 0 16px 38px rgba(0, 0, 0, 0.12);
   --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --smoky-bg: rgba(7, 251, 255, 0.1);
+  --smoky-blur: blur(5px);
 }
 
 *, *::before, *::after { font-family: 'Barlow', sans-serif !important; }
 
 html, body { overflow-x: hidden; }
-.section { position: relative; }
+.section { 
+  position: relative; 
+  transition: filter 0.8s ease, opacity 0.8s ease, transform 0.8s ease; 
+}
+.section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--smoky-bg);
+  backdrop-filter: var(--smoky-blur);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  z-index: -1;
+}
+.section[data-in-view="true"]::before {
+  opacity: 1;
+}
 
 /* ==========================================================
-   HERO SECTION (UPDATED)
+   HERO SECTION
    ========================================================== */
 .section--hero {
   position: relative;
@@ -28,7 +49,12 @@ html, body { overflow-x: hidden; }
   display: flex;
   align-items: center;
   justify-content: center;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
+
+.hero__particles { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
 
 .hero__background {
   position: absolute;
@@ -59,6 +85,23 @@ html, body { overflow-x: hidden; }
   min-width: 280px;
   max-width: 100%;
   text-align: start;
+  position: relative;
+}
+.hero__col::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  right: -20px;
+  bottom: -20px;
+  background: var(--smoky-bg);
+  backdrop-filter: var(--smoky-blur);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  z-index: -1;
+}
+.hero__col[data-in-view="true"]::before {
+  opacity: 1;
 }
 
 .hero__title {
@@ -101,6 +144,63 @@ html, body { overflow-x: hidden; }
 .section--about-first {
   background-color: #FFFFFF;
   padding: 4rem 1.5rem;
+  position: relative;
+}
+.section--about-first::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--smoky-bg);
+  backdrop-filter: var(--smoky-blur);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  z-index: -1;
+}
+.section--about-first[data-in-view="true"]::before {
+  opacity: 1;
+}
+
+.about-first__col--content {
+  position: relative;
+}
+.about-first__col--content::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  right: -20px;
+  bottom: -20px;
+  background: var(--smoky-bg);
+  backdrop-filter: var(--smoky-blur);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  z-index: -1;
+}
+.about-first__col--content[data-in-view="true"]::before {
+  opacity: 1;
+}
+
+.about-first__col--image {
+  position: relative;
+}
+.about-first__col--image::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  right: -20px;
+  bottom: -20px;
+  background: var(--smoky-bg);
+  backdrop-filter: var(--smoky-blur);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  z-index: -1;
+}
+.about-first__col--image[data-in-view="true"]::before {
+  opacity: 1;
 }
 
 .about-first__subheading {
@@ -123,6 +223,24 @@ html, body { overflow-x: hidden; }
   padding: 2rem;
   border-top-right-radius: 40px;
   border-bottom-right-radius: 40px;
+  box-shadow: var(--shadow-card);
+  position: relative;
+}
+.about-first__content::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
+  background: var(--smoky-bg);
+  backdrop-filter: var(--smoky-blur);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  z-index: -1;
+}
+.about-first__content[data-in-view="true"]::before {
+  opacity: 1;
 }
 
 .about-first__list {
@@ -154,6 +272,8 @@ html, body { overflow-x: hidden; }
   width: 100%;
   height: auto;
   max-width: 100%;
+  border-radius: 40px;
+  box-shadow: var(--shadow-card);
 }
 
 .about-first__image-container {
@@ -166,6 +286,63 @@ html, body { overflow-x: hidden; }
 .section--about-second {
   background-color: #F2F2F2;
   padding: 4rem 1.5rem;
+  position: relative;
+}
+.section--about-second::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--smoky-bg);
+  backdrop-filter: var(--smoky-blur);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  z-index: -1;
+}
+.section--about-second[data-in-view="true"]::before {
+  opacity: 1;
+}
+
+.about-second__col--content {
+  position: relative;
+}
+.about-second__col--content::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  right: -20px;
+  bottom: -20px;
+  background: var(--smoky-bg);
+  backdrop-filter: var(--smoky-blur);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  z-index: -1;
+}
+.about-second__col--content[data-in-view="true"]::before {
+  opacity: 1;
+}
+
+.about-second__col--image {
+  position: relative;
+}
+.about-second__col--image::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  right: -20px;
+  bottom: -20px;
+  background: var(--smoky-bg);
+  backdrop-filter: var(--smoky-blur);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  z-index: -1;
+}
+.about-second__col--image[data-in-view="true"]::before {
+  opacity: 1;
 }
 
 .about-second__title {
@@ -184,6 +361,8 @@ html, body { overflow-x: hidden; }
   width: 100%;
   height: auto;
   max-width: 100%;
+  border-radius: 40px;
+  box-shadow: var(--shadow-card);
 }
 
 /* ==========================================================
@@ -192,6 +371,63 @@ html, body { overflow-x: hidden; }
 .section--about-fourth {
   background-color: #FFFFFF;
   padding: 4rem 1.5rem;
+  position: relative;
+}
+.section--about-fourth::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--smoky-bg);
+  backdrop-filter: var(--smoky-blur);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  z-index: -1;
+}
+.section--about-fourth[data-in-view="true"]::before {
+  opacity: 1;
+}
+
+.about-fourth__col--image {
+  position: relative;
+}
+.about-fourth__col--image::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  right: -20px;
+  bottom: -20px;
+  background: var(--smoky-bg);
+  backdrop-filter: var(--smoky-blur);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  z-index: -1;
+}
+.about-fourth__col--image[data-in-view="true"]::before {
+  opacity: 1;
+}
+
+.about-fourth__col--content {
+  position: relative;
+}
+.about-fourth__col--content::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  right: -20px;
+  bottom: -20px;
+  background: var(--smoky-bg);
+  backdrop-filter: var(--smoky-blur);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  z-index: -1;
+}
+.about-fourth__col--content[data-in-view="true"]::before {
+  opacity: 1;
 }
 
 .about-fourth__subheading {
@@ -220,11 +456,29 @@ html, body { overflow-x: hidden; }
   z-index: 1;
   text-align: left;
 }
+.about-fourth__content::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
+  background: var(--smoky-bg);
+  backdrop-filter: var(--smoky-blur);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  z-index: -1;
+}
+.about-fourth__content[data-in-view="true"]::before {
+  opacity: 1;
+}
 
 .about-fourth__image {
   width: 100%;
   height: auto;
   max-width: 100%;
+  border-radius: 40px;
+  box-shadow: var(--shadow-card);
 }
 
 .about-fourth__overlap-row {
@@ -239,6 +493,22 @@ html, body { overflow-x: hidden; }
   margin-left: 0;
   margin-right: auto;
   box-shadow: var(--shadow-card);
+}
+.about-fourth__overlap-row::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
+  background: var(--smoky-bg);
+  backdrop-filter: var(--smoky-blur);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  z-index: -1;
+}
+.about-fourth__overlap-row[data-in-view="true"]::before {
+  opacity: 1;
 }
 
 .about-fourth__overlap-description {

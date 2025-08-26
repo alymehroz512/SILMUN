@@ -60,12 +60,12 @@ const Footer = () => {
               <Link to="/services" className="text-white text-decoration-none">
                 Services
               </Link>
-              <Link to="/portfolio" className="text-white text-decoration-none">
+              {/* <Link to="/portfolio" className="text-white text-decoration-none">
                 Portfolio
               </Link>
               <Link to="/testimonials" className="text-white text-decoration-none">
                 Testimonials
-              </Link>
+              </Link> */}
               <Link to="/contact" className="text-white text-decoration-none">
                 Contact
               </Link>

@@ -2,8 +2,6 @@ import React, { useCallback, useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { useSpring, animated as Animated } from "react-spring";
 import { motion, useInView } from "framer-motion";
-import Particles from "react-tsparticles";
-import { loadSlim } from "tsparticles-slim";
 import { TypeAnimation } from "react-type-animation";
 import useEmblaCarousel from "embla-carousel-react";
 import { FaChevronLeft, FaChevronRight, FaChevronDown, FaChevronUp } from "react-icons/fa";
@@ -50,18 +48,13 @@ import RS8 from "../assets/home/RS8.svg";
 import Choose from "../assets/home/Choose.svg";
 
 function Home() {
-  // Hero column animations (retained react spring for hero)
+  // Hero column animations
   const heroSpring = useSpring({
     from: { opacity: 0, transform: "translateY(-50px)" },
     to: { opacity: 1, transform: "translateY(0px)" },
     config: { tension: 50, friction: 12 },
     delay: 200,
   });
-
-  // tsParticles init
-  const particlesInit = useCallback(async (engine) => {
-    await loadSlim(engine);
-  }, []);
 
   // What We Do (cards data)
   const services = [
@@ -145,7 +138,7 @@ function Home() {
   const chooseRef = useRef(null);
 
   const heroInView = useInView(heroRef, { once: false, margin: "-10% 0px" });
-  const firstSectionInView = useInView(firstSectionRef, { once: false, margin: "-10% 0px" });
+  const firstSectionInView = useInView(firstSectionRef, { once: false, margin: "-5% 0px" });
   const industriesInView = useInView(industriesRef, { once: false, margin: "-10% 0px" });
   const whatWeDoInView = useInView(whatWeDoRef, { once: false, margin: "-10% 0px" });
   const recruitmentInView = useInView(recruitmentRef, { once: false, margin: "-10% 0px" });
@@ -237,33 +230,6 @@ function Home() {
         animate={heroInView ? "visible" : "hidden"}
         variants={leftToRight}
       >
-        <Particles
-          id="tsparticles"
-          init={particlesInit}
-          className="hero__particles"
-          options={{
-            fullScreen: { enable: false },
-            background: { color: { value: "transparent" } },
-            fpsLimit: 60,
-            interactivity: {
-              events: {
-                onHover: { enable: true, mode: "repulse" },
-                resize: true,
-              },
-              modes: { repulse: { distance: 100, duration: 0.4 } },
-            },
-            particles: {
-              color: { value: "#07FBFF" },
-              links: { color: "#07FBFF", distance: 150, enable: true, opacity: 0.5, width: 1 },
-              move: { enable: true, speed: 1.5, outModes: { default: "bounce" } },
-              number: { value: 50, density: { enable: true, area: 800 } },
-              opacity: { value: 0.5 },
-              shape: { type: "circle" },
-              size: { value: { min: 1, max: 5 } },
-            },
-            detectRetina: true,
-          }}
-        />
         <div className="container hero">
           <div className="row justify-content-start hero__row mt-5 mb-5">
             <Animated.div
