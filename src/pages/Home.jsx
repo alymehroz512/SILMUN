@@ -28,10 +28,10 @@ import CarouselImage1 from "../assets/home/CarouselImage1.png";
 import CarouselImage2 from "../assets/home/CarouselImage2.png";
 import CarouselImage3 from "../assets/home/CarouselImage3.png";
 import CarouselImage4 from "../assets/home/CarouselImage4.png";
-import CarouselImage5 from "../assets/home/CarouselImage1.png";
-import CarouselImage6 from "../assets/home/CarouselImage2.png";
-import CarouselImage7 from "../assets/home/CarouselImage3.png";
-import CarouselImage8 from "../assets/home/CarouselImage4.png";
+import CarouselImage5 from "../assets/home/CarouselImage5.png";
+import CarouselImage6 from "../assets/home/CarouselImage6.png";
+import CarouselImage7 from "../assets/home/CarouselImage7.png";
+import CarouselImage8 from "../assets/home/CarouselImage8.png";
 
 // Recruitment Solutions icons (SVGs)
 import RS1 from "../assets/home/RS1.svg";
