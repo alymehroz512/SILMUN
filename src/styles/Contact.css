@@ -28,9 +28,9 @@ html, body {
 }
 
 /* ==========================================================
-   FIRST SECTION
+   HERO SECTION
    ========================================================== */
-.section--first {
+.section--hero {
   min-height: 100vh;
   padding: 3rem 1.5rem;
   display: flex;
@@ -43,30 +43,30 @@ html, body {
   background-repeat: no-repeat;
 }
 
-.first__background {
-  display: none; /* Background now applied directly to section--first */
+.hero__background {
+  display: none; /* Background now applied directly to section--hero */
 }
 
-.first {
+.hero {
   position: relative;
   z-index: 1;
   width: 100%;
   max-width: 1200px;
 }
 
-.first__row {
+.hero__row {
   margin-top: 2rem;
   margin-bottom: 2rem;
 }
 
-.first__col {
+.hero__col {
   min-width: 280px;
   margin-top: 2rem;
   margin-bottom: 2rem;
   text-align: start;
 }
 
-.first__title {
+.hero__title {
   font-size: 2.8rem;
   margin-bottom: 1rem;
   font-weight: 500;
@@ -107,7 +107,7 @@ html, body {
 
 .form-control {
   box-shadow: var(--shadow-card);
-  border: 1px solid #ced4da;
+  border: 1px solid #234756;
   transition: transform 0.2s ease;
 }
 
@@ -124,13 +124,6 @@ html, body {
 .submit-btn {
   padding: 0.75rem 2rem;
   font-size: 1.1rem;
-  border-radius: 6px;
-  transition: background-color 0.3s ease, transform 0.2s ease;
-}
-
-.submit-btn:hover {
-  background-color: var(--card-button-hover) !important;
-  transform: translateY(-2px);
 }
 
 .alert-success {
@@ -172,7 +165,7 @@ html, body {
 
 /* Responsive adjustments */
 @media (max-width: 768px) {
-  .section--first {
+  .section--hero {
     padding: 2rem 1rem;
     margin-bottom: 2rem;
   }
@@ -181,7 +174,7 @@ html, body {
     padding: 2rem 1rem;
   }
 
-  .first__title {
+  .hero__title {
     font-size: 2rem;
     margin-bottom: 1.5rem;
   }
@@ -200,7 +193,7 @@ html, body {
 }
 
 @media (max-width: 425px) {
-  .section--first {
+  .section--hero {
     padding: 1.5rem 0.75rem;
     margin-bottom: 1.5rem;
   }
@@ -209,7 +202,7 @@ html, body {
     padding: 1.5rem 0.75rem;
   }
 
-  .first__title {
+  .hero__title {
     font-size: 1.8rem;
     margin-bottom: 1.2rem;
   }
@@ -237,7 +230,7 @@ html, body {
 }
 
 @media (max-width: 375px) {
-  .section--first {
+  .section--hero {
     padding: 1.2rem 0.5rem;
     margin-bottom: 1.2rem;
   }
@@ -246,7 +239,7 @@ html, body {
     padding: 1.2rem 0.5rem;
   }
 
-  .first__title {
+  .hero__title {
     font-size: 1.6rem;
     margin-bottom: 1rem;
   }
@@ -261,7 +254,7 @@ html, body {
 }
 
 @media (max-width: 320px) {
-  .section--first {
+  .section--hero {
     padding: 1rem 0.4rem;
     margin-bottom: 1rem;
   }
@@ -270,7 +263,7 @@ html, body {
     padding: 1rem 0.4rem;
   }
 
-  .first__title {
+  .hero__title {
     font-size: 1.4rem;
     margin-bottom: 0.8rem;
   }

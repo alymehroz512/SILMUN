@@ -380,6 +380,136 @@ html, body { overflow-x: hidden; }
 }
 
 /* ==========================================================
+   PRESENCE SECTION
+   ========================================================== */
+.section--presence {
+  background: #F2F2F2;
+  padding: 4rem 1rem;
+  border-radius: 40px;
+   box-shadow: var(--shadow-soft);
+}
+.presence {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.presence__header {
+  position: relative;
+  margin-bottom: 2rem;
+}
+.presence__header::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  right: -20px;
+  bottom: -20px;
+  background: var(--smoky-bg);
+  backdrop-filter: var(--smoky-blur);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  z-index: -1;
+}
+.presence__header[data-in-view="true"]::before {
+  opacity: 1;
+}
+.presence__title {
+  color: #222222;
+  text-transform: uppercase;
+  font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.2rem);
+  margin: 0;
+  text-align: center;
+}
+.presence__description {
+  font-size: 1.05rem;
+  color: #6C6C6C;
+  line-height: 1.8;
+  max-width: 900px;
+  margin: 1.5rem auto 0;
+}
+.presence__cards {
+  margin-top: 1.5rem;
+}
+.presence-card {
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+  padding: 1rem;
+  text-align: center;
+  height: 100%;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+}
+.presence-card::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
+  background: var(--smoky-bg);
+  backdrop-filter: var(--smoky-blur);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  z-index: -1;
+}
+.presence-card[data-in-view="true"]::before {
+  opacity: 1;
+}
+.presence-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+}
+.presence-card__title {
+  color: #222222;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Responsive adjustments for presence cards */
+@media (max-width: 991px) {
+  .presence-card {
+    padding: 0.8rem;
+  }
+  .presence-card__title {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 767px) {
+  .presence-card {
+    padding: 0.7rem;
+  }
+  .presence-card__title {
+    font-size: 0.95rem;
+  }
+}
+@media (max-width: 575px) {
+  .presence-card {
+    padding: 0.6rem;
+  }
+  .presence-card__title {
+    font-size: 0.9rem;
+  }
+}
+@media (max-width: 425px) {
+  .presence-card {
+    padding: 0.5rem;
+  }
+  .presence-card__title {
+    font-size: 0.85rem;
+  }
+}
+@media (max-width: 375px) {
+  .presence-card {
+    padding: 0.4rem;
+  }
+  .presence-card__title {
+    font-size: 0.8rem;
+  }
+}
+
+/* ==========================================================
    SECOND SECTION: WHAT WE DO
    ========================================================== */
 .section--whatwedo { 

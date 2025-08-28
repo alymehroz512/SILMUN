@@ -15,11 +15,11 @@ function Contact() {
   });
 
   // Refs and animation controls for sections
-  const firstSectionRef = useRef(null);
+  const heroSectionRef = useRef(null);
   const secondSectionRef = useRef(null);
-  const firstSectionInView = useInView(firstSectionRef, { once: false, margin: "-20% 0px" });
+  const heroSectionInView = useInView(heroSectionRef, { once: false, margin: "-20% 0px" });
   const secondSectionInView = useInView(secondSectionRef, { once: false, margin: "-20% 0px" });
-  const firstSectionControls = useAnimation();
+  const heroSectionControls = useAnimation();
   const secondSectionControls = useAnimation();
 
   // Animation variants for sections and inputs (top to bottom with blur)
@@ -39,14 +39,14 @@ function Contact() {
     visible: { opacity: 1, x: 0, transition: { duration: 0.6, ease: "easeOut" } },
   };
 
-  // Control first section animation
+  // Control hero section animation
   useEffect(() => {
-    if (firstSectionInView) {
-      firstSectionControls.start("visible");
+    if (heroSectionInView) {
+      heroSectionControls.start("visible");
     } else {
-      firstSectionControls.start("hidden");
+      heroSectionControls.start("hidden");
     }
-  }, [firstSectionInView, firstSectionControls]);
+  }, [heroSectionInView, heroSectionControls]);
 
   // Control second section animation
   useEffect(() => {
@@ -80,26 +80,25 @@ function Contact() {
 
   return (
     <>
-      {/* FIRST SECTION */}
-      <motion.section
-        className="section section--first"
+      {/* HERO SECTION */}
+      <section
+        className="section section--hero"
         style={{ backgroundImage: `url(${ContactBackground})` }}
-        ref={firstSectionRef}
-        initial="hidden"
-        animate={firstSectionControls}
-        variants={topToBottom}
+        ref={heroSectionRef}
       >
-        <div className="container first">
+        <div className="container hero">
           <motion.div
-            className="row justify-content-start first__row mt-5 mb-5"
+            className="row justify-content-start hero__row mt-5 mb-5"
             variants={topToBottom}
+            initial="hidden"
+            animate={heroSectionControls}
           >
             <motion.div
-              className="col-md-8 first__col first__col--content text-start"
+              className="col-md-8 hero__col hero__col--content text-start"
               variants={topToBottom}
             >
               <motion.h1
-                className="first__title text-capitalize mt-5"
+                className="hero__title text-capitalize mt-5"
                 style={{ color: "#07FBFF" }}
                 variants={topToBottom}
               >
@@ -116,18 +115,15 @@ function Contact() {
             </motion.div>
           </motion.div>
         </div>
-      </motion.section>
+      </section>
 
       {/* SECOND SECTION */}
-      <motion.section
+      <section
         className="section section--second mt-0 mb-5"
         ref={secondSectionRef}
-        initial="hidden"
-        animate={secondSectionControls}
-        variants={topToBottom}
       >
         <div className="container-fluid second">
-          <motion.div variants={topToBottom}>
+          <motion.div variants={topToBottom} initial="hidden" animate={secondSectionControls}>
             <div className="row g-5 mt-3 mb-3">
               {/* Left Column - Map */}
               <motion.div className="col-lg-6" variants={topToBottom}>
@@ -250,7 +246,7 @@ function Contact() {
                     <div className="col-12 text-start">
                       <motion.button
                         type="submit"
-                        className="btn submit-btn"
+                        className="btn submit-btn text-uppercase"
                         style={{
                           backgroundColor: "var(--card-button)",
                           color: "var(--white)",
@@ -316,7 +312,7 @@ function Contact() {
             </div>
           </motion.div>
         </div>
-      </motion.section>
+      </section>
     </>
   );
 }

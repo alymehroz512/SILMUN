@@ -51,13 +51,13 @@ function Home() {
   const services = [
     { title: "SALESFORCE", img: SalesForce, alt: "Salesforce illustration" },
     { title: "SERVICE NOW", img: ServiceNow, alt: "Service Now illustration" },
-    { title: "E-COMMERCE SITES", img: ECommerce, alt: "E-commerce sites illustration" },
+     { title: "ARTIFICIAL INTELLIGENCE", img: SQADev, alt: "Artificial Intelligence illustration" },
     { title: "MERN STACK", img: WebDev, alt: "Web development illustration" },
     { title: "MOBILE APP DEVELOPMENT", img: MobileDev, alt: "Mobile app development illustration" },
     { title: ".Net DEVELOPMENT", img: GameDev, alt: "Game development illustration" },
     { title: "UI UX DESIGN", img: UIUXDev, alt: "UI/UX design illustration" },
     { title: "DEVOPS DEVELOPMENT", img: DevOps, alt: "DevOps development illustration" },
-    { title: "ARTIFICIAL INTELLIGENCE", img: SQADev, alt: "Artificial Intelligence illustration" },
+    { title: "E-COMMERCE SITES", img: ECommerce, alt: "E-commerce sites illustration" },
   ];
 
   // State for showing all cards and carousel
@@ -91,14 +91,9 @@ function Home() {
   }, [showAll]);
 
   // Framer Motion animation variants
-  const topToBottom = {
-    hidden: { opacity: 0, y: -100, filter: "blur(5px)" },
-    visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.8, ease: "easeOut" } },
-  };
-
-  const bottomToTop = {
-    hidden: { opacity: 0, y: 100, filter: "blur(5px)" },
-    visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.8, ease: "easeOut" } },
+  const zoomInOut = {
+    hidden: { opacity: 0, scale: 0.8, filter: "blur(5px)" },
+    visible: { opacity: 1, scale: 1, filter: "blur(0px)", transition: { duration: 0.8, ease: "easeOut" } },
   };
 
   // Animation for expandable cards section
@@ -110,6 +105,7 @@ function Home() {
   // Refs for in-view detection
   const heroRef = useRef(null);
   const firstSectionRef = useRef(null);
+  const presenceRef = useRef(null);
   const industriesRef = useRef(null);
   const whatWeDoRef = useRef(null);
   const recruitmentRef = useRef(null);
@@ -118,6 +114,7 @@ function Home() {
   // Adjusted margin to match About page
   const heroInView = useInView(heroRef, { once: false, margin: "-20% 0px" });
   const firstSectionInView = useInView(firstSectionRef, { once: false, margin: "-20% 0px" });
+  const presenceInView = useInView(presenceRef, { once: false, margin: "-20% 0px" });
   const industriesInView = useInView(industriesRef, { once: false, margin: "-20% 0px" });
   const whatWeDoInView = useInView(whatWeDoRef, { once: false, margin: "-20% 0px" });
   const recruitmentInView = useInView(recruitmentRef, { once: false, margin: "-20% 0px" });
@@ -165,6 +162,15 @@ function Home() {
       image: CarouselImage8,
       description: "Leveraging AI technology to optimize business operations with data-driven insights, automation, and intelligent decision-making for growth.",
     },
+  ];
+
+  // Countries for the new presence section
+  const countries = [
+    "Pakistan",
+    "Saudia Arbia",
+    "UAE",
+    "USA",
+    "India",
   ];
 
   // Embla Carousel hook
@@ -215,24 +221,26 @@ function Home() {
   return (
     <>
       {/* HERO SECTION */}
-      <motion.section
+      <section
         className="section section--hero"
         style={{ backgroundImage: `url(${HomeHeroImage})` }}
         ref={heroRef}
-        initial="hidden"
-        animate={heroInView ? "visible" : "hidden"}
-        variants={topToBottom}
       >
-        <div className="container hero">
+        <motion.div
+          className="container hero"
+          initial="hidden"
+          animate={heroInView ? "visible" : "hidden"}
+          variants={zoomInOut}
+        >
           <motion.div
             className="row justify-content-start hero__row mt-5 mb-5"
-            variants={topToBottom}
+            variants={zoomInOut}
           >
             <motion.div
               className="col-12 col-md-12 hero__col hero__col--content text-start"
-              variants={bottomToTop}
+              variants={zoomInOut}
             >
-              <motion.h1 className="hero__title text-uppercase mt-5" variants={topToBottom}>
+              <motion.h1 className="hero__title text-uppercase mt-5" variants={zoomInOut}>
                 <span style={{ color: "#fff" }}>Empowering Businesses with <br /></span>{" "}
                 <span className="hero__brand">
                   <TypeAnimation
@@ -244,15 +252,15 @@ function Home() {
                   />
                 </span>
               </motion.h1>
-              <motion.p className="hero__subtitle w-75" variants={bottomToTop}>
+              <motion.p className="hero__subtitle w-75" variants={zoomInOut}>
                 We deliver specialized talent across diverse technology domains,
                 helping organizations build the teams that turn vision into reality.
               </motion.p>
-              <motion.div className="hero__keywords" variants={bottomToTop}>
+              <motion.div className="hero__keywords" variants={zoomInOut}>
                 <div className="hero__keywords-inline d-none d-sm-flex align-items-center gap-2 flex-wrap flex-lg-nowrap">
                   {keywords.map((keyword, index) => (
                     <React.Fragment key={index}>
-                      <motion.span className="hero__badge" style={{ marginTop: "-3px", color: "#fff" }} variants={bottomToTop}>
+                      <motion.span className="hero__badge" style={{ marginTop: "-3px", color: "#fff" }} variants={zoomInOut}>
                         {keyword}
                       </motion.span>
                       {index < keywords.length - 1 && (
@@ -263,36 +271,35 @@ function Home() {
                 </div>
                 <ul className="hero__keywords-list d-sm-none list-unstyled">
                   {keywords.map((keyword, index) => (
-                    <motion.li key={index} className="hero__badge" variants={bottomToTop}>
+                    <motion.li key={index} className="hero__badge" variants={zoomInOut}>
                       {keyword}
                     </motion.li>
                   ))}
                 </ul>
               </motion.div>
-              <motion.div className="hero__actions" variants={bottomToTop}>
+              <motion.div className="hero__actions" variants={zoomInOut}>
                 <Link to="/contact" className="btn btn--outline text-uppercase">
                   get in touch
                 </Link>
               </motion.div>
             </motion.div>
           </motion.div>
-        </div>
-      </motion.section>
+        </motion.div>
+      </section>
 
       {/* FIRST SECTION */}
-      <motion.section
-        className="section section--first mt-5 mb-5"
-        ref={firstSectionRef}
-        initial="hidden"
-        animate={firstSectionInView ? "visible" : "hidden"}
-        variants={topToBottom}
-      >
-        <div className="container first">
-          <motion.header className="first__header" variants={topToBottom}>
-            <motion.h1 className="first__eyebrow" variants={topToBottom}>
+      <section className="section section--first mt-5 mb-5" ref={firstSectionRef}>
+        <motion.div
+          className="container first"
+          initial="hidden"
+          animate={firstSectionInView ? "visible" : "hidden"}
+          variants={zoomInOut}
+        >
+          <motion.header className="first__header" variants={zoomInOut}>
+            <motion.h1 className="first__eyebrow" variants={zoomInOut}>
               WHO WE ARE
             </motion.h1>
-            <motion.p className="first__lead" variants={bottomToTop}>
+            <motion.p className="first__lead" variants={zoomInOut}>
               We are a trusted recruitment partner helping businesses secure the
               right talent to excel in the digital era. With expertise across
               multiple technology domains, we match organizations with skilled
@@ -300,21 +307,52 @@ function Home() {
               being a service provider we specialize in providing tailored solutions.
             </motion.p>
           </motion.header>
-          <motion.div className="first__sec" variants={topToBottom}>
+
+          {/* NEW PRESENCE SECTION */}
+          <section className="section section--presence" ref={presenceRef}>
+            <motion.div
+              className="container presence"
+              initial="hidden"
+              animate={presenceInView ? "visible" : "hidden"}
+              variants={zoomInOut}
+            >
+              <motion.header className="presence__header text-center mb-5" variants={zoomInOut}>
+                <motion.h1 className="presence__title" variants={zoomInOut}>
+                  OUR PRESENCE
+                </motion.h1>
+                <motion.p className="presence__description" variants={zoomInOut}>
+                  With a strong global footprint across key markets, we pride ourselves on being a trusted partner in recruitment and IT software solutions. Our network spans multiple regions, allowing us to tap into a diverse pool of talented professionals with rich experiences and cutting-edge technical skills. Whether it’s sourcing top-tier talent or delivering scalable software solutions, our team brings industry expertise, innovation, and a commitment to excellence. This global reach, combined with our deep understanding of local markets, enables us to meet the evolving needs of businesses worldwide.
+                </motion.p>
+              </motion.header>
+              <div className="row g-4 presence__cards text-center justify-content-center">
+                {countries.map((country, index) => (
+                  <div className="col-12 col-md-2" key={index}>
+                    <motion.div className="presence-card" variants={zoomInOut}>
+                      <motion.h5 className="presence-card__title" variants={zoomInOut}>
+                        {country}
+                      </motion.h5>
+                    </motion.div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          </section>
+
+          <motion.div className="first__sec" variants={zoomInOut}>
             <div className="row g-4 first__split p-2 mt-2 mb-2">
               <div className="col-12 col-lg-6 mb-2">
-                <motion.div className="first__panel first__panel--left" variants={bottomToTop}>
-                  <motion.p className="first__subheading" variants={topToBottom}>
+                <motion.div className="first__panel first__panel--left" variants={zoomInOut}>
+                  <motion.p className="first__subheading" variants={zoomInOut}>
                     Solution for your Business
                   </motion.p>
-                  <motion.h3 className="first__title-lg" variants={topToBottom}>
+                  <motion.h3 className="first__title-lg" variants={zoomInOut}>
                     Strategic Solutions for Optimized Growth
                   </motion.h3>
                 </motion.div>
               </div>
               <div className="col-12 col-lg-6 mb-2">
-                <motion.div className="first__panel first__panel--right" variants={bottomToTop}>
-                  <motion.p className="first__statement" variants={bottomToTop}>
+                <motion.div className="first__panel first__panel--right" variants={zoomInOut}>
+                  <motion.p className="first__statement" variants={zoomInOut}>
                     Our recruitment solutions are designed to meet the unique
                     needs of your business. With a focus on long-term success,
                     we ensure seamless integration of professionals who drive
@@ -342,14 +380,14 @@ function Home() {
                 },
               ].map((card, index) => (
                 <div className="col-12 col-md-4" key={index}>
-                  <motion.div className="first-card text-start" variants={bottomToTop}>
+                  <motion.div className="first-card text-start" variants={zoomInOut}>
                     <div className="first-card__icon">
-                      <motion.img src={card.img} alt={`Card image ${index + 1}`} className="card-img img-fluid" variants={bottomToTop} />
+                      <motion.img src={card.img} alt={`Card image ${index + 1}`} className="card-img img-fluid" variants={zoomInOut} />
                     </div>
-                    <motion.h4 className="first-card__title mt-1" variants={topToBottom}>
+                    <motion.h4 className="first-card__title mt-1" variants={zoomInOut}>
                       {card.title}
                     </motion.h4>
-                    <motion.p className="first-card__text" variants={bottomToTop}>
+                    <motion.p className="first-card__text" variants={zoomInOut}>
                       {card.text}
                     </motion.p>
                   </motion.div>
@@ -357,30 +395,29 @@ function Home() {
               ))}
             </div>
           </motion.div>
-        </div>
-      </motion.section>
+        </motion.div>
+      </section>
 
       {/* THIRD SECTION: INDUSTRIES WE SERVE */}
-      <motion.section
-        className="section section--industries"
-        ref={industriesRef}
-        initial="hidden"
-        animate={industriesInView ? "visible" : "hidden"}
-        variants={topToBottom}
-      >
-        <div className="container industries">
+      <section className="section section--industries" ref={industriesRef}>
+        <motion.div
+          className="container industries"
+          initial="hidden"
+          animate={industriesInView ? "visible" : "hidden"}
+          variants={zoomInOut}
+        >
           <div className="row align-items-start">
             <div className="col-12 col-lg-6">
               <motion.h1
                 className="industries__title"
                 style={{ color: "#222222", marginTop: '55px' }}
-                variants={topToBottom}
+                variants={zoomInOut}
               >
                 Industries We Serve
               </motion.h1>
             </div>
             <div className="col-12 col-lg-6 mt-4 mt-lg-0">
-              <motion.p className="industries__description" style={{ color: "#6C6C6C" }} variants={bottomToTop}>
+              <motion.p className="industries__description" style={{ color: "#6C6C6C" }} variants={zoomInOut}>
                 At Silmun, we partner with a wide range of industries, providing
                 tailored recruitment and technology solutions that foster growth
                 and innovation. By collaborating closely with each sector, we
@@ -397,14 +434,14 @@ function Home() {
                   key={i}
                   initial="hidden"
                   animate={industriesInView ? "visible" : "hidden"}
-                  variants={bottomToTop}
+                  variants={zoomInOut}
                 >
                   <div className="industries__item" style={{ backgroundImage: `url(${industry.image})` }}>
-                    <motion.div className="industries__item-content" variants={bottomToTop}>
-                      <motion.h3 className="industries__item-title" variants={topToBottom}>
+                    <motion.div className="industries__item-content" variants={zoomInOut}>
+                      <motion.h3 className="industries__item-title" variants={zoomInOut}>
                         {industry.name}
                       </motion.h3>
-                      <motion.p className="industries__item-text" variants={bottomToTop}>
+                      <motion.p className="industries__item-text" variants={zoomInOut}>
                         {industry.description}
                       </motion.p>
                     </motion.div>
@@ -413,12 +450,12 @@ function Home() {
               ))}
             </div>
           </div>
-          <motion.div className="industries__controls mx-3" variants={bottomToTop}>
+          <motion.div className="industries__controls mx-3" variants={zoomInOut}>
             <motion.button
               onClick={scrollPrev}
               className="btn industries__btn text-center text-white"
               style={{ backgroundColor: "#234756", opacity: selectedIndex === 0 ? 0.5 : 1 }}
-              variants={topToBottom}
+              variants={zoomInOut}
               disabled={selectedIndex === 0}
             >
               <FaChevronLeft className="industries__icon" />
@@ -427,29 +464,28 @@ function Home() {
               onClick={scrollNext}
               className="btn industries__btn text-center text-white"
               style={{ backgroundColor: "#234756", opacity: selectedIndex === industries.length - 1 ? 0.5 : 1 }}
-              variants={topToBottom}
+              variants={zoomInOut}
               disabled={selectedIndex === industries.length - 1}
             >
               <FaChevronRight className="industries__icon" />
             </motion.button>
           </motion.div>
-        </div>
-      </motion.section>
+        </motion.div>
+      </section>
 
       {/* SECOND SECTION: WHAT WE DO */}
-      <motion.section
-        className="section section--whatwedo"
-        ref={whatWeDoRef}
-        initial="hidden"
-        animate={whatWeDoInView ? "visible" : "hidden"}
-        variants={topToBottom}
-      >
-        <div className="container whatwedo">
-          <motion.header className="whatwedo__header text-center mb-5" variants={topToBottom}>
-            <motion.h2 className="whatwedo__title" variants={topToBottom}>
+      <section className="section section--whatwedo" ref={whatWeDoRef}>
+        <motion.div
+          className="container whatwedo"
+          initial="hidden"
+          animate={whatWeDoInView ? "visible" : "hidden"}
+          variants={zoomInOut}
+        >
+          <motion.header className="whatwedo__header text-center mb-5" variants={zoomInOut}>
+            <motion.h2 className="whatwedo__title" variants={zoomInOut}>
               HAVE A LOOK AT WHAT WE DO
             </motion.h2>
-            <motion.p className="whatwedo__description" variants={bottomToTop}>
+            <motion.p className="whatwedo__description" variants={zoomInOut}>
               We specialize in providing tailored recruitment solutions that
               connect businesses with exceptional talent across diverse
               technology domains. From building high-performing teams to driving
@@ -460,11 +496,11 @@ function Home() {
           <div className="row g-4 whatwedo__grid mt-5">
             {services.slice(0, 6).map((s, i) => (
               <div className="col-12 col-sm-6 col-lg-4" key={i}>
-                <motion.div className="work-card" variants={bottomToTop}>
-                  <motion.div className="work-card__media" variants={bottomToTop}>
-                    <motion.img src={s.img} alt={s.alt} className="work-card__img" variants={bottomToTop} />
+                <motion.div className="work-card" variants={zoomInOut}>
+                  <motion.div className="work-card__media" variants={zoomInOut}>
+                    <motion.img src={s.img} alt={s.alt} className="work-card__img" variants={zoomInOut} />
                   </motion.div>
-                  <motion.h5 className="work-card__title" variants={topToBottom}>
+                  <motion.h5 className="work-card__title" variants={zoomInOut}>
                     {s.title}
                   </motion.h5>
                 </motion.div>
@@ -481,11 +517,11 @@ function Home() {
               <div className="row g-4 mt-1">
                 {extraServices.map((s, i) => (
                   <div className="col-12 col-sm-6 col-lg-4" key={i + 6}>
-                    <motion.div className="work-card" variants={bottomToTop}>
-                      <motion.div className="work-card__media" variants={bottomToTop}>
-                        <motion.img src={s.img} alt={s.alt} className="work-card__img" variants={bottomToTop} />
+                    <motion.div className="work-card" variants={zoomInOut}>
+                      <motion.div className="work-card__media" variants={zoomInOut}>
+                        <motion.img src={s.img} alt={s.alt} className="work-card__img" variants={zoomInOut} />
                       </motion.div>
-                      <motion.h5 className="work-card__title" variants={topToBottom}>
+                      <motion.h5 className="work-card__title" variants={zoomInOut}>
                         {s.title}
                       </motion.h5>
                     </motion.div>
@@ -494,13 +530,13 @@ function Home() {
               </div>
             </motion.div>
           )}
-          <motion.div className="whatwedo__controls text-center mt-4" variants={bottomToTop}>
+          <motion.div className="whatwedo__controls text-center mt-4" variants={zoomInOut}>
             {!showAll && (
               <motion.button
                 onClick={() => setShowAll(true)}
                 className="btn whatwedo__btn text-center"
                 style={{ color: "#7797A4" }}
-                variants={topToBottom}
+                variants={zoomInOut}
               >
                 <span style={{ display: 'inline-block' }}>
                   <FaChevronDown className="whatwedo__icon" />
@@ -512,7 +548,7 @@ function Home() {
                 onClick={() => setShowAll(false)}
                 className="btn whatwedo__btn text-center"
                 style={{ color: "#7797A4" }}
-                variants={topToBottom}
+                variants={zoomInOut}
               >
                 <span style={{ display: 'inline-block' }}>
                   <FaChevronUp className="whatwedo__icon" />
@@ -520,59 +556,57 @@ function Home() {
               </motion.button>
             )}
           </motion.div>
-        </div>
-      </motion.section>
+        </motion.div>
+      </section>
 
       {/* FOURTH SECTION: RECRUITMENT SOLUTIONS */}
-      <motion.section
-        className="section section--recruitment"
-        ref={recruitmentRef}
-        initial="hidden"
-        animate={recruitmentInView ? "visible" : "hidden"}
-        variants={topToBottom}
-      >
-        <div className="container recruitment">
-          <motion.header className="recruitment__header text-center mb-5" variants={topToBottom}>
-            <motion.h2 className="recruitment__title" variants={topToBottom}>
+      <section className="section section--recruitment" ref={recruitmentRef}>
+        <motion.div
+          className="container recruitment"
+          initial="hidden"
+          animate={recruitmentInView ? "visible" : "hidden"}
+          variants={zoomInOut}
+        >
+          <motion.header className="recruitment__header text-center mb-5" variants={zoomInOut}>
+            <motion.h2 className="recruitment__title" variants={zoomInOut}>
               Recruitment Solutions
             </motion.h2>
           </motion.header>
           <div className="row g-4 recruitment__grid mb-3">
             {recruitmentSolutions.map((item, idx) => (
               <div className="col-12 col-sm-6 col-lg-3" key={idx}>
-                <motion.div className="recruitment-card" variants={bottomToTop}>
-                  <motion.div className="recruitment-card__icon" variants={bottomToTop}>
-                    <motion.img src={item.icon} alt={`${item.title} icon`} variants={bottomToTop} />
+                <motion.div className="recruitment-card" variants={zoomInOut}>
+                  <motion.div className="recruitment-card__icon" variants={zoomInOut}>
+                    <motion.img src={item.icon} alt={`${item.title} icon`} variants={zoomInOut} />
                   </motion.div>
-                  <motion.h5 className="recruitment-card__title" variants={topToBottom}>
+                  <motion.h5 className="recruitment-card__title" variants={zoomInOut}>
                     {item.title}
                   </motion.h5>
                 </motion.div>
               </div>
             ))}
           </div>
-        </div>
-      </motion.section>
+        </motion.div>
+      </section>
 
       {/* FIFTH SECTION: WHY CHOOSE US */}
-      <motion.section
-        className="section section--choose mb-5"
-        ref={chooseRef}
-        initial="hidden"
-        animate={chooseInView ? "visible" : "hidden"}
-        variants={topToBottom}
-      >
-        <div className="container choose">
+      <section className="section section--choose mb-5" ref={chooseRef}>
+        <motion.div
+          className="container choose"
+          initial="hidden"
+          animate={chooseInView ? "visible" : "hidden"}
+          variants={zoomInOut}
+        >
           <div className="choose__grid">
-            <motion.div className="choose__heading mt-3" variants={topToBottom}>
-              <motion.h1 className="choose__title" variants={topToBottom}>
+            <motion.div className="choose__heading mt-3" variants={zoomInOut}>
+              <motion.h1 className="choose__title" variants={zoomInOut}>
                 Why Choose Us
               </motion.h1>
             </motion.div>
-            <motion.div className="choose__image-wrap" variants={bottomToTop}>
-              <motion.img src={Choose} alt="Why Choose Us" className="choose__image" variants={bottomToTop} />
+            <motion.div className="choose__image-wrap" variants={zoomInOut}>
+              <motion.img src={Choose} alt="Why Choose Us" className="choose__image" variants={zoomInOut} />
             </motion.div>
-            <motion.div className="choose__bulletbox mt-5" variants={bottomToTop}>
+            <motion.div className="choose__bulletbox mt-5" variants={zoomInOut}>
               <ul className="choose__list">
                 {[
                   "Round-the-Clock Global Support",
@@ -581,15 +615,15 @@ function Home() {
                   "Speed of Hiring (e.g., Talent in 48 Hours)",
                   "Our Presence on Platforms: Upwork, Clutch, LinkedIn",
                 ].map((item, index) => (
-                  <motion.li key={index} variants={bottomToTop}>
+                  <motion.li key={index} variants={zoomInOut}>
                     {item}
                   </motion.li>
                 ))}
               </ul>
             </motion.div>
           </div>
-        </div>
-      </motion.section>
+        </motion.div>
+      </section>
     </>
   );
 }

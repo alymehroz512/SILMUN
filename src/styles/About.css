@@ -517,6 +517,64 @@ html, body { overflow-x: hidden; }
   line-height: 1.6;
 }
 
+/* ==========================================================
+   FIFTH SECTION
+   ========================================================== */
+.section--about-fifth {
+  padding: 4rem 1.5rem;
+  position: relative;
+}
+.section--about-fifth::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--smoky-bg);
+  backdrop-filter: var(--smoky-blur);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  z-index: -1;
+}
+.section--about-fifth[data-in-view="true"]::before {
+  opacity: 1;
+}
+
+.about-fifth__title {
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.about-fifth__description {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.about-fifth__card {
+  background-color: #FFFFFF;
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.3s ease;
+  text-align: center;
+  width: 100%;
+  max-width: 200px; /* Ensure cards are compact */
+}
+
+.about-fifth__card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.about-fifth__card-text {
+  color: #6C6C6C;
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+/* Responsive adjustments for specific screen sizes */
 @media (min-width: 768px) {
   .about-fourth__content {
     margin-left: 0px;
@@ -538,9 +596,20 @@ html, body { overflow-x: hidden; }
     margin-left: 0;
     margin-right: auto;
   }
+  .about-fifth__title {
+    font-size: 2rem;
+  }
+  .about-fifth__description {
+    font-size: 1rem;
+  }
+  .about-fifth__card {
+    max-width: 150px; /* Smaller cards on smaller screens */
+  }
+  .about-fifth__card-text {
+    font-size: 1rem;
+  }
 }
 
-/* Responsive adjustments for specific screen sizes */
 @media (max-width: 768px) {
   .section--hero {
     height: 80vh;
@@ -555,13 +624,13 @@ html, body { overflow-x: hidden; }
     font-size: 1.1rem;
   }
 
-  .section--about-first, .section--about-second, .section--about-fourth {
+  .section--about-first, .section--about-second, .section--about-fourth, .section--about-fifth {
     padding: 2rem 1rem;
     margin-top: 2rem;
     margin-bottom: 2rem;
   }
 
-  .about-first__subheading, .about-second__title, .about-fourth__subheading {
+  .about-first__subheading, .about-second__title, .about-fourth__subheading, .about-fifth__title {
     font-size: 1rem;
   }
 
@@ -593,7 +662,7 @@ html, body { overflow-x: hidden; }
     margin-bottom: 1.5rem;
   }
 
-  .about-second__description, .about-fourth__description, .about-fourth__overlap-description {
+  .about-second__description, .about-fourth__description, .about-fourth__overlap-description, .about-fifth__description {
     font-size: 1rem;
   }
 
@@ -603,6 +672,10 @@ html, body { overflow-x: hidden; }
     max-width: 90%;
     margin-left: 0;
     margin-right: auto;
+  }
+
+  .about-fifth__card-text {
+    font-size: 1rem;
   }
 }
 
@@ -620,13 +693,13 @@ html, body { overflow-x: hidden; }
     font-size: 1rem;
   }
 
-  .section--about-first, .section--about-second, .section--about-fourth {
+  .section--about-first, .section--about-second, .section--about-fourth, .section--about-fifth {
     padding: 1.5rem 0.75rem;
     margin-top: 1.5rem;
     margin-bottom: 1.5rem;
   }
 
-  .about-first__subheading, .about-fourth__subheading {
+  .about-first__subheading, .about-second__title, .about-fourth__subheading, .about-fifth__title {
     font-size: 0.9rem;
   }
 
@@ -660,7 +733,7 @@ html, body { overflow-x: hidden; }
     margin-bottom: 1.2rem;
   }
 
-  .about-second__description, .about-fourth__description, .about-fourth__overlap-description {
+  .about-second__description, .about-fourth__description, .about-fourth__overlap-description, .about-fifth__description {
     font-size: 0.9rem;
   }
 
@@ -670,6 +743,14 @@ html, body { overflow-x: hidden; }
     max-width: 95%;
     margin-left: 0;
     margin-right: auto;
+  }
+
+  .about-fifth__card {
+    max-width: 120px;
+  }
+
+  .about-fifth__card-text {
+    font-size: 0.9rem;
   }
 }
 
@@ -687,13 +768,13 @@ html, body { overflow-x: hidden; }
     font-size: 0.9rem;
   }
 
-  .section--about-first, .section--about-second, .section--about-fourth {
+  .section--about-first, .section--about-second, .section--about-fourth, .section--about-fifth {
     padding: 1.2rem 0.5rem;
     margin-top: 1.2rem;
     margin-bottom: 1.2rem;
   }
 
-  .about-first__subheading, .about-fourth__subheading {
+  .about-first__subheading, .about-second__title, .about-fourth__subheading, .about-fifth__title {
     font-size: 0.85rem;
   }
 
@@ -723,7 +804,7 @@ html, body { overflow-x: hidden; }
     font-size: 0.85rem;
   }
 
-  .about-second__description, .about-fourth__description, .about-fourth__overlap-description {
+  .about-second__description, .about-fourth__description, .about-fourth__overlap-description, .about-fifth__description {
     font-size: 0.85rem;
   }
 
@@ -733,6 +814,14 @@ html, body { overflow-x: hidden; }
     max-width: 95%;
     margin-left: 0;
     margin-right: auto;
+  }
+
+  .about-fifth__card {
+    max-width: 100px;
+  }
+
+  .about-fifth__card-text {
+    font-size: 0.85rem;
   }
 }
 
@@ -750,13 +839,13 @@ html, body { overflow-x: hidden; }
     font-size: 0.8rem;
   }
 
-  .section--about-first, .section--about-second, .section--about-fourth {
+  .section--about-first, .section--about-second, .section--about-fourth, .section--about-fifth {
     padding: 1rem 0.4rem;
     margin-top: 1rem;
     margin-bottom: 1rem;
   }
 
-  .about-first__subheading, .about-fourth__subheading {
+  .about-first__subheading, .about-second__title, .about-fourth__subheading, .about-fifth__title {
     font-size: 0.8rem;
   }
 
@@ -786,7 +875,7 @@ html, body { overflow-x: hidden; }
     font-size: 0.8rem;
   }
 
-  .about-second__description, .about-fourth__description, .about-fourth__overlap-description {
+  .about-second__description, .about-fourth__description, .about-fourth__overlap-description, .about-fifth__description {
     font-size: 0.8rem;
   }
 
@@ -796,5 +885,13 @@ html, body { overflow-x: hidden; }
     max-width: 95%;
     margin-left: 0;
     margin-right: auto;
+  }
+
+  .about-fifth__card {
+    max-width: 80px;
+  }
+
+  .about-fifth__card-text {
+    font-size: 0.8rem;
   }
 }

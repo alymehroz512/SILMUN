@@ -81,18 +81,17 @@ function Services() {
   return (
     <>
       {/* HERO SECTION */}
-      <motion.section
+      <section
         className="section section--hero"
         style={{ backgroundImage: `url(${HeroBackgroundImage})` }}
         ref={heroRef}
-        initial="hidden"
-        animate={heroControls}
-        variants={topToBottom}
       >
         <div className="container hero">
           <motion.div
             className="row justify-content-start hero__row mt-5 mb-5"
             variants={topToBottom}
+            initial="hidden"
+            animate={heroControls}
           >
             <motion.div
               className="col-12 col-md-12 hero__col hero__col--content text-start"
@@ -123,7 +122,7 @@ function Services() {
             </motion.div>
           </motion.div>
         </div>
-      </motion.section>
+      </section>
 
       {/* FOURTH SECTION */}
       <section className="services-section services-section--cards" ref={fourthSectionRef}>
