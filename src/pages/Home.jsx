@@ -1,12 +1,11 @@
-import React, { useCallback, useState, useEffect, useRef } from "react";
+import React, { useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, useInView } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
 import useEmblaCarousel from "embla-carousel-react";
-import { FaChevronLeft, FaChevronRight, FaChevronDown, FaChevronUp } from "react-icons/fa";
+import Autoplay from 'embla-carousel-autoplay';
 import "../styles/Home.css";
 import HomeHeroImage from '../assets/home/heroSection.png';
-
 // Local images for the second section
 import SalesForce from '../assets/home/SalesForce.svg';
 import ServiceNow from '../assets/home/ServiceNow.svg';
@@ -17,12 +16,6 @@ import GameDev from "../assets/home/GamingDev.svg";
 import UIUXDev from "../assets/home/UIUXDev.svg";
 import DevOps from "../assets/home/DevOps.svg";
 import SQADev from "../assets/home/SQA.svg";
-
-// Local images for the first section cards
-import FirstSectionCardImg from "../assets/home/FirstSectionCardImg.svg";
-import FirstSectionCardImg2 from "../assets/home/FirstSectionCardImg2.svg";
-import FirstSectionCardImg3 from "../assets/home/FirstSectionCardImg3.svg";
-
 // Local images for the industries carousel
 import CarouselImage1 from "../assets/home/CarouselImage1.png";
 import CarouselImage2 from "../assets/home/CarouselImage2.png";
@@ -32,7 +25,6 @@ import CarouselImage5 from "../assets/home/CarouselImage5.png";
 import CarouselImage6 from "../assets/home/CarouselImage6.png";
 import CarouselImage7 from "../assets/home/CarouselImage7.png";
 import CarouselImage8 from "../assets/home/CarouselImage8.png";
-
 // Recruitment Solutions icons (SVGs)
 import RS1 from "../assets/home/RS1.svg";
 import RS2 from "../assets/home/RS2.svg";
@@ -42,16 +34,23 @@ import RS5 from "../assets/home/RS5.svg";
 import RS6 from "../assets/home/RS6.svg";
 import RS7 from "../assets/home/RS7.svg";
 import RS8 from "../assets/home/RS8.svg";
-
 // Why Choose Us image
 import Choose from "../assets/home/Choose.svg";
+// Our Presence images
+import OurPresence from '../assets/home/our-presence.png'
+import Country1 from "../assets/home/Country1.jpg";
+import Country2 from "../assets/home/Country2.jpg";
+import Country3 from "../assets/home/Country3.jpg";
+import Country4 from "../assets/home/Country4.png";
+import Country5 from "../assets/home/Country5.png";
+import Country6 from "../assets/home/Country6.png";
 
 function Home() {
   // What We Do (cards data)
   const services = [
     { title: "SALESFORCE", img: SalesForce, alt: "Salesforce illustration" },
     { title: "SERVICE NOW", img: ServiceNow, alt: "Service Now illustration" },
-     { title: "ARTIFICIAL INTELLIGENCE", img: SQADev, alt: "Artificial Intelligence illustration" },
+    { title: "ARTIFICIAL INTELLIGENCE", img: SQADev, alt: "Artificial Intelligence illustration" },
     { title: "MERN STACK", img: WebDev, alt: "Web development illustration" },
     { title: "MOBILE APP DEVELOPMENT", img: MobileDev, alt: "Mobile app development illustration" },
     { title: ".Net DEVELOPMENT", img: GameDev, alt: "Game development illustration" },
@@ -60,35 +59,15 @@ function Home() {
     { title: "E-COMMERCE SITES", img: ECommerce, alt: "E-commerce sites illustration" },
   ];
 
-  // State for showing all cards and carousel
-  const [showAll, setShowAll] = useState(false);
-  const [isMounted, setIsMounted] = useState(false);
-  const [extraHeight, setExtraHeight] = useState(400);
-  const [selectedIndex, setSelectedIndex] = useState(0);
-
-  const extraServices = services.slice(6);
-
-  useEffect(() => {
-    const updateHeight = () => {
-      if (window.innerWidth >= 992) {
-        setExtraHeight(400); // lg screens: 3 cards in one row
-      } else if (window.innerWidth >= 576) {
-        setExtraHeight(700); // sm screens: 2 cards per row
-      } else {
-        setExtraHeight(1000); // xs screens: 1 card per row
-      }
-    };
-
-    updateHeight();
-    window.addEventListener('resize', updateHeight);
-    return () => window.removeEventListener('resize', updateHeight);
-  }, []);
-
-  useEffect(() => {
-    if (showAll) {
-      setIsMounted(true);
-    }
-  }, [showAll]);
+  // Our Presence data
+  const presence = [
+    { name: "USA", img: Country1, alt: "USA flag" },
+    { name: "Canada", img: Country2, alt: "Canada flag" },
+    { name: "UK", img: Country3, alt: "UK flag" },
+    { name: "India", img: Country4, alt: "India flag" },
+    { name: "PAK", img: Country5, alt: "Pakistan flag" },
+    { name: "UAE", img: Country6, alt: "UAE flag" },
+  ];
 
   // Framer Motion animation variants
   const zoomInOut = {
@@ -96,16 +75,9 @@ function Home() {
     visible: { opacity: 1, scale: 1, filter: "blur(0px)", transition: { duration: 0.8, ease: "easeOut" } },
   };
 
-  // Animation for expandable cards section
-  const expandAnimation = {
-    hidden: { maxHeight: 0, opacity: 0 },
-    visible: { maxHeight: extraHeight, opacity: 1, transition: { duration: 0.8, ease: "easeOut" } },
-  };
-
   // Refs for in-view detection
   const heroRef = useRef(null);
   const firstSectionRef = useRef(null);
-  const presenceRef = useRef(null);
   const industriesRef = useRef(null);
   const whatWeDoRef = useRef(null);
   const recruitmentRef = useRef(null);
@@ -114,7 +86,6 @@ function Home() {
   // Adjusted margin to match About page
   const heroInView = useInView(heroRef, { once: false, margin: "-20% 0px" });
   const firstSectionInView = useInView(firstSectionRef, { once: false, margin: "-20% 0px" });
-  const presenceInView = useInView(presenceRef, { once: false, margin: "-20% 0px" });
   const industriesInView = useInView(industriesRef, { once: false, margin: "-20% 0px" });
   const whatWeDoInView = useInView(whatWeDoRef, { once: false, margin: "-20% 0px" });
   const recruitmentInView = useInView(recruitmentRef, { once: false, margin: "-20% 0px" });
@@ -164,44 +135,12 @@ function Home() {
     },
   ];
 
-  // Countries for the new presence section
-  const countries = [
-    "Pakistan",
-    "Saudia Arbia",
-    "UAE",
-    "USA",
-    "India",
-  ];
-
   // Embla Carousel hook
-  const [emblaRef, emblaApi] = useEmblaCarousel({
-    loop: false,
+  const [emblaRef] = useEmblaCarousel({
+    loop: true,
     slidesToScroll: 1,
     align: "start",
-  });
-
-  // Update selected index when carousel changes
-  useEffect(() => {
-    if (!emblaApi) return;
-
-    const onSelect = () => {
-      setSelectedIndex(emblaApi.selectedScrollSnap());
-    };
-
-    emblaApi.on('select', onSelect);
-    return () => {
-      emblaApi.off('select', onSelect);
-    };
-  }, [emblaApi]);
-
-  // Carousel navigation
-  const scrollPrev = useCallback(() => {
-    if (emblaApi) emblaApi.scrollPrev();
-  }, [emblaApi]);
-
-  const scrollNext = useCallback(() => {
-    if (emblaApi) emblaApi.scrollNext();
-  }, [emblaApi]);
+  }, [Autoplay({ delay: 2000, stopOnMouseEnter: true, stopOnInteraction: false })]);
 
   // Recruitment Solutions
   const recruitmentSolutions = [
@@ -223,7 +162,7 @@ function Home() {
       {/* HERO SECTION */}
       <section
         className="section section--hero"
-        style={{ backgroundImage: `url(${HomeHeroImage})` }}
+        style={{ backgroundImage: `url(${HomeHeroImage})`}}
         ref={heroRef}
       >
         <motion.div
@@ -287,17 +226,17 @@ function Home() {
         </motion.div>
       </section>
 
-      {/* FIRST SECTION */}
-      <section className="section section--first mt-5 mb-5" ref={firstSectionRef}>
+      {/* FIRST SECTION: OUR PRESENCE */}
+      <section className="section section--first" ref={firstSectionRef} style={{ backgroundImage: `url(${OurPresence})`}}>
         <motion.div
-          className="container first"
+          className="container first mt-5 mb-5"
           initial="hidden"
           animate={firstSectionInView ? "visible" : "hidden"}
           variants={zoomInOut}
         >
           <motion.header className="first__header" variants={zoomInOut}>
             <motion.h1 className="first__eyebrow" variants={zoomInOut}>
-              WHO WE ARE
+              OUR PRESENCE
             </motion.h1>
             <motion.p className="first__lead" variants={zoomInOut}>
               We are a trusted recruitment partner helping businesses secure the
@@ -307,91 +246,22 @@ function Home() {
               being a service provider we specialize in providing tailored solutions.
             </motion.p>
           </motion.header>
-
-          {/* NEW PRESENCE SECTION */}
-          <section className="section section--presence" ref={presenceRef}>
-            <motion.div
-              className="container presence"
-              initial="hidden"
-              animate={presenceInView ? "visible" : "hidden"}
-              variants={zoomInOut}
-            >
-              <motion.header className="presence__header text-center mb-5" variants={zoomInOut}>
-                <motion.h1 className="presence__title" variants={zoomInOut}>
-                  OUR PRESENCE
-                </motion.h1>
-                <motion.p className="presence__description" variants={zoomInOut}>
-                  With a strong global footprint across key markets, we pride ourselves on being a trusted partner in recruitment and IT software solutions. Our network spans multiple regions, allowing us to tap into a diverse pool of talented professionals with rich experiences and cutting-edge technical skills. Whether it’s sourcing top-tier talent or delivering scalable software solutions, our team brings industry expertise, innovation, and a commitment to excellence. This global reach, combined with our deep understanding of local markets, enables us to meet the evolving needs of businesses worldwide.
-                </motion.p>
-              </motion.header>
-              <div className="row g-4 presence__cards text-center justify-content-center">
-                {countries.map((country, index) => (
-                  <div className="col-12 col-md-2" key={index}>
-                    <motion.div className="presence-card" variants={zoomInOut}>
-                      <motion.h5 className="presence-card__title" variants={zoomInOut}>
-                        {country}
-                      </motion.h5>
-                    </motion.div>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          </section>
-
-          <motion.div className="first__sec" variants={zoomInOut}>
-            <div className="row g-4 first__split p-2 mt-2 mb-2">
-              <div className="col-12 col-lg-6 mb-2">
-                <motion.div className="first__panel first__panel--left" variants={zoomInOut}>
-                  <motion.p className="first__subheading" variants={zoomInOut}>
-                    Solution for your Business
-                  </motion.p>
-                  <motion.h3 className="first__title-lg" variants={zoomInOut}>
-                    Strategic Solutions for Optimized Growth
-                  </motion.h3>
-                </motion.div>
-              </div>
-              <div className="col-12 col-lg-6 mb-2">
-                <motion.div className="first__panel first__panel--right" variants={zoomInOut}>
-                  <motion.p className="first__statement" variants={zoomInOut}>
-                    Our recruitment solutions are designed to meet the unique
-                    needs of your business. With a focus on long-term success,
-                    we ensure seamless integration of professionals who drive
-                    innovation and deliver results.
-                  </motion.p>
-                </motion.div>
-              </div>
-            </div>
-            <div className="row g-4 first__cards mt-2">
-              {[
-                {
-                  img: FirstSectionCardImg,
-                  title: "Best Business Solution",
-                  text: "Aligning exceptional talent with your business objectives to create sustainable, high-impact solutions. We deliver recruitment strategies that seamlessly integrate into your operations, ensuring measurable value and long-term strength.",
-                },
-                {
-                  img: FirstSectionCardImg2,
-                  title: "Business Growth Planning",
-                  text: "Guiding your organization toward growth through strategic talent placement and technology expertise. Our approach empowers you to seize opportunities, enhance capabilities, and remain adaptable in an evolving market.",
-                },
-                {
-                  img: FirstSectionCardImg3,
-                  title: "Search Optimization",
-                  text: "Optimizing the recruitment lifecycle with precision sourcing to secure the right talent every time. Leveraging advanced analytics and industry insights, we accelerate hiring and ensure exceptional talent retention.",
-                },
-              ].map((card, index) => (
-                <div className="col-12 col-md-4" key={index}>
-                  <motion.div className="first-card text-start" variants={zoomInOut}>
-                    <div className="first-card__icon">
-                      <motion.img src={card.img} alt={`Card image ${index + 1}`} className="card-img img-fluid" variants={zoomInOut} />
-                    </div>
-                    <motion.h4 className="first-card__title mt-1" variants={zoomInOut}>
-                      {card.title}
-                    </motion.h4>
-                    <motion.p className="first-card__text" variants={zoomInOut}>
-                      {card.text}
-                    </motion.p>
+          <motion.div className="presence__container mt-5 mb-5" variants={zoomInOut}>
+            <div className="presence__grid">
+              {presence.map((country, index) => (
+                <motion.div className="presence__item" key={index} variants={zoomInOut}>
+                  <motion.div className="presence__image-wrapper" variants={zoomInOut}>
+                    <motion.img
+                      src={country.img}
+                      alt={country.alt}
+                      className="presence__image"
+                      variants={zoomInOut}
+                    />
                   </motion.div>
-                </div>
+                  <motion.h5 className="presence__title" variants={zoomInOut}>
+                    {country.name}
+                  </motion.h5>
+                </motion.div>
               ))}
             </div>
           </motion.div>
@@ -417,7 +287,7 @@ function Home() {
               </motion.h1>
             </div>
             <div className="col-12 col-lg-6 mt-4 mt-lg-0">
-              <motion.p className="industries__description" style={{ color: "#6C6C6C" }} variants={zoomInOut}>
+              <motion.p className="industries__description shell" style={{ color: "#6C6C6C" }} variants={zoomInOut}>
                 At Silmun, we partner with a wide range of industries, providing
                 tailored recruitment and technology solutions that foster growth
                 and innovation. By collaborating closely with each sector, we
@@ -450,26 +320,6 @@ function Home() {
               ))}
             </div>
           </div>
-          <motion.div className="industries__controls mx-3" variants={zoomInOut}>
-            <motion.button
-              onClick={scrollPrev}
-              className="btn industries__btn text-center text-white"
-              style={{ backgroundColor: "#234756", opacity: selectedIndex === 0 ? 0.5 : 1 }}
-              variants={zoomInOut}
-              disabled={selectedIndex === 0}
-            >
-              <FaChevronLeft className="industries__icon" />
-            </motion.button>
-            <motion.button
-              onClick={scrollNext}
-              className="btn industries__btn text-center text-white"
-              style={{ backgroundColor: "#234756", opacity: selectedIndex === industries.length - 1 ? 0.5 : 1 }}
-              variants={zoomInOut}
-              disabled={selectedIndex === industries.length - 1}
-            >
-              <FaChevronRight className="industries__icon" />
-            </motion.button>
-          </motion.div>
         </motion.div>
       </section>
 
@@ -494,7 +344,7 @@ function Home() {
             </motion.p>
           </motion.header>
           <div className="row g-4 whatwedo__grid mt-5">
-            {services.slice(0, 6).map((s, i) => (
+            {services.map((s, i) => (
               <div className="col-12 col-sm-6 col-lg-4" key={i}>
                 <motion.div className="work-card" variants={zoomInOut}>
                   <motion.div className="work-card__media" variants={zoomInOut}>
@@ -507,55 +357,6 @@ function Home() {
               </div>
             ))}
           </div>
-          {isMounted && (
-            <motion.div
-              style={{ overflow: 'hidden' }}
-              initial="hidden"
-              animate={showAll ? "visible" : "hidden"}
-              variants={expandAnimation}
-            >
-              <div className="row g-4 mt-1">
-                {extraServices.map((s, i) => (
-                  <div className="col-12 col-sm-6 col-lg-4" key={i + 6}>
-                    <motion.div className="work-card" variants={zoomInOut}>
-                      <motion.div className="work-card__media" variants={zoomInOut}>
-                        <motion.img src={s.img} alt={s.alt} className="work-card__img" variants={zoomInOut} />
-                      </motion.div>
-                      <motion.h5 className="work-card__title" variants={zoomInOut}>
-                        {s.title}
-                      </motion.h5>
-                    </motion.div>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          )}
-          <motion.div className="whatwedo__controls text-center mt-4" variants={zoomInOut}>
-            {!showAll && (
-              <motion.button
-                onClick={() => setShowAll(true)}
-                className="btn whatwedo__btn text-center"
-                style={{ color: "#7797A4" }}
-                variants={zoomInOut}
-              >
-                <span style={{ display: 'inline-block' }}>
-                  <FaChevronDown className="whatwedo__icon" />
-                </span>
-              </motion.button>
-            )}
-            {showAll && (
-              <motion.button
-                onClick={() => setShowAll(false)}
-                className="btn whatwedo__btn text-center"
-                style={{ color: "#7797A4" }}
-                variants={zoomInOut}
-              >
-                <span style={{ display: 'inline-block' }}>
-                  <FaChevronUp className="whatwedo__icon" />
-                </span>
-              </motion.button>
-            )}
-          </motion.div>
         </motion.div>
       </section>
 
