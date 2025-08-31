@@ -21,14 +21,12 @@ function About() {
   const firstSectionRef = useRef(null);
   const secondSectionRef = useRef(null);
   const fourthSectionRef = useRef(null);
-  const fifthSectionRef = useRef(null);
 
   // Adjusted margin to ensure sections animate only when fully in view
   const heroInView = useInView(heroRef, { once: false, margin: "-20% 0px" });
   const firstSectionInView = useInView(firstSectionRef, { once: false, margin: "-20% 0px" });
   const secondSectionInView = useInView(secondSectionRef, { once: false, margin: "-20% 0px" });
   const fourthSectionInView = useInView(fourthSectionRef, { once: false, margin: "-20% 0px" });
-  const fifthSectionInView = useInView(fifthSectionRef, { once: false, margin: "-20% 0px" });
 
   return (
     <>
@@ -72,6 +70,7 @@ function About() {
           </motion.div>
         </div>
       </section>
+
       {/* SECOND SECTION */}
       <section
         className="section section--about-first"
@@ -144,6 +143,7 @@ function About() {
           </div>
         </div>
       </section>
+
       {/* THIRD SECTION */}
       <section
         className="section section--about-second"
@@ -229,6 +229,7 @@ function About() {
           </div>
         </div>
       </section>
+
       {/* FOURTH SECTION */}
       <section
         className="section section--about-fourth"
@@ -296,49 +297,6 @@ function About() {
               </motion.div>
             </motion.div>
           </div>
-        </div>
-      </section>
-      {/* FIFTH SECTION */}
-      <section
-        className="section section--about-fifth"
-        style={{ backgroundColor: '#F2F2F2' }}
-        ref={fifthSectionRef}
-      >
-        <div className="container text-center">
-          <motion.div
-            className="row mt-5 mb-5"
-            variants={zoomInOut}
-            initial="hidden"
-            animate={fifthSectionInView ? "visible" : "hidden"}
-          >
-            <motion.h2
-              className="about-fifth__title"
-              style={{ color: '#222222' }}
-              variants={zoomInOut}
-            >
-              OUR PRESENCE
-            </motion.h2>
-            <motion.p
-              className="about-fifth__description mx-auto"
-              style={{ color: '#6C6C6C', maxWidth: '800px' }}
-              variants={zoomInOut}
-            >
-              With a strong global footprint across key markets, we pride ourselves on being a trusted partner in recruitment and IT software solutions. Our network spans multiple regions, allowing us to tap into a diverse pool of talented professionals with rich experiences and cutting-edge technical skills. Whether it’s sourcing top-tier talent or delivering scalable software solutions, our team brings industry expertise, innovation, and a commitment to excellence. This global reach, combined with our deep understanding of local markets, enables us to meet the evolving needs of businesses worldwide.
-            </motion.p>
-            <div className="row justify-content-center mt-4">
-              {["Pakistan", "Saudi Arabia", "UAE", "USA", "India"].map((country, index) => (
-                <motion.div
-                  key={index}
-                  className="col-md-2 col-6 mb-4 d-flex justify-content-center"
-                  variants={zoomInOut}
-                >
-                  <div className="about-fifth__card">
-                    <p className="about-fifth__card-text">{country}</p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
         </div>
       </section>
     </>

@@ -16,12 +16,13 @@
 }
 
 *, *::before, *::after { font-family: 'Barlow', sans-serif !important; }
-
 html, body { overflow-x: hidden; }
-.section { 
-  position: relative; 
-  transition: filter 0.8s ease, opacity 0.8s ease, transform 0.8s ease; 
+
+.section {
+  position: relative;
+  transition: filter 0.8s ease, opacity 0.8s ease, transform 0.8s ease;
 }
+
 .section::before {
   content: '';
   position: absolute;
@@ -35,6 +36,7 @@ html, body { overflow-x: hidden; }
   transition: opacity 0.8s ease;
   z-index: -1;
 }
+
 .section[data-in-view="true"]::before {
   opacity: 1;
 }
@@ -87,6 +89,7 @@ html, body { overflow-x: hidden; }
   text-align: start;
   position: relative;
 }
+
 .hero__col::before {
   content: '';
   position: absolute;
@@ -100,6 +103,7 @@ html, body { overflow-x: hidden; }
   transition: opacity 0.8s ease;
   z-index: -1;
 }
+
 .hero__col[data-in-view="true"]::before {
   opacity: 1;
 }
@@ -132,6 +136,7 @@ html, body { overflow-x: hidden; }
   border: 2px solid var(--brand);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
+
 .btn.btn--outline:hover {
   color: var(--white);
   transform: translateY(-4px);
@@ -146,6 +151,7 @@ html, body { overflow-x: hidden; }
   padding: 4rem 1.5rem;
   position: relative;
 }
+
 .section--about-first::before {
   content: '';
   position: absolute;
@@ -159,6 +165,7 @@ html, body { overflow-x: hidden; }
   transition: opacity 0.8s ease;
   z-index: -1;
 }
+
 .section--about-first[data-in-view="true"]::before {
   opacity: 1;
 }
@@ -166,6 +173,7 @@ html, body { overflow-x: hidden; }
 .about-first__col--content {
   position: relative;
 }
+
 .about-first__col--content::before {
   content: '';
   position: absolute;
@@ -179,6 +187,7 @@ html, body { overflow-x: hidden; }
   transition: opacity 0.8s ease;
   z-index: -1;
 }
+
 .about-first__col--content[data-in-view="true"]::before {
   opacity: 1;
 }
@@ -186,6 +195,7 @@ html, body { overflow-x: hidden; }
 .about-first__col--image {
   position: relative;
 }
+
 .about-first__col--image::before {
   content: '';
   position: absolute;
@@ -199,6 +209,7 @@ html, body { overflow-x: hidden; }
   transition: opacity 0.8s ease;
   z-index: -1;
 }
+
 .about-first__col--image[data-in-view="true"]::before {
   opacity: 1;
 }
@@ -219,13 +230,13 @@ html, body { overflow-x: hidden; }
 
 .about-first__content {
   background-color: #F2F2F2;
-  border-left: 10px solid #234756;
   padding: 2rem;
   border-top-right-radius: 40px;
   border-bottom-right-radius: 40px;
   box-shadow: var(--shadow-card);
   position: relative;
 }
+
 .about-first__content::before {
   content: '';
   position: absolute;
@@ -239,6 +250,7 @@ html, body { overflow-x: hidden; }
   transition: opacity 0.8s ease;
   z-index: -1;
 }
+
 .about-first__content[data-in-view="true"]::before {
   opacity: 1;
 }
@@ -288,6 +300,7 @@ html, body { overflow-x: hidden; }
   padding: 4rem 1.5rem;
   position: relative;
 }
+
 .section--about-second::before {
   content: '';
   position: absolute;
@@ -301,6 +314,7 @@ html, body { overflow-x: hidden; }
   transition: opacity 0.8s ease;
   z-index: -1;
 }
+
 .section--about-second[data-in-view="true"]::before {
   opacity: 1;
 }
@@ -308,6 +322,7 @@ html, body { overflow-x: hidden; }
 .about-second__col--content {
   position: relative;
 }
+
 .about-second__col--content::before {
   content: '';
   position: absolute;
@@ -321,6 +336,7 @@ html, body { overflow-x: hidden; }
   transition: opacity 0.8s ease;
   z-index: -1;
 }
+
 .about-second__col--content[data-in-view="true"]::before {
   opacity: 1;
 }
@@ -328,6 +344,7 @@ html, body { overflow-x: hidden; }
 .about-second__col--image {
   position: relative;
 }
+
 .about-second__col--image::before {
   content: '';
   position: absolute;
@@ -341,6 +358,7 @@ html, body { overflow-x: hidden; }
   transition: opacity 0.8s ease;
   z-index: -1;
 }
+
 .about-second__col--image[data-in-view="true"]::before {
   opacity: 1;
 }
@@ -373,6 +391,7 @@ html, body { overflow-x: hidden; }
   padding: 4rem 1.5rem;
   position: relative;
 }
+
 .section--about-fourth::before {
   content: '';
   position: absolute;
@@ -386,6 +405,7 @@ html, body { overflow-x: hidden; }
   transition: opacity 0.8s ease;
   z-index: -1;
 }
+
 .section--about-fourth[data-in-view="true"]::before {
   opacity: 1;
 }
@@ -393,6 +413,7 @@ html, body { overflow-x: hidden; }
 .about-fourth__col--image {
   position: relative;
 }
+
 .about-fourth__col--image::before {
   content: '';
   position: absolute;
@@ -406,6 +427,7 @@ html, body { overflow-x: hidden; }
   transition: opacity 0.8s ease;
   z-index: -1;
 }
+
 .about-fourth__col--image[data-in-view="true"]::before {
   opacity: 1;
 }
@@ -413,6 +435,7 @@ html, body { overflow-x: hidden; }
 .about-fourth__col--content {
   position: relative;
 }
+
 .about-fourth__col--content::before {
   content: '';
   position: absolute;
@@ -426,6 +449,7 @@ html, body { overflow-x: hidden; }
   transition: opacity 0.8s ease;
   z-index: -1;
 }
+
 .about-fourth__col--content[data-in-view="true"]::before {
   opacity: 1;
 }
@@ -456,6 +480,7 @@ html, body { overflow-x: hidden; }
   z-index: 1;
   text-align: left;
 }
+
 .about-fourth__content::before {
   content: '';
   position: absolute;
@@ -469,6 +494,7 @@ html, body { overflow-x: hidden; }
   transition: opacity 0.8s ease;
   z-index: -1;
 }
+
 .about-fourth__content[data-in-view="true"]::before {
   opacity: 1;
 }
@@ -494,6 +520,7 @@ html, body { overflow-x: hidden; }
   margin-right: auto;
   box-shadow: var(--shadow-card);
 }
+
 .about-fourth__overlap-row::before {
   content: '';
   position: absolute;
@@ -507,6 +534,7 @@ html, body { overflow-x: hidden; }
   transition: opacity 0.8s ease;
   z-index: -1;
 }
+
 .about-fourth__overlap-row[data-in-view="true"]::before {
   opacity: 1;
 }
@@ -515,63 +543,6 @@ html, body { overflow-x: hidden; }
   color: #6C6C6C;
   font-size: 1.2rem;
   line-height: 1.6;
-}
-
-/* ==========================================================
-   FIFTH SECTION
-   ========================================================== */
-.section--about-fifth {
-  padding: 4rem 1.5rem;
-  position: relative;
-}
-.section--about-fifth::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: var(--smoky-bg);
-  backdrop-filter: var(--smoky-blur);
-  opacity: 0;
-  transition: opacity 0.8s ease;
-  z-index: -1;
-}
-.section--about-fifth[data-in-view="true"]::before {
-  opacity: 1;
-}
-
-.about-fifth__title {
-  font-size: 2.5rem;
-  font-weight: 600;
-  margin-bottom: 1.5rem;
-}
-
-.about-fifth__description {
-  font-size: 1.2rem;
-  line-height: 1.6;
-  margin-bottom: 2rem;
-}
-
-.about-fifth__card {
-  background-color: #FFFFFF;
-  border-radius: 20px;
-  padding: 1.5rem;
-  box-shadow: var(--shadow-card);
-  transition: box-shadow 0.3s ease;
-  text-align: center;
-  width: 100%;
-  max-width: 200px; /* Ensure cards are compact */
-}
-
-.about-fifth__card:hover {
-  box-shadow: var(--shadow-card-hover);
-}
-
-.about-fifth__card-text {
-  color: #6C6C6C;
-  font-size: 1.2rem;
-  margin: 0;
 }
 
 /* Responsive adjustments for specific screen sizes */
@@ -596,18 +567,6 @@ html, body { overflow-x: hidden; }
     margin-left: 0;
     margin-right: auto;
   }
-  .about-fifth__title {
-    font-size: 2rem;
-  }
-  .about-fifth__description {
-    font-size: 1rem;
-  }
-  .about-fifth__card {
-    max-width: 150px; /* Smaller cards on smaller screens */
-  }
-  .about-fifth__card-text {
-    font-size: 1rem;
-  }
 }
 
 @media (max-width: 768px) {
@@ -615,67 +574,51 @@ html, body { overflow-x: hidden; }
     height: 80vh;
     padding: 2rem 1rem;
   }
-
   .hero__title {
     font-size: 2rem;
   }
-
   .hero__subtitle {
     font-size: 1.1rem;
   }
-
-  .section--about-first, .section--about-second, .section--about-fourth, .section--about-fifth {
+  .section--about-first, .section--about-second, .section--about-fourth {
     padding: 2rem 1rem;
     margin-top: 2rem;
     margin-bottom: 2rem;
   }
-
-  .about-first__subheading, .about-second__title, .about-fourth__subheading, .about-fifth__title {
+  .about-first__subheading, .about-second__title, .about-fourth__subheading {
     font-size: 1rem;
   }
-
   .about-first__title, .about-fourth__title {
     font-size: 2rem;
     margin-bottom: 1.5rem;
   }
-
   .about-second__title {
     font-size: 1.8rem;
     margin-bottom: 1.2rem;
   }
-
   .about-first__content, .about-fourth__content, .about-fourth__overlap-row {
     padding: 1.5rem;
     border-radius: 40px;
   }
-
   .about-first__list-item {
     font-size: 1rem;
     padding-left: 1.8rem;
   }
-
   .about-first__list-item::before {
     font-size: 1rem;
   }
-
   .about-first__image, .about-second__image, .about-fourth__image {
     margin-bottom: 1.5rem;
   }
-
-  .about-second__description, .about-fourth__description, .about-fourth__overlap-description, .about-fifth__description {
+  .about-second__description, .about-fourth__description, .about-fourth__overlap-description {
     font-size: 1rem;
   }
-
   .about-fourth__overlap-row {
     border-radius: 40px;
     border-left-width: 8px;
     max-width: 90%;
     margin-left: 0;
     margin-right: auto;
-  }
-
-  .about-fifth__card-text {
-    font-size: 1rem;
   }
 }
 
@@ -684,73 +627,53 @@ html, body { overflow-x: hidden; }
     height: 70vh;
     padding: 1.5rem 0.75rem;
   }
-
   .hero__title {
     font-size: 1.8rem;
   }
-
   .hero__subtitle {
     font-size: 1rem;
   }
-
-  .section--about-first, .section--about-second, .section--about-fourth, .section--about-fifth {
+  .section--about-first, .section--about-second, .section--about-fourth {
     padding: 1.5rem 0.75rem;
     margin-top: 1.5rem;
     margin-bottom: 1.5rem;
   }
-
-  .about-first__subheading, .about-second__title, .about-fourth__subheading, .about-fifth__title {
+  .about-first__subheading, .about-second__title, .about-fourth__subheading {
     font-size: 0.9rem;
   }
-
   .about-first__title, .about-fourth__title {
     font-size: 1.8rem;
     margin-bottom: 1.2rem;
   }
-
   .about-second__title {
     font-size: 1.6rem;
     margin-bottom: 1rem;
   }
-
   .about-first__content, .about-fourth__content, .about-fourth__overlap-row {
     padding: 1rem;
     border-left-width: 8px;
     border-radius: 40px;
   }
-
   .about-first__list-item {
     font-size: 0.9rem;
     margin-bottom: 0.8rem;
     padding-left: 1.5rem;
   }
-
   .about-first__list-item::before {
     font-size: 0.9rem;
   }
-
   .about-first__image, .about-second__image, .about-fourth__image {
     margin-bottom: 1.2rem;
   }
-
-  .about-second__description, .about-fourth__description, .about-fourth__overlap-description, .about-fifth__description {
+  .about-second__description, .about-fourth__description, .about-fourth__overlap-description {
     font-size: 0.9rem;
   }
-
   .about-fourth__overlap-row {
     border-radius: 40px;
     border-left-width: 8px;
     max-width: 95%;
     margin-left: 0;
     margin-right: auto;
-  }
-
-  .about-fifth__card {
-    max-width: 120px;
-  }
-
-  .about-fifth__card-text {
-    font-size: 0.9rem;
   }
 }
 
@@ -759,69 +682,50 @@ html, body { overflow-x: hidden; }
     height: 60vh;
     padding: 1.2rem 0.5rem;
   }
-
   .hero__title {
     font-size: 1.6rem;
   }
-
   .hero__subtitle {
     font-size: 0.9rem;
   }
-
-  .section--about-first, .section--about-second, .section--about-fourth, .section--about-fifth {
+  .section--about-first, .section--about-second, .section--about-fourth {
     padding: 1.2rem 0.5rem;
     margin-top: 1.2rem;
     margin-bottom: 1.2rem;
   }
-
-  .about-first__subheading, .about-second__title, .about-fourth__subheading, .about-fifth__title {
+  .about-first__subheading, .about-second__title, .about-fourth__subheading {
     font-size: 0.85rem;
   }
-
   .about-first__title, .about-fourth__title {
     font-size: 1.6rem;
     margin-bottom: 1rem;
   }
-
   .about-second__title {
     font-size: 1.4rem;
     margin-bottom: 0.8rem;
   }
-
   .about-first__content, .about-fourth__content, .about-fourth__overlap-row {
     padding: 0.8rem;
     border-left-width: 6px;
     border-radius: 40px;
   }
-
   .about-first__list-item {
     font-size: 0.85rem;
     margin-bottom: 0.7rem;
     padding-left: 1.3rem;
   }
-
   .about-first__list-item::before {
     font-size: 0.85rem;
   }
-
-  .about-second__description, .about-fourth__description, .about-fourth__overlap-description, .about-fifth__description {
+  .about-second__description, .about-fourth__description, .about-fourth__overlap-description {
     font-size: 0.85rem;
   }
-
   .about-fourth__overlap-row {
     border-radius: 40px;
     border-left-width: 6px;
     max-width: 95%;
     margin-left: 0;
     margin-right: auto;
-  }
-
-  .about-fifth__card {
-    max-width: 100px;
-  }
-
-  .about-fifth__card-text {
-    font-size: 0.85rem;
   }
 }
 
@@ -830,68 +734,49 @@ html, body { overflow-x: hidden; }
     height: 50vh;
     padding: 1rem 0.4rem;
   }
-
   .hero__title {
     font-size: 1.4rem;
   }
-
   .hero__subtitle {
     font-size: 0.8rem;
   }
-
-  .section--about-first, .section--about-second, .section--about-fourth, .section--about-fifth {
+  .section--about-first, .section--about-second, .section--about-fourth {
     padding: 1rem 0.4rem;
     margin-top: 1rem;
     margin-bottom: 1rem;
   }
-
-  .about-first__subheading, .about-second__title, .about-fourth__subheading, .about-fifth__title {
+  .about-first__subheading, .about-second__title, .about-fourth__subheading {
     font-size: 0.8rem;
   }
-
   .about-first__title, .about-fourth__title {
     font-size: 1.4rem;
     margin-bottom: 0.8rem;
   }
-
   .about-second__title {
     font-size: 1.3rem;
     margin-bottom: 0.7rem;
   }
-
   .about-first__content, .about-fourth__content, .about-fourth__overlap-row {
     padding: 0.7rem;
     border-left-width: 5px;
     border-radius: 40px;
   }
-
   .about-first__list-item {
     font-size: 0.8rem;
     margin-bottom: 0.6rem;
     padding-left: 1.2rem;
   }
-
   .about-first__list-item::before {
     font-size: 0.8rem;
   }
-
-  .about-second__description, .about-fourth__description, .about-fourth__overlap-description, .about-fifth__description {
+  .about-second__description, .about-fourth__description, .about-fourth__overlap-description {
     font-size: 0.8rem;
   }
-
   .about-fourth__overlap-row {
     border-radius: 40px;
     border-left-width: 5px;
     max-width: 95%;
     margin-left: 0;
     margin-right: auto;
-  }
-
-  .about-fifth__card {
-    max-width: 80px;
-  }
-
-  .about-fifth__card-text {
-    font-size: 0.8rem;
   }
 }
