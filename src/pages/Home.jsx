@@ -1,15 +1,15 @@
-import React, { useRef } from "react";
+import React, { useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion, useInView } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
 import useEmblaCarousel from "embla-carousel-react";
-import Autoplay from 'embla-carousel-autoplay';
+import Autoplay from "embla-carousel-autoplay";
 import "../styles/Home.css";
-import HomeHeroImage from '../assets/home/heroSection.png';
+import HomeHeroImage from "../assets/home/heroSection.png";
 // Local images for the second section
-import SalesForce from '../assets/home/SalesForce.svg';
-import ServiceNow from '../assets/home/ServiceNow.svg';
-import ECommerce from '../assets/home/E-Commerce.svg';
+import SalesForce from "../assets/home/SalesForce.svg";
+import ServiceNow from "../assets/home/ServiceNow.svg";
+import ECommerce from "../assets/home/E-Commerce.svg";
 import WebDev from "../assets/home/WebDev.svg";
 import MobileDev from "../assets/home/MobileDev.svg";
 import GameDev from "../assets/home/GamingDev.svg";
@@ -37,28 +37,46 @@ import RS8 from "../assets/home/RS8.svg";
 // Why Choose Us image
 import Choose from "../assets/home/Choose.svg";
 // Our Presence images
-import OurPresence from '../assets/home/our-presence.png'
+import OurPresence from "../assets/home/our-presence.png";
 import Country1 from "../assets/home/Country1.jpg";
 import Country2 from "../assets/home/Country2.jpg";
 import Country3 from "../assets/home/Country3.jpg";
 import Country4 from "../assets/home/Country4.png";
 import Country5 from "../assets/home/Country5.png";
 import Country6 from "../assets/home/Country6.png";
-
 function Home() {
   // What We Do (cards data)
   const services = [
     { title: "SALESFORCE", img: SalesForce, alt: "Salesforce illustration" },
     { title: "SERVICE NOW", img: ServiceNow, alt: "Service Now illustration" },
-    { title: "ARTIFICIAL INTELLIGENCE", img: SQADev, alt: "Artificial Intelligence illustration" },
+    {
+      title: "ARTIFICIAL INTELLIGENCE",
+      img: SQADev,
+      alt: "Artificial Intelligence illustration",
+    },
     { title: "MERN STACK", img: WebDev, alt: "Web development illustration" },
-    { title: "MOBILE APP DEVELOPMENT", img: MobileDev, alt: "Mobile app development illustration" },
-    { title: ".Net DEVELOPMENT", img: GameDev, alt: "Game development illustration" },
+    {
+      title: "MOBILE APP DEVELOPMENT",
+      img: MobileDev,
+      alt: "Mobile app development illustration",
+    },
+    {
+      title: ".Net DEVELOPMENT",
+      img: GameDev,
+      alt: "Game development illustration",
+    },
     { title: "UI UX DESIGN", img: UIUXDev, alt: "UI/UX design illustration" },
-    { title: "DEVOPS DEVELOPMENT", img: DevOps, alt: "DevOps development illustration" },
-    { title: "E-COMMERCE SITES", img: ECommerce, alt: "E-commerce sites illustration" },
+    {
+      title: "DEVOPS DEVELOPMENT",
+      img: DevOps,
+      alt: "DevOps development illustration",
+    },
+    {
+      title: "E-COMMERCE SITES",
+      img: ECommerce,
+      alt: "E-commerce sites illustration",
+    },
   ];
-
   // Our Presence data
   const presence = [
     { name: "USA", img: Country1, alt: "USA flag" },
@@ -68,13 +86,16 @@ function Home() {
     { name: "PAK", img: Country5, alt: "Pakistan flag" },
     { name: "UAE", img: Country6, alt: "UAE flag" },
   ];
-
   // Framer Motion animation variants
   const zoomInOut = {
     hidden: { opacity: 0, scale: 0.8, filter: "blur(5px)" },
-    visible: { opacity: 1, scale: 1, filter: "blur(0px)", transition: { duration: 0.8, ease: "easeOut" } },
+    visible: {
+      opacity: 1,
+      scale: 1,
+      filter: "blur(0px)",
+      transition: { duration: 0.8, ease: "easeOut" },
+    },
   };
-
   // Refs for in-view detection
   const heroRef = useRef(null);
   const firstSectionRef = useRef(null);
@@ -82,65 +103,100 @@ function Home() {
   const whatWeDoRef = useRef(null);
   const recruitmentRef = useRef(null);
   const chooseRef = useRef(null);
-
   // Adjusted margin to match About page
   const heroInView = useInView(heroRef, { once: false, margin: "-20% 0px" });
-  const firstSectionInView = useInView(firstSectionRef, { once: false, margin: "-20% 0px" });
-  const industriesInView = useInView(industriesRef, { once: false, margin: "-20% 0px" });
-  const whatWeDoInView = useInView(whatWeDoRef, { once: false, margin: "-20% 0px" });
-  const recruitmentInView = useInView(recruitmentRef, { once: false, margin: "-20% 0px" });
-  const chooseInView = useInView(chooseRef, { once: false, margin: "-20% 0px" });
-
+  const firstSectionInView = useInView(firstSectionRef, {
+    once: false,
+    margin: "-20% 0px",
+  });
+  const industriesInView = useInView(industriesRef, {
+    once: false,
+    margin: "-20% 0px",
+  });
+  const whatWeDoInView = useInView(whatWeDoRef, {
+    once: false,
+    margin: "-20% 0px",
+  });
+  const recruitmentInView = useInView(recruitmentRef, {
+    once: false,
+    margin: "-20% 0px",
+  });
+  const chooseInView = useInView(chooseRef, {
+    once: false,
+    margin: "-20% 0px",
+  });
   // Industries data
   const industries = [
     {
       name: "Healthcare Services",
       image: CarouselImage1,
-      description: "Providing innovative solutions to enhance patient care, streamline operations, and improve overall healthcare outcomes across the industry.",
+      description:
+        "Providing innovative solutions to enhance patient care, streamline operations, and improve overall healthcare outcomes across the industry.",
     },
     {
       name: "FinTech & Banking",
       image: CarouselImage2,
-      description: "Offering advanced technology solutions that improve security, efficiency, and customer experience in the financial and banking sectors.",
+      description:
+        "Offering advanced technology solutions that improve security, efficiency, and customer experience in the financial and banking sectors.",
     },
     {
       name: "E-Commerce & Retail",
       image: CarouselImage3,
-      description: "Delivering end-to-end e-commerce solutions, from custom storefronts to secure payment systems, for a seamless online shopping experience.",
+      description:
+        "Delivering end-to-end e-commerce solutions, from custom storefronts to secure payment systems, for a seamless online shopping experience.",
     },
     {
       name: "Edu. Techs & E-learning",
       image: CarouselImage4,
-      description: "Creating scalable, technology-driven platforms that enhance learning engagement, accessibility, and educational outcomes across all sectors.",
+      description:
+        "Creating scalable, technology-driven platforms that enhance learning engagement, accessibility, and educational outcomes across all sectors.",
     },
     {
       name: "Logistics & Supply Chain",
       image: CarouselImage5,
-      description: "Streamlining logistics and supply chain operations with technology-driven solutions for improved efficiency, visibility, and performance.",
+      description:
+        "Streamlining logistics and supply chain operations with technology-driven solutions for improved efficiency, visibility, and performance.",
     },
     {
       name: "CRM Services",
       image: CarouselImage6,
-      description: "Offering CRM solutions with Salesforce and ServiceNow to automate workflows, optimize customer relationships, and drive business efficiency.",
+      description:
+        "Offering CRM solutions with Salesforce and ServiceNow to automate workflows, optimize customer relationships, and drive business efficiency.",
     },
     {
       name: "Startups & SMBs",
       image: CarouselImage7,
-      description: "Providing scalable solutions, strategic planning, and technology to foster the growth and long-term success of startups and SMBs.",
+      description:
+        "Providing scalable solutions, strategic planning, and technology to foster the growth and long-term success of startups and SMBs.",
     },
     {
       name: "AI Driven Solutions",
       image: CarouselImage8,
-      description: "Leveraging AI technology to optimize business operations with data-driven insights, automation, and intelligent decision-making for growth.",
+      description:
+        "Leveraging AI technology to optimize business operations with data-driven insights, automation, and intelligent decision-making for growth.",
     },
   ];
-
   // Embla Carousel hook
-  const [emblaRef] = useEmblaCarousel({
-    loop: true,
-    slidesToScroll: 1,
-    align: "start",
-  }, [Autoplay({ delay: 2000, stopOnMouseEnter: true, stopOnInteraction: false })]);
+  const [emblaRef, emblaApi] = useEmblaCarousel(
+    {
+      loop: true,
+      slidesToScroll: 1,
+      align: "start",
+    },
+    [
+      Autoplay({
+        delay: 2000,
+        stopOnMouseEnter: true,
+        stopOnInteraction: false,
+      }),
+    ]
+  );
+
+  useEffect(() => {
+    if (emblaApi && industriesInView) {
+      emblaApi.reInit();
+    }
+  }, [emblaApi, industriesInView]);
 
   // Recruitment Solutions
   const recruitmentSolutions = [
@@ -153,16 +209,14 @@ function Home() {
     { title: "Recruitment Process Outsourcing (RPO)", icon: RS7 },
     { title: "Offshore / Nearshore Hiring Solutions", icon: RS8 },
   ];
-
   // Keywords for the hero section
   const keywords = ["INNOVATIVE", "RELIABLE", "EFFICIENT", "COST EFFECTIVE"];
-
   return (
     <>
       {/* HERO SECTION */}
       <section
         className="section section--hero"
-        style={{ backgroundImage: `url(${HomeHeroImage})`}}
+        style={{ backgroundImage: `url(${HomeHeroImage})` }}
         ref={heroRef}
       >
         <motion.div
@@ -179,8 +233,13 @@ function Home() {
               className="col-12 col-md-12 hero__col hero__col--content text-start"
               variants={zoomInOut}
             >
-              <motion.h1 className="hero__title text-uppercase mt-5" variants={zoomInOut}>
-                <span style={{ color: "#fff" }}>Empowering Businesses with <br /></span>{" "}
+              <motion.h1
+                className="hero__title text-uppercase mt-5"
+                variants={zoomInOut}
+              >
+                <span style={{ color: "#fff" }}>
+                  Empowering Businesses with <br />
+                </span>{" "}
                 <span className="hero__brand">
                   <TypeAnimation
                     sequence={["Exceptional Talent", 2000, "", 1000]}
@@ -193,24 +252,36 @@ function Home() {
               </motion.h1>
               <motion.p className="hero__subtitle w-75" variants={zoomInOut}>
                 We deliver specialized talent across diverse technology domains,
-                helping organizations build the teams that turn vision into reality.
+                helping organizations build the teams that turn vision into
+                reality.
               </motion.p>
               <motion.div className="hero__keywords" variants={zoomInOut}>
                 <div className="hero__keywords-inline d-none d-sm-flex align-items-center gap-2 flex-wrap flex-lg-nowrap">
                   {keywords.map((keyword, index) => (
                     <React.Fragment key={index}>
-                      <motion.span className="hero__badge" style={{ marginTop: "-3px", color: "#fff" }} variants={zoomInOut}>
+                      <motion.span
+                        className="hero__badge"
+                        style={{ marginTop: "-3px", color: "#fff" }}
+                        variants={zoomInOut}
+                      >
                         {keyword}
                       </motion.span>
                       {index < keywords.length - 1 && (
-                        <div className="vr hero__vr" style={{ backgroundColor: "#07FBFF" }}></div>
+                        <div
+                          className="vr hero__vr"
+                          style={{ backgroundColor: "#07FBFF" }}
+                        ></div>
                       )}
                     </React.Fragment>
                   ))}
                 </div>
                 <ul className="hero__keywords-list d-sm-none list-unstyled">
                   {keywords.map((keyword, index) => (
-                    <motion.li key={index} className="hero__badge" variants={zoomInOut}>
+                    <motion.li
+                      key={index}
+                      className="hero__badge"
+                      variants={zoomInOut}
+                    >
                       {keyword}
                     </motion.li>
                   ))}
@@ -225,9 +296,12 @@ function Home() {
           </motion.div>
         </motion.div>
       </section>
-
       {/* FIRST SECTION: OUR PRESENCE */}
-      <section className="section section--first" ref={firstSectionRef} style={{ backgroundImage: `url(${OurPresence})`}}>
+      <section
+        className="section section--first"
+        ref={firstSectionRef}
+        style={{ backgroundImage: `url(${OurPresence})` }}
+      >
         <motion.div
           className="container first mt-5 mb-5"
           initial="hidden"
@@ -243,14 +317,25 @@ function Home() {
               right talent to excel in the digital era. With expertise across
               multiple technology domains, we match organizations with skilled
               professionals who bring innovation, agility, and results. Besides
-              being a service provider we specialize in providing tailored solutions.
+              being a service provider we specialize in providing tailored
+              solutions.
             </motion.p>
           </motion.header>
-          <motion.div className="presence__container mt-5 mb-5" variants={zoomInOut}>
+          <motion.div
+            className="presence__container mt-5 mb-0"
+            variants={zoomInOut}
+          >
             <div className="presence__grid">
               {presence.map((country, index) => (
-                <motion.div className="presence__item" key={index} variants={zoomInOut}>
-                  <motion.div className="presence__image-wrapper" variants={zoomInOut}>
+                <motion.div
+                  className="presence__item"
+                  key={index}
+                  variants={zoomInOut}
+                >
+                  <motion.div
+                    className="presence__image-wrapper"
+                    variants={zoomInOut}
+                  >
                     <motion.img
                       src={country.img}
                       alt={country.alt}
@@ -267,7 +352,6 @@ function Home() {
           </motion.div>
         </motion.div>
       </section>
-
       {/* THIRD SECTION: INDUSTRIES WE SERVE */}
       <section className="section section--industries" ref={industriesRef}>
         <motion.div
@@ -276,26 +360,28 @@ function Home() {
           animate={industriesInView ? "visible" : "hidden"}
           variants={zoomInOut}
         >
-          <div className="row align-items-start">
-            <div className="col-12 col-lg-6">
-              <motion.h1
-                className="industries__title"
-                style={{ color: "#222222", marginTop: '55px' }}
-                variants={zoomInOut}
-              >
-                Industries We Serve
-              </motion.h1>
-            </div>
-            <div className="col-12 col-lg-6 mt-4 mt-lg-0">
-              <motion.p className="industries__description shell" style={{ color: "#6C6C6C" }} variants={zoomInOut}>
-                At Silmun, we partner with a wide range of industries, providing
-                tailored recruitment and technology solutions that foster growth
-                and innovation. By collaborating closely with each sector, we
-                leverage our expertise to streamline hiring processes, enhance
-                operational capabilities, and drive sustainable success.
-              </motion.p>
-            </div>
-          </div>
+          <motion.header
+            className="industries__header text-center mb-5"
+            variants={zoomInOut}
+          >
+            <motion.h1
+              className="industries__title"
+              style={{ color: "#222222" }}
+              variants={zoomInOut}
+            >
+              Industries We Serve
+            </motion.h1>
+            <motion.p
+              className="industries__description"
+              style={{ color: "#6C6C6C" }}
+              variants={zoomInOut}
+            >
+              At Silmun, we provide tailored recruitment and technology
+              solutions across industries, streamlining hiring and enhancing
+              operations. Our expertise drives innovation, growth, and
+              long-term success.
+            </motion.p>
+          </motion.header>
           <div className="industries__carousel mt-5 mb-5" ref={emblaRef}>
             <div className="industries__carousel-container">
               {industries.map((industry, i) => (
@@ -306,12 +392,24 @@ function Home() {
                   animate={industriesInView ? "visible" : "hidden"}
                   variants={zoomInOut}
                 >
-                  <div className="industries__item" style={{ backgroundImage: `url(${industry.image})` }}>
-                    <motion.div className="industries__item-content" variants={zoomInOut}>
-                      <motion.h3 className="industries__item-title" variants={zoomInOut}>
+                  <div
+                    className="industries__item"
+                    style={{ backgroundImage: `url(${industry.image})` }}
+                  >
+                    <motion.div
+                      className="industries__item-content"
+                      variants={zoomInOut}
+                    >
+                      <motion.h3
+                        className="industries__item-title"
+                        variants={zoomInOut}
+                      >
                         {industry.name}
                       </motion.h3>
-                      <motion.p className="industries__item-text" variants={zoomInOut}>
+                      <motion.p
+                        className="industries__item-text"
+                        variants={zoomInOut}
+                      >
                         {industry.description}
                       </motion.p>
                     </motion.div>
@@ -322,7 +420,6 @@ function Home() {
           </div>
         </motion.div>
       </section>
-
       {/* SECOND SECTION: WHAT WE DO */}
       <section className="section section--whatwedo" ref={whatWeDoRef}>
         <motion.div
@@ -331,7 +428,10 @@ function Home() {
           animate={whatWeDoInView ? "visible" : "hidden"}
           variants={zoomInOut}
         >
-          <motion.header className="whatwedo__header text-center mb-5" variants={zoomInOut}>
+          <motion.header
+            className="whatwedo__header text-center mb-5"
+            variants={zoomInOut}
+          >
             <motion.h2 className="whatwedo__title" variants={zoomInOut}>
               HAVE A LOOK AT WHAT WE DO
             </motion.h2>
@@ -343,12 +443,17 @@ function Home() {
               propel your business forward.
             </motion.p>
           </motion.header>
-          <div className="row g-4 whatwedo__grid mt-5">
+          <div className="row g-4 whatwedo__grid mt-5 mb-3">
             {services.map((s, i) => (
               <div className="col-12 col-sm-6 col-lg-4" key={i}>
                 <motion.div className="work-card" variants={zoomInOut}>
                   <motion.div className="work-card__media" variants={zoomInOut}>
-                    <motion.img src={s.img} alt={s.alt} className="work-card__img" variants={zoomInOut} />
+                    <motion.img
+                      src={s.img}
+                      alt={s.alt}
+                      className="work-card__img"
+                      variants={zoomInOut}
+                    />
                   </motion.div>
                   <motion.h5 className="work-card__title" variants={zoomInOut}>
                     {s.title}
@@ -359,7 +464,6 @@ function Home() {
           </div>
         </motion.div>
       </section>
-
       {/* FOURTH SECTION: RECRUITMENT SOLUTIONS */}
       <section className="section section--recruitment" ref={recruitmentRef}>
         <motion.div
@@ -368,7 +472,10 @@ function Home() {
           animate={recruitmentInView ? "visible" : "hidden"}
           variants={zoomInOut}
         >
-          <motion.header className="recruitment__header text-center mb-5" variants={zoomInOut}>
+          <motion.header
+            className="recruitment__header text-center mb-5"
+            variants={zoomInOut}
+          >
             <motion.h2 className="recruitment__title" variants={zoomInOut}>
               Recruitment Solutions
             </motion.h2>
@@ -377,10 +484,20 @@ function Home() {
             {recruitmentSolutions.map((item, idx) => (
               <div className="col-12 col-sm-6 col-lg-3" key={idx}>
                 <motion.div className="recruitment-card" variants={zoomInOut}>
-                  <motion.div className="recruitment-card__icon" variants={zoomInOut}>
-                    <motion.img src={item.icon} alt={`${item.title} icon`} variants={zoomInOut} />
+                  <motion.div
+                    className="recruitment-card__icon"
+                    variants={zoomInOut}
+                  >
+                    <motion.img
+                      src={item.icon}
+                      alt={`${item.title} icon`}
+                      variants={zoomInOut}
+                    />
                   </motion.div>
-                  <motion.h5 className="recruitment-card__title" variants={zoomInOut}>
+                  <motion.h5
+                    className="recruitment-card__title"
+                    variants={zoomInOut}
+                  >
                     {item.title}
                   </motion.h5>
                 </motion.div>
@@ -389,7 +506,6 @@ function Home() {
           </div>
         </motion.div>
       </section>
-
       {/* FIFTH SECTION: WHY CHOOSE US */}
       <section className="section section--choose mb-5" ref={chooseRef}>
         <motion.div
@@ -405,7 +521,12 @@ function Home() {
               </motion.h1>
             </motion.div>
             <motion.div className="choose__image-wrap" variants={zoomInOut}>
-              <motion.img src={Choose} alt="Why Choose Us" className="choose__image" variants={zoomInOut} />
+              <motion.img
+                src={Choose}
+                alt="Why Choose Us"
+                className="choose__image"
+                variants={zoomInOut}
+              />
             </motion.div>
             <motion.div className="choose__bulletbox mt-5" variants={zoomInOut}>
               <ul className="choose__list">
@@ -428,5 +549,4 @@ function Home() {
     </>
   );
 }
-
 export default Home;
