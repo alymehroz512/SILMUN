@@ -18,29 +18,24 @@ function Services() {
   const heroRef = useRef(null);
   const heroInView = useInView(heroRef, { once: false, margin: "-20% 0px" });
   const heroControls = useAnimation();
-
   // Refs and animation controls for fourth section
   const fourthSectionRef = useRef(null);
   const fourthSectionInView = useInView(fourthSectionRef, { margin: "-100px" });
   const fourthSectionControls = useAnimation();
-
   // Animation variants for hero section (matching About page)
   const topToBottom = {
     hidden: { opacity: 0, y: -100, filter: "blur(5px)" },
     visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.8, ease: "easeOut" } },
   };
-
   const bottomToTop = {
     hidden: { opacity: 0, y: 100, filter: "blur(5px)" },
     visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.8, ease: "easeOut" } },
   };
-
   // Animation variants for fourth section (bottom to top)
   const fourthSectionVariants = {
     hidden: { opacity: 0, y: 50 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } },
   };
-
   // Animation variants for cards (left and right)
   const cardVariantsLeft = {
     hidden: { opacity: 0, x: -100 },
@@ -50,7 +45,6 @@ function Services() {
       transition: { duration: 0.6, ease: "easeOut", delay: i * 0.2 },
     }),
   };
-
   const cardVariantsRight = {
     hidden: { opacity: 0, x: 100 },
     visible: (i) => ({
@@ -59,7 +53,6 @@ function Services() {
       transition: { duration: 0.6, ease: "easeOut", delay: i * 0.2 },
     }),
   };
-
   // Control hero section animation based on scroll direction
   useEffect(() => {
     if (heroInView) {
@@ -68,7 +61,6 @@ function Services() {
       heroControls.start("hidden");
     }
   }, [heroInView, heroControls]);
-
   // Control fourth section animation based on scroll direction
   useEffect(() => {
     if (fourthSectionInView) {
@@ -114,16 +106,10 @@ function Services() {
                 efficiency. We tailor our solutions to meet your unique needs,
                 ensuring seamless project execution and long-term success.
               </motion.p>
-              {/* <motion.div className="hero__actions" variants={bottomToTop}>
-                <Link to="#" className="btn btn--outline">
-                  Read More
-                </Link>
-              </motion.div> */}
             </motion.div>
           </motion.div>
         </div>
       </section>
-
       {/* FOURTH SECTION */}
       <section className="services-section services-section--cards" ref={fourthSectionRef}>
         <div
@@ -163,9 +149,11 @@ function Services() {
                     decision-making, optimizing processes and driving innovation
                     across industries.
                   </p>
+                  <Link to="#" className="services-card__btn">
+                    Read More
+                  </Link>
                 </div>
               </motion.div>
-
               {/* Card 2 - DevOps (Right) */}
               <motion.div
                 className="services-card services-card--right"
@@ -190,9 +178,11 @@ function Services() {
                     automation, and continuous monitoring, improving efficiency
                     and collaboration.
                   </p>
+                  <Link to="#" className="services-card__btn">
+                    Read More
+                  </Link>
                 </div>
               </motion.div>
-
               {/* Card 3 - Salesforce (Left) */}
               <motion.div
                 className="services-card services-card--left"
@@ -217,9 +207,11 @@ function Services() {
                     engagement, automate processes, and drive growth through
                     actionable insights.
                   </p>
+                  <Link to="#" className="services-card__btn">
+                    Read More
+                  </Link>
                 </div>
               </motion.div>
-
               {/* Card 4 - ServiceNow (Right) */}
               <motion.div
                 className="services-card services-card--right"
@@ -244,9 +236,11 @@ function Services() {
                     incident management, workflow optimization, and custom
                     application development to enhance enterprise efficiency.
                   </p>
+                  <Link to="#" className="services-card__btn">
+                    Read More
+                  </Link>
                 </div>
               </motion.div>
-
               {/* Card 5 - MERN Stack (Left) */}
               <motion.div
                 className="services-card services-card--left"
@@ -273,9 +267,11 @@ function Services() {
                     efficiency. Every project is executed with modern web
                     standards in mind for robust and long-term viability.
                   </p>
+                  <Link to="#" className="services-card__btn">
+                    Read More
+                  </Link>
                 </div>
               </motion.div>
-
               {/* Card 6 - UI/UX (Right) */}
               <motion.div
                 className="services-card services-card--right"
@@ -300,9 +296,11 @@ function Services() {
                     functionality to deliver seamless, responsive experiences
                     aligned with your business goals.
                   </p>
+                  <Link to="#" className="services-card__btn">
+                    Read More
+                  </Link>
                 </div>
               </motion.div>
-
               {/* Card 7 - .NET Development (Left) */}
               <motion.div
                 className="services-card services-card--left"
@@ -330,9 +328,11 @@ function Services() {
                     reliability and flexibility to adapt to evolving business
                     needs.
                   </p>
+                  <Link to="#" className="services-card__btn">
+                    Read More
+                  </Link>
                 </div>
               </motion.div>
-
               {/* Card 8 - E-Commerce (Right) */}
               <motion.div
                 className="services-card services-card--right"
@@ -359,6 +359,9 @@ function Services() {
                     user expectations but also drive conversion and enhance brand
                     consistency.
                   </p>
+                  <Link to="#" className="services-card__btn">
+                    Read More
+                  </Link>
                 </div>
               </motion.div>
             </div>

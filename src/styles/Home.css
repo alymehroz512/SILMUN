@@ -18,6 +18,7 @@
   --what-title-ink: #ffffff;
   --what-img-bg: #E3E3E3;
 }
+
 *, *::before, *::after { font-family: 'Barlow', sans-serif !important; }
 html, body { overflow-x: hidden; }
 .section {
@@ -40,6 +41,7 @@ html, body { overflow-x: hidden; }
 .section:not(.section--hero)[data-in-view="true"]::before {
   opacity: 1;
 }
+
 /* ==========================================================
    HERO SECTION
    ========================================================== */
@@ -222,6 +224,7 @@ html, body { overflow-x: hidden; }
   }
   .hero__title { font-size: 1.4rem; }
 }
+
 /* ==========================================================
    FIRST SECTION: OUR PRESENCE
    ========================================================== */
@@ -346,6 +349,7 @@ html, body { overflow-x: hidden; }
     font-size: 0.95rem;
   }
 }
+
 /* ==========================================================
    SECOND SECTION: WHAT WE DO
    ========================================================== */
@@ -443,6 +447,7 @@ html, body { overflow-x: hidden; }
 }
 .work-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-card-hover); }
 .work-card:hover .work-card__img { transform: scale(1.04); }
+
 /* ==========================================================
    THIRD SECTION: INDUSTRIES WE SERVE
    ========================================================== */
@@ -494,25 +499,60 @@ html, body { overflow-x: hidden; }
   height: 400px;
   padding: 2rem;
   text-align: center;
-  background-size: cover;
-  background-position: center;
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-end;
   align-items: flex-start;
   border-radius: 40px;
+  overflow: hidden;
+}
+.industries__item-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  transition: filter 0.3s ease;
+  z-index: 0;
+}
+.industries__item:hover .industries__item-bg {
+  filter: blur(5px);
 }
 .industries__item-content {
   text-align: left;
+  position: relative;
+  z-index: 1;
 }
-.industries__item-title { font-size: 30px; color: #fff; margin-bottom: 0.75rem; text-align: left; }
-.industries__item-text { font-size: 1.1rem; color: #fff; line-height: 1.6; text-align: left; }
+.industries__item-title {
+  font-size: 30px;
+  color: #fff;
+  margin-bottom: 0;
+  text-align: left;
+}
+.industries__item-text {
+  font-size: 1.1rem;
+  color: #fff;
+  line-height: 1.6;
+  text-align: left;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, opacity 0.3s ease;
+}
+.industries__item:hover .industries__item-text {
+  max-height: 200px;
+  opacity: 1;
+  margin-top: 0.75rem;
+}
 /* Responsive adjustments for carousel */
 @media (max-width: 768px) {
   .industries__carousel-slide { flex: 0 0 100%; }
   .industries__item { height: 400px; }
 }
+
 /* ==========================================================
    FOURTH SECTION: RECRUITMENT SOLUTIONS
    ========================================================== */
@@ -684,6 +724,7 @@ html, body { overflow-x: hidden; }
     font-size: 0.85rem;
   }
 }
+
 /* ==========================================================
    FIFTH SECTION: WHY CHOOSE US
    ========================================================== */

@@ -29,6 +29,7 @@ html, body {
   position: relative;
   transition: filter 0.8s ease, opacity 0.8s ease, transform 0.8s ease;
 }
+
 .section::before {
   content: '';
   position: absolute;
@@ -42,6 +43,7 @@ html, body {
   transition: opacity 0.8s ease;
   z-index: -1;
 }
+
 .section[data-in-view="true"]::before {
   opacity: 1;
 }
@@ -74,6 +76,7 @@ html, body {
   text-align: start;
   position: relative;
 }
+
 .hero__col::before {
   content: '';
   position: absolute;
@@ -87,6 +90,7 @@ html, body {
   transition: opacity 0.8s ease;
   z-index: -1;
 }
+
 .hero__col[data-in-view="true"]::before {
   opacity: 1;
 }
@@ -119,6 +123,7 @@ html, body {
   border: 2px solid var(--brand);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
+
 .btn.btn--outline:hover {
   color: var(--white);
   transform: translateY(-4px);
@@ -231,6 +236,42 @@ html, body {
   color: #6C6C6C;
   font-size: 1rem;
   line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.services-card__btn {
+  align-self: flex-end;
+  text-decoration: none;
+  color: var(--card-button);
+  padding: 8px 20px;
+  border: 2px solid var(--card-button);
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  transition: color 0.4s ease;
+}
+
+.services-card__btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100%;
+  background-color: var(--card-button);
+  z-index: -1;
+  transition: width 0.4s ease;
+}
+
+.services-card__btn:hover {
+  color: var(--white);
+}
+
+.services-card__btn:hover::before {
+  width: 100%;
 }
 
 /* Responsive adjustments for specific screen sizes */
@@ -239,40 +280,32 @@ html, body {
     height: 80vh;
     padding: 2rem 1rem;
   }
-
   .hero__title {
     font-size: 2rem;
   }
-
   .hero__subtitle {
     font-size: 1.1rem;
   }
-
   .services-section--cards {
     padding: 2rem 1rem;
     margin-top: 2rem;
     margin-bottom: 2rem;
   }
-
   .services-card {
     width: 100%;
     float: none;
     text-align: left;
     margin-bottom: 2rem;
   }
-
   .services-vertical-line {
     display: none;
   }
-
   .services-card__number {
     font-size: 2.5rem;
   }
-
   .services-card__subheading {
     font-size: 1.3rem;
   }
-
   .services-card__icon {
     width: 50px;
     height: 50px;
@@ -284,21 +317,17 @@ html, body {
     height: 70vh;
     padding: 1.5rem 0.75rem;
   }
-
   .hero__title {
     font-size: 1.8rem;
   }
-
   .hero__subtitle {
     font-size: 1rem;
   }
-
   .services-section--cards {
     padding: 1.5rem 0.75rem;
     margin-top: 1.5rem;
     margin-bottom: 1.5rem;
   }
-
   .services-card__subheading {
     font-size: 1.2rem;
   }
@@ -309,21 +338,17 @@ html, body {
     height: 60vh;
     padding: 1.2rem 0.5rem;
   }
-
   .hero__title {
     font-size: 1.6rem;
   }
-
   .hero__subtitle {
     font-size: 0.9rem;
   }
-
   .services-section--cards {
     padding: 1.2rem 0.5rem;
     margin-top: 1.2rem;
     margin-bottom: 1.2rem;
   }
-
   .services-card__subheading {
     font-size: 1.1rem;
   }
@@ -334,21 +359,17 @@ html, body {
     height: 50vh;
     padding: 1rem 0.4rem;
   }
-
   .hero__title {
     font-size: 1.4rem;
   }
-
   .hero__subtitle {
     font-size: 0.8rem;
   }
-
   .services-section--cards {
     padding: 1rem 0.4rem;
     margin-top: 1rem;
     margin-bottom: 1rem;
   }
-
   .services-card__subheading {
     font-size: 1rem;
   }

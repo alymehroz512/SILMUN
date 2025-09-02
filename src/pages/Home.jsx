@@ -6,7 +6,6 @@ import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import "../styles/Home.css";
 import HomeHeroImage from "../assets/home/heroSection.png";
-// Local images for the second section
 import SalesForce from "../assets/home/SalesForce.svg";
 import ServiceNow from "../assets/home/ServiceNow.svg";
 import ECommerce from "../assets/home/E-Commerce.svg";
@@ -16,7 +15,6 @@ import GameDev from "../assets/home/GamingDev.svg";
 import UIUXDev from "../assets/home/UIUXDev.svg";
 import DevOps from "../assets/home/DevOps.svg";
 import SQADev from "../assets/home/SQA.svg";
-// Local images for the industries carousel
 import CarouselImage1 from "../assets/home/CarouselImage1.png";
 import CarouselImage2 from "../assets/home/CarouselImage2.png";
 import CarouselImage3 from "../assets/home/CarouselImage3.png";
@@ -25,7 +23,6 @@ import CarouselImage5 from "../assets/home/CarouselImage5.png";
 import CarouselImage6 from "../assets/home/CarouselImage6.png";
 import CarouselImage7 from "../assets/home/CarouselImage7.png";
 import CarouselImage8 from "../assets/home/CarouselImage8.png";
-// Recruitment Solutions icons (SVGs)
 import RS1 from "../assets/home/RS1.svg";
 import RS2 from "../assets/home/RS2.svg";
 import RS3 from "../assets/home/RS3.svg";
@@ -34,9 +31,7 @@ import RS5 from "../assets/home/RS5.svg";
 import RS6 from "../assets/home/RS6.svg";
 import RS7 from "../assets/home/RS7.svg";
 import RS8 from "../assets/home/RS8.svg";
-// Why Choose Us image
 import Choose from "../assets/home/Choose.svg";
-// Our Presence images
 import OurPresence from "../assets/home/our-presence.png";
 import Country1 from "../assets/home/Country1.jpg";
 import Country2 from "../assets/home/Country2.jpg";
@@ -44,40 +39,20 @@ import Country3 from "../assets/home/Country3.jpg";
 import Country4 from "../assets/home/Country4.png";
 import Country5 from "../assets/home/Country5.png";
 import Country6 from "../assets/home/Country6.png";
+
 function Home() {
-  // What We Do (cards data)
   const services = [
     { title: "SALESFORCE", img: SalesForce, alt: "Salesforce illustration" },
     { title: "SERVICE NOW", img: ServiceNow, alt: "Service Now illustration" },
-    {
-      title: "ARTIFICIAL INTELLIGENCE",
-      img: SQADev,
-      alt: "Artificial Intelligence illustration",
-    },
+    { title: "ARTIFICIAL INTELLIGENCE", img: SQADev, alt: "Artificial Intelligence illustration" },
     { title: "MERN STACK", img: WebDev, alt: "Web development illustration" },
-    {
-      title: "MOBILE APP DEVELOPMENT",
-      img: MobileDev,
-      alt: "Mobile app development illustration",
-    },
-    {
-      title: ".Net DEVELOPMENT",
-      img: GameDev,
-      alt: "Game development illustration",
-    },
+    { title: "MOBILE APP DEVELOPMENT", img: MobileDev, alt: "Mobile app development illustration" },
+    { title: ".Net DEVELOPMENT", img: GameDev, alt: "Game development illustration" },
     { title: "UI UX DESIGN", img: UIUXDev, alt: "UI/UX design illustration" },
-    {
-      title: "DEVOPS DEVELOPMENT",
-      img: DevOps,
-      alt: "DevOps development illustration",
-    },
-    {
-      title: "E-COMMERCE SITES",
-      img: ECommerce,
-      alt: "E-commerce sites illustration",
-    },
+    { title: "DEVOPS DEVELOPMENT", img: DevOps, alt: "DevOps development illustration" },
+    { title: "E-COMMERCE SITES", img: ECommerce, alt: "E-commerce sites illustration" },
   ];
-  // Our Presence data
+
   const presence = [
     { name: "USA", img: Country1, alt: "USA flag" },
     { name: "Canada", img: Country2, alt: "Canada flag" },
@@ -86,7 +61,7 @@ function Home() {
     { name: "PAK", img: Country5, alt: "Pakistan flag" },
     { name: "UAE", img: Country6, alt: "UAE flag" },
   ];
-  // Framer Motion animation variants
+
   const zoomInOut = {
     hidden: { opacity: 0, scale: 0.8, filter: "blur(5px)" },
     visible: {
@@ -96,36 +71,21 @@ function Home() {
       transition: { duration: 0.8, ease: "easeOut" },
     },
   };
-  // Refs for in-view detection
+
   const heroRef = useRef(null);
   const firstSectionRef = useRef(null);
   const industriesRef = useRef(null);
   const whatWeDoRef = useRef(null);
   const recruitmentRef = useRef(null);
   const chooseRef = useRef(null);
-  // Adjusted margin to match About page
+
   const heroInView = useInView(heroRef, { once: false, margin: "-20% 0px" });
-  const firstSectionInView = useInView(firstSectionRef, {
-    once: false,
-    margin: "-20% 0px",
-  });
-  const industriesInView = useInView(industriesRef, {
-    once: false,
-    margin: "-20% 0px",
-  });
-  const whatWeDoInView = useInView(whatWeDoRef, {
-    once: false,
-    margin: "-20% 0px",
-  });
-  const recruitmentInView = useInView(recruitmentRef, {
-    once: false,
-    margin: "-20% 0px",
-  });
-  const chooseInView = useInView(chooseRef, {
-    once: false,
-    margin: "-20% 0px",
-  });
-  // Industries data
+  const firstSectionInView = useInView(firstSectionRef, { once: false, margin: "-20% 0px" });
+  const industriesInView = useInView(industriesRef, { once: false, margin: "-20% 0px" });
+  const whatWeDoInView = useInView(whatWeDoRef, { once: false, margin: "-20% 0px" });
+  const recruitmentInView = useInView(recruitmentRef, { once: false, margin: "-20% 0px" });
+  const chooseInView = useInView(chooseRef, { once: false, margin: "-20% 0px" });
+
   const industries = [
     {
       name: "Healthcare Services",
@@ -176,7 +136,7 @@ function Home() {
         "Leveraging AI technology to optimize business operations with data-driven insights, automation, and intelligent decision-making for growth.",
     },
   ];
-  // Embla Carousel hook
+
   const [emblaRef, emblaApi] = useEmblaCarousel(
     {
       loop: true,
@@ -198,7 +158,6 @@ function Home() {
     }
   }, [emblaApi, industriesInView]);
 
-  // Recruitment Solutions
   const recruitmentSolutions = [
     { title: "IT Staffing Services", icon: RS1 },
     { title: "Technical Talent Acquisition", icon: RS2 },
@@ -209,8 +168,9 @@ function Home() {
     { title: "Recruitment Process Outsourcing (RPO)", icon: RS7 },
     { title: "Offshore / Nearshore Hiring Solutions", icon: RS8 },
   ];
-  // Keywords for the hero section
+
   const keywords = ["INNOVATIVE", "RELIABLE", "EFFICIENT", "COST EFFECTIVE"];
+
   return (
     <>
       {/* HERO SECTION */}
@@ -392,10 +352,11 @@ function Home() {
                   animate={industriesInView ? "visible" : "hidden"}
                   variants={zoomInOut}
                 >
-                  <div
-                    className="industries__item"
-                    style={{ backgroundImage: `url(${industry.image})` }}
-                  >
+                  <div className="industries__item">
+                    <div
+                      className="industries__item-bg"
+                      style={{ backgroundImage: `url(${industry.image})` }}
+                    ></div>
                     <motion.div
                       className="industries__item-content"
                       variants={zoomInOut}
@@ -549,4 +510,5 @@ function Home() {
     </>
   );
 }
+
 export default Home;
