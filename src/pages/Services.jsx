@@ -22,7 +22,8 @@ function Services() {
   const fourthSectionRef = useRef(null);
   const fourthSectionInView = useInView(fourthSectionRef, { margin: "-100px" });
   const fourthSectionControls = useAnimation();
-  // Animation variants for hero section (matching About page)
+
+  // Animation variants for hero section
   const topToBottom = {
     hidden: { opacity: 0, y: -100, filter: "blur(5px)" },
     visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.8, ease: "easeOut" } },
@@ -31,12 +32,12 @@ function Services() {
     hidden: { opacity: 0, y: 100, filter: "blur(5px)" },
     visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.8, ease: "easeOut" } },
   };
-  // Animation variants for fourth section (bottom to top)
+  // Animation variants for fourth section
   const fourthSectionVariants = {
     hidden: { opacity: 0, y: 50 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } },
   };
-  // Animation variants for cards (left and right)
+  // Animation variants for cards
   const cardVariantsLeft = {
     hidden: { opacity: 0, x: -100 },
     visible: (i) => ({
@@ -53,7 +54,8 @@ function Services() {
       transition: { duration: 0.6, ease: "easeOut", delay: i * 0.2 },
     }),
   };
-  // Control hero section animation based on scroll direction
+
+  // Control hero section animation
   useEffect(() => {
     if (heroInView) {
       heroControls.start("visible");
@@ -61,7 +63,8 @@ function Services() {
       heroControls.start("hidden");
     }
   }, [heroInView, heroControls]);
-  // Control fourth section animation based on scroll direction
+
+  // Control fourth section animation
   useEffect(() => {
     if (fourthSectionInView) {
       fourthSectionControls.start("visible");
@@ -149,7 +152,7 @@ function Services() {
                     decision-making, optimizing processes and driving innovation
                     across industries.
                   </p>
-                  <Link to="#" className="services-card__btn">
+                  <Link to="/ai-services" className="services-card__btn">
                     Read More
                   </Link>
                 </div>
@@ -178,7 +181,7 @@ function Services() {
                     automation, and continuous monitoring, improving efficiency
                     and collaboration.
                   </p>
-                  <Link to="#" className="services-card__btn">
+                  <Link to="/devops-services" className="services-card__btn">
                     Read More
                   </Link>
                 </div>
@@ -207,7 +210,7 @@ function Services() {
                     engagement, automate processes, and drive growth through
                     actionable insights.
                   </p>
-                  <Link to="#" className="services-card__btn">
+                  <Link to="/salesforce-services" className="services-card__btn">
                     Read More
                   </Link>
                 </div>

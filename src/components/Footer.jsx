@@ -67,7 +67,7 @@ const Footer = () => {
                 Testimonials
               </Link> */}
               <Link to="/contact" className="text-white text-decoration-none">
-                Contact
+                Contact Us
               </Link>
             </div>
           </Col>

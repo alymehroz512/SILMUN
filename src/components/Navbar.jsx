@@ -48,7 +48,7 @@ function Navbar() {
     { to: "/services", label: "Services" },
     // { to: "/portfolio", label: "Portfolio" },
     // {to: "/testimonials", label: "Testimonials"},
-    { to: "/contact", label: "Contact" },
+    { to: "/contact", label: "Contact Us" },
   ];
 
   const slideIn = useSpring({

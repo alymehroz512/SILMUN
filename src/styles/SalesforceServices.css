@@ -1,0 +1,224 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700&display=block');
+
+/* Reuse relevant global variables */
+:root {
+  --brand: #07FBFF;
+  --ink-900: #0b1b24;
+  --ink-700: #3b5462;
+  --ink-600: #6C6C6C;
+  --white: #fff;
+  --shadow-strong: 0 18px 50px rgba(0, 0, 0, 0.18);
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.07);
+  --shadow-card-hover: 0 16px 38px rgba(0, 0, 0, 0.12);
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --smoky-bg: rgba(7, 251, 255, 0.1);
+  --smoky-blur: blur(5px);
+  --card-button: #234756;
+  --card-button-hover: #222222;
+}
+
+.salesforce-section {
+  position: relative;
+  padding: 4rem 1.5rem;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+}
+
+.salesforce-background-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #F2F2F24D;
+  opacity: 0.1;
+  z-index: -1;
+}
+
+.salesforce-back-button {
+  background-color: var(--card-button);
+  color: var(--white);
+  padding: 10px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.salesforce-back-button:hover {
+  background-color: var(--card-button-hover);
+}
+
+.salesforce-heading {
+  font-size: 2.8rem;
+  color: var(--card-button);
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  font-weight: 500;
+  text-transform: capitalize;
+  font-family: 'Barlow', sans-serif;
+}
+
+.pulse-hr {
+  width: 0;
+  height: 4px;
+  background-color: var(--card-button);
+  border: none;
+  animation: grow 1.5s ease-in-out forwards;
+}
+
+@keyframes grow {
+  0% { width: 0; }
+  100% { width: 100px; }
+}
+
+.salesforce-subheading {
+  font-size: 2rem;
+  color: #234756;
+  margin-bottom: 1.5rem;
+  font-family: 'Barlow', sans-serif;
+  text-align: left;
+}
+
+.bullet-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.bullet-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+}
+
+.bullet-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: var(--card-button);
+  margin-right: 1rem;
+}
+
+.bullet-content h4 {
+  font-size: 1.4rem;
+  color: #234756;
+  margin-bottom: 0.5rem;
+  font-family: 'Barlow', sans-serif;
+}
+
+.bullet-content p {
+  font-size: 1.1rem;
+  color: var(--ink-600);
+  line-height: 1.6;
+  font-family: 'Barlow', sans-serif;
+}
+
+.salesforce-content-right {
+  display: flex;
+  align-items: stretch;
+}
+
+.salesforce-image {
+  max-width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .salesforce-section {
+    padding: 2rem 1rem;
+  }
+
+  .salesforce-heading {
+    font-size: 2rem;
+    margin-top: 0.5rem;
+  }
+
+  .salesforce-subheading {
+    font-size: 1.8rem;
+  }
+
+  .salesforce-content-left,
+  .salesforce-content-right {
+    margin-bottom: 2rem;
+  }
+
+  .pulse-hr {
+    width: 80px;
+  }
+
+  .bullet-item {
+    flex-direction: row;
+    text-align: left;
+  }
+
+  .bullet-icon {
+    margin-right: 1rem;
+    width: 36px;
+    height: 36px;
+    font-size: 1.8rem;
+  }
+
+  .bullet-content h4 {
+    font-size: 1.2rem;
+  }
+
+  .bullet-content p {
+    font-size: 1rem;
+  }
+
+  .salesforce-content-right {
+    display: block;
+  }
+
+  .salesforce-image {
+    height: auto;
+    max-height: 400px;
+  }
+}
+
+@media (max-width: 425px) {
+  .salesforce-heading {
+    font-size: 1.8rem;
+  }
+
+  .salesforce-subheading {
+    font-size: 1.6rem;
+  }
+
+  .bullet-content p {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .salesforce-heading {
+    font-size: 1.6rem;
+  }
+
+  .salesforce-subheading {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 320px) {
+  .salesforce-heading {
+    font-size: 1.4rem;
+  }
+
+  .salesforce-subheading {
+    font-size: 1.2rem;
+  }
+}
