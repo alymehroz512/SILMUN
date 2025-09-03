@@ -268,10 +268,7 @@ html, body {
   padding-left: 1.75rem;
   transition: color 0.3s ease;
 }
-
-.about-first__list-item:hover {
-  color: var(--brand);
-}
+  
 
 .about-first__list-item::before {
   content: "✓";
@@ -794,5 +791,151 @@ html, body {
     max-width: 95%;
     margin-left: 0;
     margin-right: auto;
+  }
+}
+
+/* ==========================================================
+   OUR PRESENCE (same look as Home, scoped for About)
+   ========================================================== */
+.section--about-presence {
+  padding: 4rem 1rem 4.5rem;
+  background: #ffffff;
+  margin: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.first {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.first__header {
+  text-align: center;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.first__header::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  right: -20px;
+  bottom: -20px;
+  background: var(--smoky-bg);
+  backdrop-filter: var(--smoky-blur);
+  opacity: 0;
+  transition: opacity 1s ease;
+  z-index: -1;
+}
+
+.first__header[data-in-view="true"]::before {
+  opacity: 1;
+}
+
+.first__eyebrow {
+  font-size: clamp(2.2rem, 3vw + 1rem, 3rem);
+  text-transform: uppercase;
+  color: #222222;
+  margin: 0 0 0.75rem 0;
+}
+
+.first__lead {
+  max-width: 900px;
+  margin: 0 auto;
+  color: var(--ink-700);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.presence__container {
+  margin-top: 2rem;
+}
+
+.presence__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 2rem;
+  justify-items: center;
+}
+
+.presence__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.presence__image-wrapper {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.presence__image {
+  width: 80%;
+  height: 80%;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: var(--shadow-card);
+}
+
+.presence__title {
+  color: var(--ink-600);
+  font-size: 1.2rem;
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+/* Responsive adjustments for presence items */
+@media (max-width: 991px) {
+  .presence__grid {
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 1.5rem;
+  }
+  .presence__image-wrapper {
+    width: 80px;
+    height: 80px;
+  }
+  .presence__title {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 575px) {
+  .presence__grid {
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+    gap: 1.2rem;
+  }
+  .presence__image-wrapper {
+    width: 70px;
+    height: 70px;
+  }
+  .presence__title {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 425px) {
+  .presence__grid {
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 1rem;
+  }
+  .presence__image-wrapper {
+    width: 60px;
+    height: 60px;
+  }
+  .presence__title {
+    font-size: 0.95rem;
   }
 }

@@ -2,12 +2,22 @@ import React, { useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import "../styles/About.css";
+
 // Local images
 import AboutHeroImage from '../assets/about/abouthero.png';
 import AboutFirstSectionNew from "../assets/about/aboutfirstsection.svg";
 import SecondSectionImage1 from "../assets/about/secondsectionImage1.svg";
 import SecondSectionImage2 from "../assets/about/secondsectionImage2.svg";
 import FourthSectionImage from "../assets/about/sixsectionImage.svg";
+
+// Our Presence assets (same as Home)
+import OurPresence from "../assets/home/our-presence.png";
+import Country1 from "../assets/home/Country1.jpg";
+import Country2 from "../assets/home/Country2.jpg";
+import Country3 from "../assets/home/Country3.jpg";
+import Country4 from "../assets/home/Country4.png";
+import Country5 from "../assets/home/Country5.png";
+import Country6 from "../assets/home/Country6.png";
 
 function About() {
   // Animation variants
@@ -53,12 +63,14 @@ function About() {
   const heroRef = useRef(null);
   const firstSectionRef = useRef(null);
   const secondSectionRef = useRef(null);
+  const presenceSectionRef = useRef(null); // NEW: Our Presence (About)
   const fourthSectionRef = useRef(null);
 
   // In-view detection with adjusted margin
   const heroInView = useInView(heroRef, { once: false, margin: "-10% 0px" });
   const firstSectionInView = useInView(firstSectionRef, { once: false, margin: "-10% 0px" });
   const secondSectionInView = useInView(secondSectionRef, { once: false, margin: "-10% 0px" });
+  const presenceSectionInView = useInView(presenceSectionRef, { once: false, margin: "-10% 0px" });
   const fourthSectionInView = useInView(fourthSectionRef, { once: false, margin: "-10% 0px" });
 
   // Parallax effect for hero section
@@ -67,6 +79,16 @@ function About() {
     offset: ["start end", "end start"],
   });
   const parallaxY = useTransform(scrollYProgress, [0, 1], [0, -50]);
+
+  // Presence data (same as Home)
+  const presence = [
+    { name: "USA", img: Country1, alt: "USA flag" },
+    { name: "Canada", img: Country2, alt: "Canada flag" },
+    { name: "UK", img: Country3, alt: "UK flag" },
+    { name: "India", img: Country4, alt: "India flag" },
+    { name: "PAK", img: Country5, alt: "Pakistan flag" },
+    { name: "UAE", img: Country6, alt: "UAE flag" },
+  ];
 
   return (
     <>
@@ -275,6 +297,63 @@ function About() {
               </motion.p>
             </motion.div>
           </div>
+        </motion.div>
+      </section>
+
+      {/* OUR PRESENCE (NEW) — placed directly below Mission & Vision */}
+      <section
+        className="section section--about-presence"
+        ref={presenceSectionRef}
+        style={{ backgroundImage: `url(${OurPresence})` }}
+      >
+        <motion.div
+          className="container first mt-5 mb-5"
+          initial="hidden"
+          animate={presenceSectionInView ? "visible" : "hidden"}
+          variants={containerVariants}
+        >
+          <motion.header className="first__header" variants={itemVariants}>
+            <motion.h1 className="first__eyebrow" variants={itemVariants}>
+              OUR PRESENCE
+            </motion.h1>
+            <motion.p className="first__lead" variants={itemVariants}>
+              We are present across key global regions, enabling faster hiring cycles,
+              cultural alignment, and reliable delivery wherever you operate.
+            </motion.p>
+          </motion.header>
+          <motion.div
+            className="presence__container mt-5 mb-0"
+            variants={containerVariants}
+          >
+            <div className="presence__grid">
+              {presence.map((country, index) => (
+                <motion.div
+                  className="presence__item"
+                  key={index}
+                  variants={itemVariants}
+                >
+                  <motion.div
+                    className="presence__image-wrapper"
+                    variants={itemVariants}
+                    whileHover={{ scale: 1.1, rotate: 5 }}
+                  >
+                    <motion.img
+                      src={country.img}
+                      alt={country.alt}
+                      className="presence__image"
+                      variants={itemVariants}
+                    />
+                  </motion.div>
+                  <motion.h5
+                    className="presence__title"
+                    variants={itemVariants}
+                  >
+                    {country.name}
+                  </motion.h5>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
         </motion.div>
       </section>
 
