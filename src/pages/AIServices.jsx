@@ -1,12 +1,5 @@
-import React from "react";
-import { motion } from "framer-motion";
-import {
-  IoPeopleOutline,     // People-first innovation
-  IoSearchOutline,     // Talent connection
-  IoPersonAddOutline,  // Expert recruitment
-  IoCubeOutline,       // Flexible staffing
-  IoRocketSharp,       // End-to-end support / deployment
-} from "react-icons/io5";
+import React, { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import "../styles/AIServices.css";
 
 import BackgroundImage from "../assets/services/servicesSecondSectionImage.svg";
@@ -36,29 +29,52 @@ const fadeUp = {
 
 const containerStagger = {
   hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.12, delayChildren: 0.1 },
-  },
+  visible: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
 };
 
-const listStagger = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.1 },
-  },
-};
+// Reusable row that shows/hides based on scroll
+function RevealRow({ title, desc }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { amount: 0.7, margin: "-10% 0px -10% 0px" });
 
-const listItem = {
-  hidden: { opacity: 0, y: 20, filter: "blur(4px)" },
-  visible: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.45, ease: "easeOut" },
-  },
-};
+  return (
+    <motion.article
+      ref={ref}
+      className="ai-row"
+      initial={{ opacity: 0, y: 30 }}
+      animate={{ opacity: inView ? 1 : 0, y: inView ? 0 : 30 }}
+      transition={{ duration: 0.45, ease: "easeOut" }}
+    >
+      <h4 className="ai-row-title">{title}</h4>
+      <p className="ai-row-desc">{desc}</p>
+    </motion.article>
+  );
+}
 
 function AIServices() {
+  const rows = [
+    {
+      title: "AI in Business Operations",
+      desc:
+        "We help industries integrate AI into day-to-day operations, from automating repetitive processes to optimizing resource allocation. By implementing AI-driven workflows, businesses achieve higher accuracy, reduce costs, and free up teams to focus on strategic goals.",
+    },
+    {
+      title: "AI in Data Analytics",
+      desc:
+        "Our solutions connect businesses to the power of AI-driven analytics. We implement tools that process large datasets, uncover trends, and predict outcomes — enabling companies to make data-backed decisions with speed and confidence.",
+    },
+    {
+      title: "AI in Customer Engagement",
+      desc:
+        "We deploy AI solutions that personalize experiences and improve service quality. From intelligent chatbots to predictive support systems, we help businesses enhance customer satisfaction and build lasting loyalty through smarter interactions.",
+    },
+    {
+      title: "AI in Industry Innovation",
+      desc:
+        "We partner with industries to apply AI in reshaping traditional models. Whether in healthcare, retail, finance, or manufacturing, our AI implementations foster innovation, unlock new opportunities, and ensure businesses stay ahead in competitive markets.",
+    },
+  ];
+
   return (
     <>
       {/* HERO */}
@@ -87,7 +103,7 @@ function AIServices() {
         </div>
       </section>
 
-      {/* CONTENT */}
+      {/* CONTENT (Row 1) */}
       <section
         className="ai-section"
         style={{ backgroundImage: `url(${BackgroundImage})`, opacity: "1" }}
@@ -95,7 +111,6 @@ function AIServices() {
         <div className="ai-background-overlay"></div>
 
         <div className="container position-relative">
-          {/* content block */}
           <motion.div
             className="row justify-content-center mt-5 mb-5 align-items-stretch"
             variants={containerStagger}
@@ -103,81 +118,25 @@ function AIServices() {
             whileInView="visible"
             viewport={{ once: false, amount: 0.22 }}
           >
-            {/* LEFT: copy */}
+            {/* LEFT: heading + paragraph only */}
             <motion.div className="col-md-6 ai-content-left" variants={fadeDown}>
-              <h3 className="ai-subheading mt-5 mb-5">
+              <h3 className="ai-subheading mt-5 mb-3">
                 How Silmun Powers Artificial Intelligence Innovation
               </h3>
 
-              <motion.ul className="bullet-list" variants={listStagger}>
-                <motion.li className="bullet-item" variants={listItem}>
-                  <div className="bullet-icon">
-                    <IoPeopleOutline />
-                  </div>
-                  <div className="bullet-content">
-                    <h4>Innovation with Artificial Intelligence</h4>
-                    <p>At Silmun, we believe AI innovation starts with people.</p>
-                  </div>
-                </motion.li>
-
-                <motion.li className="bullet-item" variants={listItem}>
-                  <div className="bullet-icon">
-                    <IoSearchOutline />
-                  </div>
-                  <div className="bullet-content">
-                    <h4>Connect the Brightest Minds</h4>
-                    <p>
-                      Our mission is to connect organizations with the brightest
-                      minds in AI, ensuring they don’t just adapt to the future —
-                      they help shape it.
-                    </p>
-                  </div>
-                </motion.li>
-
-                <motion.li className="bullet-item" variants={listItem}>
-                  <div className="bullet-icon">
-                    <IoPersonAddOutline />
-                  </div>
-                  <div className="bullet-content">
-                    <h4>Expert Recruitment</h4>
-                    <p>
-                      We recruit specialists across data science, machine learning,
-                      natural language processing, and computer vision—delivering
-                      talent that drives real results.
-                    </p>
-                  </div>
-                </motion.li>
-
-                <motion.li className="bullet-item" variants={listItem}>
-                  <div className="bullet-icon">
-                    <IoCubeOutline />
-                  </div>
-                  <div className="bullet-content">
-                    <h4>Flexible Staffing</h4>
-                    <p>
-                      Whether full-time hires, contract specialists, or
-                      project-based teams—we align with your goals and timelines.
-                    </p>
-                  </div>
-                </motion.li>
-
-                <motion.li className="bullet-item" variants={listItem}>
-                  <div className="bullet-icon">
-                    <IoRocketSharp />
-                  </div>
-                  <div className="bullet-content">
-                    <h4>End-to-End Support</h4>
-                    <p>
-                      From exploration to large-scale deployment, Silmun supports
-                      every stage of AI adoption to ensure seamless integration and
-                      long-term success.
-                    </p>
-                  </div>
-                </motion.li>
-              </motion.ul>
+              <motion.p className="ai-paragraph mb-0" variants={fadeUp}>
+                Artificial Intelligence is at the heart of smarter business
+                operations. We leverage AI to streamline workflows, automate
+                repetitive tasks, and uncover insights that drive better
+                decision-making. From predictive analytics to intelligent
+                chatbots, our AI solutions help companies reduce costs, enhance
+                customer experiences, and improve efficiency. By combining
+                technology with strategy, we ensure AI becomes a practical tool
+                that supports your growth.
+              </motion.p>
             </motion.div>
 
-            {/* RIGHT: image (bottom -> top) */}
+            {/* RIGHT: image matches content height */}
             <motion.div className="col-md-6 ai-img-col" variants={fadeUp}>
               <div className="ai-image-wrap">
                 <img
@@ -188,6 +147,26 @@ function AIServices() {
               </div>
             </motion.div>
           </motion.div>
+
+          {/* CONTENT (Row 2 - NEW) */}
+          <div className="row ai-duo-row">
+            {/* LEFT: new heading */}
+            <div className="col-md-4">
+              <h3 className="ai-subheading ai-duo-title">
+                Driving Innovation and Growth through Artificial Intelligence
+              </h3>
+            </div>
+
+            {/* RIGHT: rows with scroll reveal + hr separators */}
+            <div className="col-md-8 ai-cards-col">
+              {rows.map((r, idx) => (
+                <React.Fragment key={idx}>
+                  <RevealRow title={r.title} desc={r.desc} />
+                  {idx !== rows.length - 1 && <hr className="ai-row-hr" />}
+                </React.Fragment>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
     </>
