@@ -1,19 +1,12 @@
-import React from "react";
-import { motion } from "framer-motion";
-import {
-  IoRocketSharp,        // AI fuels growth & innovation
-  IoSearchOutline,      // Analyze data & recognize patterns
-  IoConstructOutline,   // Predictive analytics & automation
-  IoPeopleOutline,      // Talent gap
-  IoCubeOutline,        // Silmun steps in
-} from "react-icons/io5";
+import React, { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import "../styles/UIUXServices.css";
 
 import BackgroundImage from "../assets/services/servicesSecondSectionImage.svg";
 import UIUXServicesImage1 from "../assets/services/UIUXServicesImage1.svg";
 import CardsHeroImage from "../assets/services/CardsHeroImage.png";
 
-/* ===== Framer Motion variants ===== */
+/* ===== Framer Motion variants (aligned with StackServices) ===== */
 const fadeDown = {
   hidden: { opacity: 0, y: -40, filter: "blur(6px)" },
   visible: {
@@ -36,32 +29,56 @@ const fadeUp = {
 
 const containerStagger = {
   hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.12, delayChildren: 0.1 },
-  },
+  visible: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
 };
 
-const listStagger = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.1 },
-  },
-};
+/* Reversible show/hide row on scroll (same behavior as StackServices) */
+function RevealRow({ title, desc }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { amount: 0.7, margin: "-10% 0px -10% 0px" });
 
-const listItem = {
-  hidden: { opacity: 0, y: 20, filter: "blur(4px)" },
-  visible: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.45, ease: "easeOut" },
-  },
-};
+  return (
+    <motion.article
+      ref={ref}
+      className="uiux-row"
+      initial={{ opacity: 0, y: 30, filter: "blur(4px)" }}
+      animate={{
+        opacity: inView ? 1 : 0,
+        y: inView ? 0 : 30,
+        filter: inView ? "blur(0px)" : "blur(4px)",
+      }}
+      transition={{ duration: 0.45, ease: "easeOut" }}
+    >
+      <h4 className="uiux-row-title">{title}</h4>
+      <p className="uiux-row-desc">{desc}</p>
+    </motion.article>
+  );
+}
 
 function UIUXServices() {
+  // Standardized to SIX rows for consistency with your pattern
+  const rows = [
+    {
+      title: "User-Centered Design",
+      desc: "Creating intuitive interfaces that prioritize user needs and enhance engagement.",
+    },
+    {
+      title: "Responsive Design",
+      desc: "Ensuring seamless experiences across all devices for consistent usability.",
+    },
+    {
+      title: "Interaction & Navigation",
+      desc: "Designing smooth user journeys and efficient navigation for better functionality.",
+    },
+    {
+      title: "Brand-Aligned Experiences",
+      desc: "Delivering designs that reflect your brand identity and foster trust.",
+    },
+  ];
+
   return (
     <>
-      {/* HERO */}
+      {/* HERO (mirrors StackServices hero) */}
       <section
         className="uiux-hero"
         style={{ backgroundImage: `url(${CardsHeroImage})` }}
@@ -69,6 +86,7 @@ function UIUXServices() {
         <div className="uiux-hero-overlay" />
         <div className="container">
           <div className="row">
+            {/* keep hero content width consistent across pages */}
             <div className="col-md-6">
               <motion.div
                 className="uiux-hero-copy"
@@ -76,9 +94,9 @@ function UIUXServices() {
                 initial="hidden"
                 animate="visible"
               >
-                <p className="uiux-hero-eyebrow mt-5">UI/UX Design</p>
+                <p className="uiux-hero-eyebrow mt-5">UI/UX DESIGN</p>
                 <h1 className="uiux-hero-title mb-5">
-                  Harnessing artificial intelligence to power real-world innovation
+                  Making technology feel effortless for users
                 </h1>
               </motion.div>
             </div>
@@ -86,14 +104,15 @@ function UIUXServices() {
         </div>
       </section>
 
-      {/* CONTENT */}
+      {/* CONTENT (identical structure & feel as StackServices) */}
       <section
         className="uiux-section"
         style={{ backgroundImage: `url(${BackgroundImage})` }}
       >
-        <div className="uiux-background-overlay"></div>
+        <div className="uiux-background-overlay" />
 
         <div className="container position-relative">
+          {/* Row 1: Left text + Right image (equal heights) */}
           <motion.div
             className="row justify-content-center mt-5 mb-5 align-items-stretch"
             variants={containerStagger}
@@ -101,71 +120,26 @@ function UIUXServices() {
             whileInView="visible"
             viewport={{ once: false, amount: 0.22 }}
           >
-            {/* LEFT: AI content (top -> bottom) */}
-            <motion.div className="col-md-6 uiux-content-left" variants={fadeDown}>
-              <h3 className="uiux-subheading mt-5">
-                Artificial Intelligence — Why It Matters
+            {/* LEFT: heading + paragraph */}
+            <motion.div
+              className="col-md-6 uiux-content-left"
+              variants={fadeDown}
+            >
+              <h3 className="uiux-subheading mt-5 mb-3">
+                How Silmun Shapes UI/UX Success
               </h3>
 
-              <motion.ul className="bullet-list" variants={listStagger}>
-                <motion.li className="bullet-item" variants={listItem}>
-                  <div className="bullet-icon"><IoRocketSharp /></div>
-                  <div className="bullet-content">
-                    <h4>AI Fuels Growth & Innovation</h4>
-                    <p>
-                      Artificial Intelligence (AI) is more than just technology—it’s a driving force
-                      behind business growth and innovation.
-                    </p>
-                  </div>
-                </motion.li>
-
-                <motion.li className="bullet-item" variants={listItem}>
-                  <div className="bullet-icon"><IoSearchOutline /></div>
-                  <div className="bullet-content">
-                    <h4>Smarter Decisions, Faster</h4>
-                    <p>
-                      By simulating human intelligence, AI enables systems to analyze data,
-                      recognize patterns, and make smart decisions faster than ever before.
-                    </p>
-                  </div>
-                </motion.li>
-
-                <motion.li className="bullet-item" variants={listItem}>
-                  <div className="bullet-icon"><IoConstructOutline /></div>
-                  <div className="bullet-content">
-                    <h4>From Predictions to Automation</h4>
-                    <p>
-                      From predictive analytics to intelligent automation, AI helps companies
-                      across industries work smarter—not harder.
-                    </p>
-                  </div>
-                </motion.li>
-
-                <motion.li className="bullet-item" variants={listItem}>
-                  <div className="bullet-icon"><IoPeopleOutline /></div>
-                  <div className="bullet-content">
-                    <h4>The Talent Gap</h4>
-                    <p>
-                      Many organizations are eager to adopt AI but struggle to find the right experts
-                      to design, implement, and maintain AI-powered solutions.
-                    </p>
-                  </div>
-                </motion.li>
-
-                <motion.li className="bullet-item" variants={listItem}>
-                  <div className="bullet-icon"><IoCubeOutline /></div>
-                  <div className="bullet-content">
-                    <h4>Where Silmun Steps In</h4>
-                    <p>
-                      That’s where Silmun comes in—connecting you with the specialists who can
-                      bring AI to life and drive real results.
-                    </p>
-                  </div>
-                </motion.li>
-              </motion.ul>
+              <motion.p className="uiux-paragraph mb-0" variants={fadeUp}>
+                UI/UX design is key to creating meaningful, user-centric digital
+                experiences. We help businesses implement design strategies that
+                enhance usability, engagement, and brand perception. From
+                intuitive interfaces to seamless user journeys, our UI/UX
+                solutions ensure applications and platforms are both functional
+                and visually compelling.
+              </motion.p>
             </motion.div>
 
-            {/* RIGHT: image (bottom -> top) */}
+            {/* RIGHT: image auto-matches left column height */}
             <motion.div className="col-md-6 uiux-img-col" variants={fadeUp}>
               <div className="uiux-image-wrap">
                 <img
@@ -176,6 +150,32 @@ function UIUXServices() {
               </div>
             </motion.div>
           </motion.div>
+
+          {/* Row 2: Left heading + Right rows with left border and HRs */}
+          <div className="row uiux-duo-row">
+            {/* LEFT: section heading */}
+            <motion.div
+              className="col-md-4"
+              variants={fadeDown}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: false, amount: 0.3 }}
+            >
+              <h3 className="uiux-subheading uiux-duo-title">
+                Redefining Digital Experiences with Powerful UI/UX Design
+              </h3>
+            </motion.div>
+
+            {/* RIGHT: rows */}
+            <div className="col-md-8 uiux-rows-col">
+              {rows.map((r, idx) => (
+                <React.Fragment key={idx}>
+                  <RevealRow title={r.title} desc={r.desc} />
+                  {idx !== rows.length - 1 && <hr className="uiux-row-hr" />}
+                </React.Fragment>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
     </>

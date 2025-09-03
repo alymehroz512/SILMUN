@@ -1,19 +1,12 @@
-import React from "react";
-import { motion } from "framer-motion";
-import {
-  IoPeopleOutline,      // Skilled .NET professionals
-  IoCubeOutline,        // Flexible staffing
-  IoCodeSlashOutline,   // Design & development
-  IoGitMergeOutline,    // Integration & testing
-  IoRocketSharp,        // End-to-end optimization
-} from "react-icons/io5";
+import React, { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import "../styles/NetDevServices.css";
 
 import BackgroundImage from "../assets/services/servicesSecondSectionImage.svg";
 import NetDevServicesImage1 from "../assets/services/NetDevServicesImage.jpg";
 import CardsHeroImage from "../assets/services/CardsHeroImage.png";
 
-/* ===== Framer Motion variants ===== */
+/* ===== Framer Motion variants (aligned with other pages) ===== */
 const fadeDown = {
   hidden: { opacity: 0, y: -40, filter: "blur(6px)" },
   visible: {
@@ -36,32 +29,63 @@ const fadeUp = {
 
 const containerStagger = {
   hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.12, delayChildren: 0.1 },
-  },
+  visible: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
 };
 
-const listStagger = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.1 },
-  },
-};
+/* Reversible show/hide row on scroll (same behavior as other pages) */
+function RevealRow({ title, desc }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { amount: 0.7, margin: "-10% 0px -10% 0px" });
 
-const listItem = {
-  hidden: { opacity: 0, y: 20, filter: "blur(4px)" },
-  visible: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.45, ease: "easeOut" },
-  },
-};
+  return (
+    <motion.article
+      ref={ref}
+      className="netdev-row"
+      initial={{ opacity: 0, y: 30, filter: "blur(4px)" }}
+      animate={{
+        opacity: inView ? 1 : 0,
+        y: inView ? 0 : 30,
+        filter: inView ? "blur(0px)" : "blur(4px)",
+      }}
+      transition={{ duration: 0.45, ease: "easeOut" }}
+    >
+      <h4 className="netdev-row-title">{title}</h4>
+      <p className="netdev-row-desc">{desc}</p>
+    </motion.article>
+  );
+}
 
 function NetDevServices() {
+  const rows = [
+    {
+      title: "Enterprise Application Development",
+      desc: "Building secure, scalable, and high-performing applications tailored to business needs.",
+    },
+    {
+      title: "Web & Mobile Solutions",
+      desc: "Developing responsive web applications and cross-platform mobile apps for maximum reach.",
+    },
+    {
+      title: "System Integration",
+      desc: "Seamlessly connecting .NET solutions with existing software and databases for cohesive operations.",
+    },
+    {
+      title: "Cloud & API Integration",
+      desc: "Implementing cloud-based solutions and APIs to enhance scalability, performance, and accessibility.",
+    },
+    {
+      title: "Maintenance & Support",
+      desc: "Providing continuous monitoring, updates, and support to ensure long-term application stability.",
+    },
+    {
+      title: "Custom Solutions",
+      desc: "Delivering tailored .NET applications that solve specific industry challenges and drive innovation.",
+    },
+  ];
+
   return (
     <>
-      {/* HERO */}
+      {/* HERO (mirrors other pages) */}
       <section
         className="netdev-hero"
         style={{ backgroundImage: `url(${CardsHeroImage})` }}
@@ -69,6 +93,7 @@ function NetDevServices() {
         <div className="netdev-hero-overlay" />
         <div className="container">
           <div className="row">
+            {/* keep hero content width consistent across pages */}
             <div className="col-md-6">
               <motion.div
                 className="netdev-hero-copy"
@@ -76,9 +101,9 @@ function NetDevServices() {
                 initial="hidden"
                 animate="visible"
               >
-                <p className="netdev-hero-eyebrow mt-5">.NET Development</p>
+                <p className="netdev-hero-eyebrow mt-5">.NET DEVELOPMENT</p>
                 <h1 className="netdev-hero-title mb-5">
-                  Build secure, high-performance applications with .NET expertise
+                  Driving smarter business solutions with .NET
                 </h1>
               </motion.div>
             </div>
@@ -86,14 +111,15 @@ function NetDevServices() {
         </div>
       </section>
 
-      {/* CONTENT */}
+      {/* CONTENT (identical structure & feel as Stack/UIUX pages) */}
       <section
         className="netdev-section"
         style={{ backgroundImage: `url(${BackgroundImage})` }}
       >
-        <div className="netdev-background-overlay"></div>
+        <div className="netdev-background-overlay" />
 
         <div className="container position-relative">
+          {/* Row 1: Left text + Right image (equal heights) */}
           <motion.div
             className="row justify-content-center mt-5 mb-5 align-items-stretch"
             variants={containerStagger}
@@ -101,76 +127,28 @@ function NetDevServices() {
             whileInView="visible"
             viewport={{ once: false, amount: 0.22 }}
           >
-            {/* LEFT: staffing-focused content (top -> bottom) */}
-            <motion.div className="col-md-6 netdev-content-left" variants={fadeDown}>
-              <h3 className="netdev-subheading mt-5">
+            {/* LEFT: heading + paragraph */}
+            <motion.div
+              className="col-md-6 netdev-content-left"
+              variants={fadeDown}
+            >
+              <h3 className="netdev-subheading mt-5 mb-3">
                 How Silmun Drives .NET Success
               </h3>
 
-              <motion.ul className="bullet-list" variants={listStagger}>
-                <motion.li className="bullet-item" variants={listItem}>
-                  <div className="bullet-icon"><IoPeopleOutline /></div>
-                  <div className="bullet-content">
-                    <h4>Skilled .NET Professionals</h4>
-                    <p>
-                      At Silmun, we connect businesses with highly skilled .NET talent—
-                      developers, architects, and full-stack engineers—who bring deep
-                      expertise and measurable value to every project.
-                    </p>
-                  </div>
-                </motion.li>
-
-                <motion.li className="bullet-item" variants={listItem}>
-                  <div className="bullet-icon"><IoCubeOutline /></div>
-                  <div className="bullet-content">
-                    <h4>Flexible Staffing</h4>
-                    <p>
-                      Whether you need permanent hires, contract developers, or a
-                      dedicated project team, our staffing solutions flex to your
-                      specific goals, timeline, and budget.
-                    </p>
-                  </div>
-                </motion.li>
-
-                <motion.li className="bullet-item" variants={listItem}>
-                  <div className="bullet-icon"><IoCodeSlashOutline /></div>
-                  <div className="bullet-content">
-                    <h4>Application Design & Development</h4>
-                    <p>
-                      We supply specialists who accelerate every stage of build—
-                      from solution architecture and frontend/back-end development
-                      to performance and security best practices.
-                    </p>
-                  </div>
-                </motion.li>
-
-                <motion.li className="bullet-item" variants={listItem}>
-                  <div className="bullet-icon"><IoGitMergeOutline /></div>
-                  <div className="bullet-content">
-                    <h4>Integration & Testing</h4>
-                    <p>
-                      Proven expertise in systems integration, API development,
-                      automated testing, and quality gates to ensure reliable,
-                      production-ready releases.
-                    </p>
-                  </div>
-                </motion.li>
-
-                <motion.li className="bullet-item" variants={listItem}>
-                  <div className="bullet-icon"><IoRocketSharp /></div>
-                  <div className="bullet-content">
-                    <h4>End-to-End Support & Optimization</h4>
-                    <p>
-                      Beyond placement, we strengthen your .NET journey long term—
-                      covering deployment, monitoring, and ongoing optimization to
-                      keep your apps resilient and cost-efficient.
-                    </p>
-                  </div>
-                </motion.li>
-              </motion.ul>
+              <motion.p className="netdev-paragraph mb-0" variants={fadeUp}>
+                .NET provides a robust framework for building secure, scalable,
+                and high-performance applications. We help businesses implement
+                .NET solutions to develop enterprise-grade web, desktop, and
+                mobile applications. From architecture design to deployment, our
+                .NET services ensure reliability, efficiency, and seamless
+                integration with existing systems. By combining technology with
+                strategy, we enable companies to deliver impactful solutions
+                that drive growth and operational excellence.
+              </motion.p>
             </motion.div>
 
-            {/* RIGHT: image (bottom -> top) */}
+            {/* RIGHT: image auto-matches left column height */}
             <motion.div className="col-md-6 netdev-img-col" variants={fadeUp}>
               <div className="netdev-image-wrap">
                 <img
@@ -181,6 +159,32 @@ function NetDevServices() {
               </div>
             </motion.div>
           </motion.div>
+
+          {/* Row 2: Left heading + Right rows with left border and HRs */}
+          <div className="row netdev-duo-row">
+            {/* LEFT: section heading */}
+            <motion.div
+              className="col-md-4"
+              variants={fadeDown}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: false, amount: 0.3 }}
+            >
+              <h3 className="netdev-subheading netdev-duo-title">
+                Boosting Productivity and Growth through .NET Development
+              </h3>
+            </motion.div>
+
+            {/* RIGHT: stacked rows */}
+            <div className="col-md-8 netdev-rows-col">
+              {rows.map((r, idx) => (
+                <React.Fragment key={idx}>
+                  <RevealRow title={r.title} desc={r.desc} />
+                  {idx !== rows.length - 1 && <hr className="netdev-row-hr" />}
+                </React.Fragment>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
     </>

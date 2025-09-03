@@ -151,14 +151,14 @@ function AIServices() {
           {/* CONTENT (Row 2 - NEW) */}
           <div className="row ai-duo-row">
             {/* LEFT: new heading */}
-            <div className="col-md-4">
+            <div className="col-md-6">
               <h3 className="ai-subheading ai-duo-title">
                 Driving Innovation and Growth through Artificial Intelligence
               </h3>
             </div>
 
             {/* RIGHT: rows with scroll reveal + hr separators */}
-            <div className="col-md-8 ai-cards-col">
+            <div className="col-md-6 ai-cards-col">
               {rows.map((r, idx) => (
                 <React.Fragment key={idx}>
                   <RevealRow title={r.title} desc={r.desc} />
