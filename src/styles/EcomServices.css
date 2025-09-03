@@ -7,14 +7,7 @@
   --ink-700: #3b5462;
   --ink-600: #6C6C6C;
   --white: #fff;
-  --shadow-strong: 0 18px 50px rgba(0, 0, 0, 0.18);
   --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.07);
-  --shadow-card-hover: 0 16px 38px rgba(0, 0, 0, 0.12);
-  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.08);
-  --smoky-bg: rgba(7, 251, 255, 0.1);
-  --smoky-blur: blur(5px);
-  --card-button: #234756;
-  --card-button-hover: #222222;
   --hero-gradient: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.65) 100%);
 }
 
@@ -29,38 +22,27 @@
   display: flex;
   align-items: center;
 }
-
-.ecom-hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: var(--hero-gradient);
-}
-
-.ecom-hero-copy {
-  position: relative;
-  z-index: 1;
-  max-width: 1100px;
-}
+.ecom-hero-overlay { position: absolute; inset: 0; background: var(--hero-gradient); }
+.ecom-hero-copy { position: relative; z-index: 1; max-width: 1100px; }
 
 .ecom-hero-eyebrow {
   font-family: 'Barlow', sans-serif;
   font-weight: 500;
-  font-size: 29px;       /* eyebrow size */
-  color: var(--brand);   /* #07FBFF */
+  font-size: 29px;
+  color: var(--brand);
   margin: 0 0 0.5rem 0;
   text-transform: uppercase;
 }
-
 .ecom-hero-title {
   font-family: 'Barlow', sans-serif;
-  color: var(--white);
-  font-size: 52px;       /* set 65px if you want larger */
+  color: #fff;
+  font-size: 52px;      /* set 65px if you want larger */
   line-height: 1.08;
   margin: 0;
-  font-weight: lighter;
+  font-weight: lighter; /* matches other pages */
 }
 
-/* ============= CONTENT SECTION ============= */
+/* ============= CONTENT SECTION (unified) ============= */
 .ecom-section {
   position: relative;
   padding: 4rem 1.5rem;
@@ -69,7 +51,6 @@
   background-repeat: no-repeat;
   min-height: 100vh;
 }
-
 .ecom-background-overlay {
   position: absolute;
   inset: 0;
@@ -80,121 +61,106 @@
 
 .ecom-subheading {
   font-size: 2rem;
-  color: #234756;
+  color: #222222;               /* unify across pages */
   margin-bottom: 1.5rem;
   font-family: 'Barlow', sans-serif;
   text-align: left;
 }
 
-/* Bullets (shared look) */
-.bullet-list {
-  list-style: none;
-  padding: 0;
+.ecom-paragraph {
+  font-size: 22px;
+  line-height: 1.5;
+  font-family: 'Barlow', sans-serif;
+  color: #222222;
   margin: 0;
-  min-height: 100%;
 }
 
-.bullet-item {
-  display: flex;
-  align-items: flex-start;
-  margin-bottom: 2rem;
-}
-
-.bullet-icon {
-  flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2rem;
-  color: var(--card-button);
-  margin-right: 1rem;
-}
-
-.bullet-content h4 {
-  font-size: 1.4rem;
-  color: #234756;
-  margin-bottom: 0.5rem;
-  font-family: 'Barlow', sans-serif;
-}
-
-.bullet-content p {
-  font-size: 1.1rem;
-  color: var(--ink-600);
-  line-height: 1.6;
-  font-family: 'Barlow', sans-serif;
-}
-
-/* ============= Image column: match height + hover zoom ============= */
-.ecom-img-col {
-  display: flex;
-}
-
+/* Image column matches content height */
+.ecom-img-col { display: flex; }
 .ecom-image-wrap {
   position: relative;
   width: 100%;
-  height: 100%;
-  overflow: hidden;          /* clip zoom */
+  height: 100%;           /* allows equal-height with left column */
+  overflow: hidden;
   border-radius: 20px;
   box-shadow: var(--shadow-card);
 }
-
 .ecom-image {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;         /* crop to fill */
+  object-fit: cover;
   transform: scale(1);
   transition: transform 0.5s ease;
-  will-change: transform;
+}
+.ecom-image-wrap:hover .ecom-image { transform: scale(1.08); }
+
+/* ============= Duo Row (like other pages) ============= */
+.ecom-duo-row { margin-top: 2rem; gap: 1.5rem 0; align-items: flex-start; }
+.ecom-duo-title { color: #222222; margin-top: .25rem; }
+
+/* Right column: stacked rows with left border + HRs */
+.ecom-rows-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0;                         /* separated by <hr> */
+  border-left: 1px solid #222222; /* requested left border */
+  padding-left: 1.25rem;
 }
 
-.ecom-image-wrap:hover .ecom-image {
-  transform: scale(1.08);
+/* Plain rows (no borders on the row itself) */
+.ecom-row { padding: .25rem 0 .1rem; }
+.ecom-row-title {
+  margin: 0 0 .35rem 0;
+  font-size: 28px;
+  line-height: 1.25;
+  font-weight: 600;
+  color: #222222;
+  font-family: 'Barlow', sans-serif;
+}
+.ecom-row-desc {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.5;
+  color: #222222;
+  font-family: 'Barlow', sans-serif;
 }
 
-/* ============= Responsive ============= */
+/* HR separators under rows */
+.ecom-row-hr {
+  border: none;
+  border-top: 1px solid #222222;
+  opacity: 1;
+  margin: .75rem 0 1.1rem;
+}
+
+/* ============= Responsive (mirrors others) ============= */
 @media (max-width: 1200px) {
   .ecom-hero-title { font-size: 56px; }
 }
-
 @media (max-width: 992px) {
   .ecom-hero { min-height: 60vh; padding: 5rem 1.25rem; }
   .ecom-hero-title { font-size: 48px; }
   .ecom-hero-eyebrow { font-size: 24px; }
 }
-
 @media (max-width: 768px) {
   .ecom-section { padding: 2rem 1rem; }
   .ecom-subheading { font-size: 1.8rem; }
 
-  .bullet-item { flex-direction: row; text-align: left; }
-  .bullet-icon { margin-right: 1rem; width: 36px; height: 36px; font-size: 1.8rem; }
-  .bullet-content h4 { font-size: 1.2rem; }
-  .bullet-content p { font-size: 1rem; }
-
   .ecom-hero-title { font-size: 40px; }
   .ecom-hero-eyebrow { font-size: 22px; }
 
-  /* On small screens, columns stack so let image size naturally */
+  /* On small screens, columns stack; image height should be natural */
   .ecom-image { height: auto; }
-}
 
+  .ecom-row-title { font-size: 1.15rem; }
+  .ecom-row-desc  { font-size: 1rem; }
+}
 @media (max-width: 576px) {
   .ecom-hero { min-height: 55vh; padding: 4rem 1rem; }
   .ecom-hero-title { font-size: 34px; }
   .ecom-hero-eyebrow { font-size: 20px; }
 }
-
-@media (max-width: 425px) {
-  .ecom-subheading { font-size: 1.6rem; }
-}
-
-@media (max-width: 375px) {
-  .ecom-subheading { font-size: 1.4rem; }
-}
-
-@media (max-width: 320px) {
-  .ecom-subheading { font-size: 1.2rem; }
-}
+@media (max-width: 425px) { .ecom-subheading { font-size: 1.6rem; } }
+@media (max-width: 375px) { .ecom-subheading { font-size: 1.4rem; } }
+@media (max-width: 320px) { .ecom-subheading { font-size: 1.2rem; } }

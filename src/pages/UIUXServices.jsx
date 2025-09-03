@@ -155,7 +155,7 @@ function UIUXServices() {
           <div className="row uiux-duo-row">
             {/* LEFT: section heading */}
             <motion.div
-              className="col-md-4"
+              className="col-md-6"
               variants={fadeDown}
               initial="hidden"
               whileInView="visible"
@@ -167,7 +167,7 @@ function UIUXServices() {
             </motion.div>
 
             {/* RIGHT: rows */}
-            <div className="col-md-8 uiux-rows-col">
+            <div className="col-md-6 uiux-rows-col">
               {rows.map((r, idx) => (
                 <React.Fragment key={idx}>
                   <RevealRow title={r.title} desc={r.desc} />

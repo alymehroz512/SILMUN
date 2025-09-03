@@ -164,7 +164,7 @@ function NetDevServices() {
           <div className="row netdev-duo-row">
             {/* LEFT: section heading */}
             <motion.div
-              className="col-md-4"
+              className="col-md-6"
               variants={fadeDown}
               initial="hidden"
               whileInView="visible"
@@ -176,7 +176,7 @@ function NetDevServices() {
             </motion.div>
 
             {/* RIGHT: stacked rows */}
-            <div className="col-md-8 netdev-rows-col">
+            <div className="col-md-6 netdev-rows-col">
               {rows.map((r, idx) => (
                 <React.Fragment key={idx}>
                   <RevealRow title={r.title} desc={r.desc} />

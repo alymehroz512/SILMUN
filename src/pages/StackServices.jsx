@@ -166,7 +166,7 @@ function StackServices() {
           <div className="row stack-duo-row">
             {/* LEFT: section heading */}
             <motion.div
-              className="col-md-4"
+              className="col-md-6"
               variants={fadeDown}
               initial="hidden"
               whileInView="visible"
@@ -178,7 +178,7 @@ function StackServices() {
             </motion.div>
 
             {/* RIGHT: rows */}
-            <div className="col-md-8 stack-rows-col">
+            <div className="col-md-6 stack-rows-col">
               {rows.map((r, idx) => (
                 <React.Fragment key={idx}>
                   <RevealRow title={r.title} desc={r.desc} />

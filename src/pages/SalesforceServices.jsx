@@ -171,7 +171,7 @@ function SalesforceServices() {
           <div className="row salesforce-duo-row">
             {/* LEFT: section heading (animated) */}
             <motion.div
-              className="col-md-4"
+              className="col-md-6"
               variants={fadeDown}
               initial="hidden"
               whileInView="visible"
@@ -183,7 +183,7 @@ function SalesforceServices() {
             </motion.div>
 
             {/* RIGHT: rows with left border + hr separators */}
-            <div className="col-md-8 salesforce-rows-col">
+            <div className="col-md-6 salesforce-rows-col">
               {rows.map((r, idx) => (
                 <React.Fragment key={idx}>
                   <RevealRow title={r.title} desc={r.desc} />

@@ -1,19 +1,12 @@
-import React from "react";
-import { motion } from "framer-motion";
-import {
-  IoPeopleOutline,      // People-first commerce talent
-  IoConstructOutline,   // Storefronts & platforms
-  IoGitMergeOutline,    // Integrations & payments
-  IoCubeOutline,        // Flexible staffing
-  IoRocketSharp,        // End-to-end optimization & growth
-} from "react-icons/io5";
+import React, { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import "../styles/EcomServices.css";
 
 import BackgroundImage from "../assets/services/servicesSecondSectionImage.svg";
-import EcomServicesImage1 from "../assets/services/EcomServicesImage1.jpg"; // change if your asset differs
+import EcomServicesImage1 from "../assets/services/EcomServicesImage1.jpg";
 import CardsHeroImage from "../assets/services/CardsHeroImage.png";
 
-/* ===== Framer Motion variants ===== */
+/* ===== Framer Motion variants (aligned with other pages) ===== */
 const fadeDown = {
   hidden: { opacity: 0, y: -40, filter: "blur(6px)" },
   visible: {
@@ -36,32 +29,55 @@ const fadeUp = {
 
 const containerStagger = {
   hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.12, delayChildren: 0.1 },
-  },
+  visible: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
 };
 
-const listStagger = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.1 },
-  },
-};
+/* Reversible show/hide row on scroll (same behavior as other pages) */
+function RevealRow({ title, desc }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { amount: 0.7, margin: "-10% 0px -10% 0px" });
 
-const listItem = {
-  hidden: { opacity: 0, y: 20, filter: "blur(4px)" },
-  visible: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.45, ease: "easeOut" },
-  },
-};
+  return (
+    <motion.article
+      ref={ref}
+      className="ecom-row"
+      initial={{ opacity: 0, y: 30, filter: "blur(4px)" }}
+      animate={{
+        opacity: inView ? 1 : 0,
+        y: inView ? 0 : 30,
+        filter: inView ? "blur(0px)" : "blur(4px)",
+      }}
+      transition={{ duration: 0.45, ease: "easeOut" }}
+    >
+      <h4 className="ecom-row-title">{title}</h4>
+      <p className="ecom-row-desc">{desc}</p>
+    </motion.article>
+  );
+}
 
 function EcomServices() {
+  const rows = [
+    {
+      title: "Custom Online Stores",
+      desc: "Creating tailored e-commerce platforms that align with business goals and brand identity.",
+    },
+    {
+      title: "Payment & Checkout Integration",
+      desc: "Implementing secure, seamless payment gateways for smooth customer transactions.",
+    },
+    {
+      title: "Inventory & Order Management",
+      desc: "Optimizing product catalogs, stock tracking, and order fulfillment for efficiency.",
+    },
+    {
+      title: "Customer Experience Optimization",
+      desc: "Enhancing usability, navigation, and engagement to boost conversions and satisfaction.",
+    },
+  ];
+
   return (
     <>
-      {/* HERO */}
+      {/* HERO (mirrors other pages) */}
       <section
         className="ecom-hero"
         style={{ backgroundImage: `url(${CardsHeroImage})` }}
@@ -69,6 +85,7 @@ function EcomServices() {
         <div className="ecom-hero-overlay" />
         <div className="container">
           <div className="row">
+            {/* keep hero content width consistent across pages */}
             <div className="col-md-6">
               <motion.div
                 className="ecom-hero-copy"
@@ -76,9 +93,9 @@ function EcomServices() {
                 initial="hidden"
                 animate="visible"
               >
-                <p className="ecom-hero-eyebrow mt-5">E-Commerce</p>
+                <p className="ecom-hero-eyebrow mt-5">E-COMMERCE</p>
                 <h1 className="ecom-hero-title mb-5">
-                  Build high-converting, scalable storefronts that customers love
+                  Innovating the future of online retail
                 </h1>
               </motion.div>
             </div>
@@ -86,14 +103,15 @@ function EcomServices() {
         </div>
       </section>
 
-      {/* CONTENT */}
+      {/* CONTENT (identical structure & feel as Stack/UIUX/.NET) */}
       <section
         className="ecom-section"
         style={{ backgroundImage: `url(${BackgroundImage})` }}
       >
-        <div className="ecom-background-overlay"></div>
+        <div className="ecom-background-overlay" />
 
         <div className="container position-relative">
+          {/* Row 1: Left text + Right image (equal heights) */}
           <motion.div
             className="row justify-content-center mt-5 mb-5 align-items-stretch"
             variants={containerStagger}
@@ -101,75 +119,26 @@ function EcomServices() {
             whileInView="visible"
             viewport={{ once: false, amount: 0.22 }}
           >
-            {/* LEFT: text (top -> bottom) */}
-            <motion.div className="col-md-6 ecom-content-left" variants={fadeDown}>
-              <h3 className="ecom-subheading mt-5">
+            {/* LEFT: heading + paragraph */}
+            <motion.div
+              className="col-md-6 ecom-content-left"
+              variants={fadeDown}
+            >
+              <h3 className="ecom-subheading mt-5 mb-3">
                 How Silmun Powers E-Commerce Success
               </h3>
 
-              <motion.ul className="bullet-list" variants={listStagger}>
-                <motion.li className="bullet-item" variants={listItem}>
-                  <div className="bullet-icon"><IoPeopleOutline /></div>
-                  <div className="bullet-content">
-                    <h4>People-First Commerce Talent</h4>
-                    <p>
-                      We connect you with e-commerce specialists—frontend engineers,
-                      platform developers, solution architects, and analysts—who
-                      design for conversion and scale from day one.
-                    </p>
-                  </div>
-                </motion.li>
-
-                <motion.li className="bullet-item" variants={listItem}>
-                  <div className="bullet-icon"><IoConstructOutline /></div>
-                  <div className="bullet-content">
-                    <h4>Storefronts & Platforms</h4>
-                    <p>
-                      Shopify/Shopify Plus, WooCommerce, and headless builds
-                      (React/Next.js, Node). Robust PDP/PLP, cart & checkout flows,
-                      subscriptions, and localization baked in.
-                    </p>
-                  </div>
-                </motion.li>
-
-                <motion.li className="bullet-item" variants={listItem}>
-                  <div className="bullet-icon"><IoGitMergeOutline /></div>
-                  <div className="bullet-content">
-                    <h4>Integrations & Payments</h4>
-                    <p>
-                      Gateways (e.g., Stripe, Braintree), ERP/CRM, OMS/WMS, tax &
-                      shipping, marketplaces, and CDP/analytics—stitched together
-                      with reliable APIs and webhooks.
-                    </p>
-                  </div>
-                </motion.li>
-
-                <motion.li className="bullet-item" variants={listItem}>
-                  <div className="bullet-icon"><IoCubeOutline /></div>
-                  <div className="bullet-content">
-                    <h4>Flexible Staffing</h4>
-                    <p>
-                      Permanent hires, contract specialists, or a dedicated squad—our
-                      staffing adapts to your goals, timelines, and budget with a
-                      seamless team fit.
-                    </p>
-                  </div>
-                </motion.li>
-
-                <motion.li className="bullet-item" variants={listItem}>
-                  <div className="bullet-icon"><IoRocketSharp /></div>
-                  <div className="bullet-content">
-                    <h4>End-to-End Growth & Optimization</h4>
-                    <p>
-                      Performance, SEO, A/B testing, CRO, and ongoing iteration to
-                      improve speed, conversion, and lifetime value—long after launch.
-                    </p>
-                  </div>
-                </motion.li>
-              </motion.ul>
+              <motion.p className="ecom-paragraph mb-0" variants={fadeUp}>
+                We help businesses implement robust e-commerce solutions that
+                drive sales, streamline operations, and enhance customer
+                experiences. From responsive storefronts to secure payment
+                systems, our E-commerce services enable industries to build
+                scalable and efficient digital platforms that meet modern
+                business demands.
+              </motion.p>
             </motion.div>
 
-            {/* RIGHT: image (bottom -> top) */}
+            {/* RIGHT: image auto-matches left column height */}
             <motion.div className="col-md-6 ecom-img-col" variants={fadeUp}>
               <div className="ecom-image-wrap">
                 <img
@@ -180,6 +149,32 @@ function EcomServices() {
               </div>
             </motion.div>
           </motion.div>
+
+          {/* Row 2: Left heading + Right rows with left border and HRs */}
+          <div className="row ecom-duo-row">
+            {/* LEFT: section heading */}
+            <motion.div
+              className="col-md-6"
+              variants={fadeDown}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: false, amount: 0.3 }}
+            >
+              <h3 className="ecom-subheading ecom-duo-title">
+                Turning Clicks into Growth with E-Commerce Success
+              </h3>
+            </motion.div>
+
+            {/* RIGHT: stacked rows */}
+            <div className="col-md-6 ecom-rows-col">
+              {rows.map((r, idx) => (
+                <React.Fragment key={idx}>
+                  <RevealRow title={r.title} desc={r.desc} />
+                  {idx !== rows.length - 1 && <hr className="ecom-row-hr" />}
+                </React.Fragment>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
     </>

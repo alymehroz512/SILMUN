@@ -279,7 +279,7 @@ html, body {
 }
 
 .services-card__btn:hover {
-  transform: translateY(4px);
+  transform: translateY(-4px);
   box-shadow: 0 2px 8px #234756;
 }
 
