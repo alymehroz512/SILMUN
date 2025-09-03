@@ -1,6 +1,6 @@
 import React, { useRef } from "react";
 import { Link } from "react-router-dom";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import "../styles/About.css";
 // Local images
 import AboutHeroImage from '../assets/about/abouthero.png';
@@ -10,10 +10,43 @@ import SecondSectionImage2 from "../assets/about/secondsectionImage2.svg";
 import FourthSectionImage from "../assets/about/sixsectionImage.svg";
 
 function About() {
-  // Framer Motion animation variants
-  const zoomInOut = {
-    hidden: { opacity: 0, scale: 0.8, filter: "blur(5px)" },
-    visible: { opacity: 1, scale: 1, filter: "blur(0px)", transition: { duration: 0.8, ease: "easeOut" } },
+  // Animation variants
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.2,
+        delayChildren: 0.3,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 50, filter: "blur(5px)" },
+    visible: {
+      opacity: 1,
+      y: 0,
+      filter: "blur(0px)",
+      transition: {
+        duration: 0.8,
+        ease: [0.6, -0.05, 0.01, 0.99],
+      },
+    },
+  };
+
+  const heroVariants = {
+    hidden: { opacity: 0, scale: 0.95, filter: "blur(5px)" },
+    visible: {
+      opacity: 1,
+      scale: 1,
+      filter: "blur(0px)",
+      transition: {
+        duration: 1,
+        ease: "easeOut",
+        staggerChildren: 0.2,
+      },
+    },
   };
 
   // Refs for in-view detection
@@ -22,11 +55,18 @@ function About() {
   const secondSectionRef = useRef(null);
   const fourthSectionRef = useRef(null);
 
-  // Adjusted margin to ensure sections animate only when fully in view
-  const heroInView = useInView(heroRef, { once: false, margin: "-20% 0px" });
-  const firstSectionInView = useInView(firstSectionRef, { once: false, margin: "-20% 0px" });
-  const secondSectionInView = useInView(secondSectionRef, { once: false, margin: "-20% 0px" });
-  const fourthSectionInView = useInView(fourthSectionRef, { once: false, margin: "-20% 0px" });
+  // In-view detection with adjusted margin
+  const heroInView = useInView(heroRef, { once: false, margin: "-10% 0px" });
+  const firstSectionInView = useInView(firstSectionRef, { once: false, margin: "-10% 0px" });
+  const secondSectionInView = useInView(secondSectionRef, { once: false, margin: "-10% 0px" });
+  const fourthSectionInView = useInView(fourthSectionRef, { once: false, margin: "-10% 0px" });
+
+  // Parallax effect for hero section
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start end", "end start"],
+  });
+  const parallaxY = useTransform(scrollYProgress, [0, 1], [0, -50]);
 
   return (
     <>
@@ -36,39 +76,45 @@ function About() {
         style={{ backgroundImage: `url(${AboutHeroImage})` }}
         ref={heroRef}
       >
-        <div className="container hero">
+        <motion.div
+          className="container hero"
+          initial="hidden"
+          animate={heroInView ? "visible" : "hidden"}
+          variants={heroVariants}
+          style={{ y: parallaxY }}
+        >
           <motion.div
             className="row justify-content-start hero__row mt-5 mb-5"
-            variants={zoomInOut}
-            initial="hidden"
-            animate={heroInView ? "visible" : "hidden"}
+            variants={containerVariants}
           >
             <motion.div
               className="col-12 col-md-12 hero__col hero__col--content text-start"
-              variants={zoomInOut}
+              variants={itemVariants}
             >
               <motion.h1
                 className="hero__title text-capitalize"
                 style={{ color: '#07FBFF' }}
-                variants={zoomInOut}
+                variants={itemVariants}
               >
                 about us
               </motion.h1>
               <motion.p
                 className="hero__subtitle w-75"
                 style={{ color: '#FFFFFF' }}
-                variants={zoomInOut}
+                variants={itemVariants}
               >
                 Being a software service provider, Silmun is a trusted recruitment agency specializing in Salesforce, ServiceNow, AI, and DevOps talent acquisition. With a focus on precision and excellence, we help businesses scale by providing the right professionals to meet their technological and operational needs.
               </motion.p>
-              {/* <motion.div className="hero__actions" variants={zoomInOut}>
+              {/* Uncomment if needed
+              <motion.div className="hero__actions" variants={itemVariants}>
                 <Link to="#" className="btn btn--outline">
                   Read More
                 </Link>
-              </motion.div> */}
+              </motion.div>
+              */}
             </motion.div>
           </motion.div>
-        </div>
+        </motion.div>
       </section>
 
       {/* SECOND SECTION */}
@@ -76,23 +122,26 @@ function About() {
         className="section section--about-first"
         ref={firstSectionRef}
       >
-        <div className="container">
+        <motion.div
+          className="container"
+          initial="hidden"
+          animate={firstSectionInView ? "visible" : "hidden"}
+          variants={containerVariants}
+        >
           <div className="row align-items-center gx-4 mt-5">
             <motion.div
               className="col-md-6 about-first__col--content order-md-1 order-1"
-              variants={zoomInOut}
-              initial="hidden"
-              animate={firstSectionInView ? "visible" : "hidden"}
+              variants={itemVariants}
             >
               <motion.h3
                 className="about-first__subheading"
-                variants={zoomInOut}
+                variants={itemVariants}
               >
                 About Us
               </motion.h3>
               <motion.h1
                 className="about-first__title"
-                variants={zoomInOut}
+                variants={itemVariants}
               >
                 Connecting businesses with exceptional talent to drive success.
               </motion.h1>
@@ -101,12 +150,13 @@ function About() {
                   src={AboutFirstSectionNew}
                   alt="About First Section"
                   className="about-first__image"
-                  variants={zoomInOut}
+                  variants={itemVariants}
+                  whileHover={{ scale: 1.05 }}
                 />
               </div>
               <motion.div
                 className="about-first__content"
-                variants={zoomInOut}
+                variants={containerVariants}
               >
                 <ul className="about-first__list">
                   {[
@@ -119,7 +169,7 @@ function About() {
                     <motion.li
                       key={index}
                       className="about-first__list-item"
-                      variants={zoomInOut}
+                      variants={itemVariants}
                     >
                       {item}
                     </motion.li>
@@ -129,19 +179,18 @@ function About() {
             </motion.div>
             <motion.div
               className="col-md-6 about-first__col--image order-md-2 order-2 d-none d-md-block"
-              variants={zoomInOut}
-              initial="hidden"
-              animate={firstSectionInView ? "visible" : "hidden"}
+              variants={itemVariants}
             >
               <motion.img
                 src={AboutFirstSectionNew}
                 alt="About First Section"
                 className="about-first__image"
-                variants={zoomInOut}
+                variants={itemVariants}
+                whileHover={{ scale: 1.05, rotate: 2 }}
               />
             </motion.div>
           </div>
-        </div>
+        </motion.div>
       </section>
 
       {/* THIRD SECTION */}
@@ -149,74 +198,73 @@ function About() {
         className="section section--about-second"
         ref={secondSectionRef}
       >
-        <div className="container">
+        <motion.div
+          className="container"
+          initial="hidden"
+          animate={secondSectionInView ? "visible" : "hidden"}
+          variants={containerVariants}
+        >
           <div className="row align-items-center gx-5 mt-5 mb-5">
             <motion.div
               className="col-md-6 about-second__col--content order-md-1 order-1"
-              variants={zoomInOut}
-              initial="hidden"
-              animate={secondSectionInView ? "visible" : "hidden"}
+              variants={itemVariants}
             >
               <motion.h2
                 className="about-second__title"
-                variants={zoomInOut}
+                variants={itemVariants}
               >
                 Mission
               </motion.h2>
               <motion.p
                 className="about-second__description"
-                variants={zoomInOut}
+                variants={itemVariants}
               >
                 Silmun is focused on providing exceptional recruitment solutions
                 that drive business success. We specialize in sourcing top-tier
                 talent in Salesforce, ServiceNow, AI, and DevOps, empowering
-                organizations with the expertise needed to driving innovation,
+                organizations with the expertise needed to drive innovation,
                 efficiency, and sustained growth.
               </motion.p>
             </motion.div>
             <motion.div
               className="col-md-6 about-second__col--image order-md-2 order-2"
-              variants={zoomInOut}
-              initial="hidden"
-              animate={secondSectionInView ? "visible" : "hidden"}
+              variants={itemVariants}
             >
               <motion.img
                 src={SecondSectionImage1}
                 alt="Second Section Image 1"
                 className="about-second__image"
-                variants={zoomInOut}
+                variants={itemVariants}
+                whileHover={{ scale: 1.05, rotate: 2 }}
               />
             </motion.div>
           </div>
           <div className="row align-items-center gx-5 mt-5 mb-5">
             <motion.div
               className="col-md-6 about-second__col--image order-md-1 order-2"
-              variants={zoomInOut}
-              initial="hidden"
-              animate={secondSectionInView ? "visible" : "hidden"}
+              variants={itemVariants}
             >
               <motion.img
                 src={SecondSectionImage2}
                 alt="Second Section Image 2"
                 className="about-second__image"
-                variants={zoomInOut}
+                variants={itemVariants}
+                whileHover={{ scale: 1.05, rotate: -2 }}
               />
             </motion.div>
             <motion.div
               className="col-md-6 about-second__col--content order-md-2 order-1"
-              variants={zoomInOut}
-              initial="hidden"
-              animate={secondSectionInView ? "visible" : "hidden"}
+              variants={itemVariants}
             >
               <motion.h2
                 className="about-second__title"
-                variants={zoomInOut}
+                variants={itemVariants}
               >
                 Vision
               </motion.h2>
               <motion.p
                 className="about-second__description"
-                variants={zoomInOut}
+                variants={itemVariants}
               >
                 At Silmun, our vision is to be the leading recruitment agency
                 that shapes the future of business by connecting organizations
@@ -227,7 +275,7 @@ function About() {
               </motion.p>
             </motion.div>
           </div>
-        </div>
+        </motion.div>
       </section>
 
       {/* FOURTH SECTION */}
@@ -235,27 +283,31 @@ function About() {
         className="section section--about-fourth"
         ref={fourthSectionRef}
       >
-        <div className="container">
+        <motion.div
+          className="container"
+          initial="hidden"
+          animate={fourthSectionInView ? "visible" : "hidden"}
+          variants={containerVariants}
+        >
           <div className="row align-items-end gx-5 mt-5 mb-5">
             <motion.div
               className="col-md-6 about-fourth__col--image order-md-1 order-2"
-              variants={zoomInOut}
-              initial="hidden"
-              animate={fourthSectionInView ? "visible" : "hidden"}
+              variants={itemVariants}
             >
               <motion.img
                 src={FourthSectionImage}
                 alt="Fourth Section Image"
                 className="about-fourth__image"
-                variants={zoomInOut}
+                variants={itemVariants}
+                whileHover={{ scale: 1.05, rotate: 2 }}
               />
               <motion.div
                 className="about-fourth__overlap-row"
-                variants={zoomInOut}
+                variants={itemVariants}
               >
                 <motion.p
                   className="about-fourth__overlap-description"
-                  variants={zoomInOut}
+                  variants={itemVariants}
                 >
                   Enabling businesses with elite talent to drive innovation,
                   optimize operations, and secure long-term growth and success.
@@ -264,29 +316,27 @@ function About() {
             </motion.div>
             <motion.div
               className="col-md-6 about-fourth__col--content order-md-2 order-1"
-              variants={zoomInOut}
-              initial="hidden"
-              animate={fourthSectionInView ? "visible" : "hidden"}
+              variants={itemVariants}
             >
               <motion.div
                 className="about-fourth__content"
-                variants={zoomInOut}
+                variants={containerVariants}
               >
                 <motion.h3
                   className="about-fourth__subheading"
-                  variants={zoomInOut}
+                  variants={itemVariants}
                 >
                   Our Exceptional Strengths
                 </motion.h3>
                 <motion.h1
                   className="about-fourth__title"
-                  variants={zoomInOut}
+                  variants={itemVariants}
                 >
                   Precision in Talent, Excellence in Innovation.
                 </motion.h1>
                 <motion.p
                   className="about-fourth__description"
-                  variants={zoomInOut}
+                  variants={itemVariants}
                 >
                   Silmun provides tailored recruitment solutions, connecting
                   businesses with top professionals in Salesforce, ServiceNow,
@@ -297,7 +347,7 @@ function About() {
               </motion.div>
             </motion.div>
           </div>
-        </div>
+        </motion.div>
       </section>
     </>
   );

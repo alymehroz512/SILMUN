@@ -15,12 +15,17 @@
   --smoky-blur: blur(5px);
 }
 
-*, *::before, *::after { font-family: 'Barlow', sans-serif !important; }
-html, body { overflow-x: hidden; }
+*, *::before, *::after {
+  font-family: 'Barlow', sans-serif !important;
+}
+
+html, body {
+  overflow-x: hidden;
+}
 
 .section {
   position: relative;
-  transition: filter 0.8s ease, opacity 0.8s ease, transform 0.8s ease;
+  transition: filter 1s ease, opacity 1s ease, transform 1s ease;
 }
 
 .section::before {
@@ -33,7 +38,7 @@ html, body { overflow-x: hidden; }
   background: var(--smoky-bg);
   backdrop-filter: var(--smoky-blur);
   opacity: 0;
-  transition: opacity 0.8s ease;
+  transition: opacity 1s ease;
   z-index: -1;
 }
 
@@ -46,7 +51,7 @@ html, body { overflow-x: hidden; }
    ========================================================== */
 .section--hero {
   position: relative;
-  height: 100vh;
+  min-height: 100vh;
   width: 100%;
   display: flex;
   align-items: center;
@@ -54,20 +59,7 @@ html, body { overflow-x: hidden; }
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-}
-
-.hero__particles { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
-
-.hero__background {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  z-index: -1;
+  padding: 3rem 1.5rem;
 }
 
 .hero {
@@ -100,7 +92,7 @@ html, body { overflow-x: hidden; }
   background: var(--smoky-bg);
   backdrop-filter: var(--smoky-blur);
   opacity: 0;
-  transition: opacity 0.8s ease;
+  transition: opacity 1s ease;
   z-index: -1;
 }
 
@@ -134,13 +126,14 @@ html, body { overflow-x: hidden; }
   text-decoration: none;
   font-weight: 600;
   border: 2px solid var(--brand);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
 }
 
 .btn.btn--outline:hover {
   color: var(--white);
   transform: translateY(-4px);
   box-shadow: 0 8px 20px rgba(7, 251, 255, 0.3);
+  background-color: rgba(7, 251, 255, 0.1);
 }
 
 /* ==========================================================
@@ -162,7 +155,7 @@ html, body { overflow-x: hidden; }
   background: var(--smoky-bg);
   backdrop-filter: var(--smoky-blur);
   opacity: 0;
-  transition: opacity 0.8s ease;
+  transition: opacity 1s ease;
   z-index: -1;
 }
 
@@ -184,7 +177,7 @@ html, body { overflow-x: hidden; }
   background: var(--smoky-bg);
   backdrop-filter: var(--smoky-blur);
   opacity: 0;
-  transition: opacity 0.8s ease;
+  transition: opacity 1s ease;
   z-index: -1;
 }
 
@@ -206,7 +199,7 @@ html, body { overflow-x: hidden; }
   background: var(--smoky-bg);
   backdrop-filter: var(--smoky-blur);
   opacity: 0;
-  transition: opacity 0.8s ease;
+  transition: opacity 1s ease;
   z-index: -1;
 }
 
@@ -235,6 +228,11 @@ html, body { overflow-x: hidden; }
   border-bottom-right-radius: 40px;
   box-shadow: var(--shadow-card);
   position: relative;
+  transition: transform 0.3s ease;
+}
+
+.about-first__content:hover {
+  transform: translateY(-4px);
 }
 
 .about-first__content::before {
@@ -247,7 +245,7 @@ html, body { overflow-x: hidden; }
   background: var(--smoky-bg);
   backdrop-filter: var(--smoky-blur);
   opacity: 0;
-  transition: opacity 0.8s ease;
+  transition: opacity 1s ease;
   z-index: -1;
 }
 
@@ -268,6 +266,11 @@ html, body { overflow-x: hidden; }
   color: #222222;
   position: relative;
   padding-left: 1.75rem;
+  transition: color 0.3s ease;
+}
+
+.about-first__list-item:hover {
+  color: var(--brand);
 }
 
 .about-first__list-item::before {
@@ -286,6 +289,7 @@ html, body { overflow-x: hidden; }
   max-width: 100%;
   border-radius: 40px;
   box-shadow: var(--shadow-card);
+  transition: transform 0.3s ease;
 }
 
 .about-first__image-container {
@@ -311,7 +315,7 @@ html, body { overflow-x: hidden; }
   background: var(--smoky-bg);
   backdrop-filter: var(--smoky-blur);
   opacity: 0;
-  transition: opacity 0.8s ease;
+  transition: opacity 1s ease;
   z-index: -1;
 }
 
@@ -333,7 +337,7 @@ html, body { overflow-x: hidden; }
   background: var(--smoky-bg);
   backdrop-filter: var(--smoky-blur);
   opacity: 0;
-  transition: opacity 0.8s ease;
+  transition: opacity 1s ease;
   z-index: -1;
 }
 
@@ -355,7 +359,7 @@ html, body { overflow-x: hidden; }
   background: var(--smoky-bg);
   backdrop-filter: var(--smoky-blur);
   opacity: 0;
-  transition: opacity 0.8s ease;
+  transition: opacity 1s ease;
   z-index: -1;
 }
 
@@ -381,6 +385,7 @@ html, body { overflow-x: hidden; }
   max-width: 100%;
   border-radius: 40px;
   box-shadow: var(--shadow-card);
+  transition: transform 0.3s ease;
 }
 
 /* ==========================================================
@@ -402,7 +407,7 @@ html, body { overflow-x: hidden; }
   background: var(--smoky-bg);
   backdrop-filter: var(--smoky-blur);
   opacity: 0;
-  transition: opacity 0.8s ease;
+  transition: opacity 1s ease;
   z-index: -1;
 }
 
@@ -424,7 +429,7 @@ html, body { overflow-x: hidden; }
   background: var(--smoky-bg);
   backdrop-filter: var(--smoky-blur);
   opacity: 0;
-  transition: opacity 0.8s ease;
+  transition: opacity 1s ease;
   z-index: -1;
 }
 
@@ -446,7 +451,7 @@ html, body { overflow-x: hidden; }
   background: var(--smoky-bg);
   backdrop-filter: var(--smoky-blur);
   opacity: 0;
-  transition: opacity 0.8s ease;
+  transition: opacity 1s ease;
   z-index: -1;
 }
 
@@ -479,6 +484,11 @@ html, body { overflow-x: hidden; }
   position: relative;
   z-index: 1;
   text-align: left;
+  transition: transform 0.3s ease;
+}
+
+.about-fourth__content:hover {
+  transform: translateY(-4px);
 }
 
 .about-fourth__content::before {
@@ -491,7 +501,7 @@ html, body { overflow-x: hidden; }
   background: var(--smoky-bg);
   backdrop-filter: var(--smoky-blur);
   opacity: 0;
-  transition: opacity 0.8s ease;
+  transition: opacity 1s ease;
   z-index: -1;
 }
 
@@ -505,6 +515,7 @@ html, body { overflow-x: hidden; }
   max-width: 100%;
   border-radius: 40px;
   box-shadow: var(--shadow-card);
+  transition: transform 0.3s ease;
 }
 
 .about-fourth__overlap-row {
@@ -519,6 +530,11 @@ html, body { overflow-x: hidden; }
   margin-left: 0;
   margin-right: auto;
   box-shadow: var(--shadow-card);
+  transition: transform 0.3s ease;
+}
+
+.about-fourth__overlap-row:hover {
+  transform: translateY(-4px);
 }
 
 .about-fourth__overlap-row::before {
@@ -531,7 +547,7 @@ html, body { overflow-x: hidden; }
   background: var(--smoky-bg);
   backdrop-filter: var(--smoky-blur);
   opacity: 0;
-  transition: opacity 0.8s ease;
+  transition: opacity 1s ease;
   z-index: -1;
 }
 
@@ -571,7 +587,7 @@ html, body { overflow-x: hidden; }
 
 @media (max-width: 768px) {
   .section--hero {
-    height: 80vh;
+    min-height: 80vh;
     padding: 2rem 1rem;
   }
   .hero__title {
@@ -624,7 +640,7 @@ html, body { overflow-x: hidden; }
 
 @media (max-width: 425px) {
   .section--hero {
-    height: 70vh;
+    min-height: 70vh;
     padding: 1.5rem 0.75rem;
   }
   .hero__title {
@@ -679,7 +695,7 @@ html, body { overflow-x: hidden; }
 
 @media (max-width: 375px) {
   .section--hero {
-    height: 60vh;
+    min-height: 60vh;
     padding: 1.2rem 0.5rem;
   }
   .hero__title {
@@ -731,7 +747,7 @@ html, body { overflow-x: hidden; }
 
 @media (max-width: 320px) {
   .section--hero {
-    height: 50vh;
+    min-height: 50vh;
     padding: 1rem 0.4rem;
   }
   .hero__title {

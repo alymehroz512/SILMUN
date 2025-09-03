@@ -251,28 +251,20 @@ html, body {
   position: relative;
   overflow: hidden;
   z-index: 1;
-  transition: color 0.4s ease;
-}
-
-.services-card__btn::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 100%;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
   background-color: var(--card-button);
-  z-index: -1;
-  transition: width 0.4s ease;
-}
-
-.services-card__btn:hover {
   color: var(--white);
 }
 
-.services-card__btn:hover::before {
-  width: 100%;
+
+
+.services-card__btn:hover {
+  transform: translateY(4px);
+  box-shadow: 0 2px 8px #234756;
+  /* background-color: rgba(7, 251, 255, 0.1); */
 }
+
+
 
 /* Responsive adjustments for specific screen sizes */
 @media (max-width: 768px) {

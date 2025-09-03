@@ -1,5 +1,5 @@
 import React from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
@@ -11,14 +11,9 @@ import SalesforceServices from './pages/SalesforceServices';
 import Contact from './pages/Contact';
 
 function App() {
-  const location = useLocation();
-  const hideNavbar = location.pathname === '/ai-services' || 
-                     location.pathname === '/devops-services' || 
-                     location.pathname === '/salesforce-services';
-
   return (
     <div>
-      {!hideNavbar && <Navbar />}
+      <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
@@ -33,4 +28,4 @@ function App() {
   );
 }
 
-export default App;
+export default App; 
