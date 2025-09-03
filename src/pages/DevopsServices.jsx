@@ -1,4 +1,5 @@
 import React from "react";
+import { motion } from "framer-motion";
 import {
   IoCodeSlashOutline,   // Pipelines / engineering work
   IoGitMergeOutline,    // CI/CD specialists
@@ -12,6 +13,51 @@ import BackgroundImage from "../assets/services/servicesSecondSectionImage.svg";
 import DevopsServicesImage1 from "../assets/services/DevopsServicesImage1.svg";
 import CardsHeroImage from "../assets/services/CardsHeroImage.png";
 
+/* ===== Framer Motion variants ===== */
+const fadeDown = {
+  hidden: { opacity: 0, y: -40, filter: "blur(6px)" },
+  visible: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: { duration: 0.6, ease: "easeOut" },
+  },
+};
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 40, filter: "blur(6px)" },
+  visible: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: { duration: 0.6, ease: "easeOut" },
+  },
+};
+
+const containerStagger = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.12, delayChildren: 0.1 },
+  },
+};
+
+const listStagger = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.1 },
+  },
+};
+
+const listItem = {
+  hidden: { opacity: 0, y: 20, filter: "blur(4px)" },
+  visible: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: { duration: 0.45, ease: "easeOut" },
+  },
+};
+
 function DevopsServices() {
   return (
     <>
@@ -24,12 +70,17 @@ function DevopsServices() {
         <div className="container">
           <div className="row">
             <div className="col-md-6">
-              <div className="devops-hero-copy">
+              <motion.div
+                className="devops-hero-copy"
+                variants={fadeDown}
+                initial="hidden"
+                animate="visible"
+              >
                 <p className="devops-hero-eyebrow mt-5">DevOps</p>
                 <h1 className="devops-hero-title mb-5">
                   Transforming operations through DevOps-driven innovation
                 </h1>
-              </div>
+              </motion.div>
             </div>
           </div>
         </div>
@@ -43,26 +94,32 @@ function DevopsServices() {
         <div className="devops-background-overlay"></div>
 
         <div className="container position-relative">
-          <div className="row justify-content-center mt-5 mb-5 align-items-stretch">
-            {/* LEFT: text */}
-            <div className="col-md-6 devops-content-left">
+          <motion.div
+            className="row justify-content-center mt-5 mb-5 align-items-stretch"
+            variants={containerStagger}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: false, amount: 0.22 }}
+          >
+            {/* LEFT: text (top -> bottom) */}
+            <motion.div className="col-md-6 devops-content-left" variants={fadeDown}>
               <h3 className="devops-subheading mt-5">
                 How Silmun Drives DevOps Success
               </h3>
 
-              <ul className="bullet-list">
-                <li className="bullet-item">
+              <motion.ul className="bullet-list" variants={listStagger}>
+                <motion.li className="bullet-item" variants={listItem}>
                   <div className="bullet-icon"><IoPersonAddOutline /></div>
                   <div className="bullet-content">
-                    <h4>Right Talent, Real Impact</h4>
+                    <h4>Right Talent & Real Impact</h4>
                     <p>
                       At Silmun, we support DevOps success by delivering the right
                       talent and flexible solutions to match your needs.
                     </p>
                   </div>
-                </li>
+                </motion.li>
 
-                <li className="bullet-item">
+                <motion.li className="bullet-item" variants={listItem}>
                   <div className="bullet-icon"><IoGitMergeOutline /></div>
                   <div className="bullet-content">
                     <h4>Roles That Drive Efficiency</h4>
@@ -72,9 +129,9 @@ function DevopsServices() {
                       drive efficiency and innovation.
                     </p>
                   </div>
-                </li>
+                </motion.li>
 
-                <li className="bullet-item">
+                <motion.li className="bullet-item" variants={listItem}>
                   <div className="bullet-icon"><IoCubeOutline /></div>
                   <div className="bullet-content">
                     <h4>Staffing Your Way</h4>
@@ -84,9 +141,9 @@ function DevopsServices() {
                       project team.
                     </p>
                   </div>
-                </li>
+                </motion.li>
 
-                <li className="bullet-item">
+                <motion.li className="bullet-item" variants={listItem}>
                   <div className="bullet-icon"><IoRocketSharp /></div>
                   <div className="bullet-content">
                     <h4>Beyond Placement</h4>
@@ -95,9 +152,9 @@ function DevopsServices() {
                       talent that strengthens every stage of your DevOps journey.
                     </p>
                   </div>
-                </li>
+                </motion.li>
 
-                <li className="bullet-item">
+                <motion.li className="bullet-item" variants={listItem}>
                   <div className="bullet-icon"><IoCodeSlashOutline /></div>
                   <div className="bullet-content">
                     <h4>From Pipelines to Scale</h4>
@@ -106,12 +163,12 @@ function DevopsServices() {
                       operations for long-term success.
                     </p>
                   </div>
-                </li>
-              </ul>
-            </div>
+                </motion.li>
+              </motion.ul>
+            </motion.div>
 
-            {/* RIGHT: image (matches content height + hover zoom) */}
-            <div className="col-md-6 devops-img-col">
+            {/* RIGHT: image (bottom -> top) */}
+            <motion.div className="col-md-6 devops-img-col" variants={fadeUp}>
               <div className="devops-image-wrap">
                 <img
                   src={DevopsServicesImage1}
@@ -119,8 +176,8 @@ function DevopsServices() {
                   className="devops-image"
                 />
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
       </section>
     </>

@@ -161,6 +161,28 @@ html, body {
   z-index: 0;
 }
 
+/* NEW: Intro above cards */
+.services-intro {
+  max-width: 900px;
+  margin: 0 auto 1rem;
+  text-align: center;
+}
+
+.services-intro__title {
+  color: #222222;
+  font-size: 2.2rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem 0;
+}
+
+.services-intro__desc {
+  color: #222222;
+  font-size: 1.06rem;
+  line-height: 1.7;
+  margin: 0 auto;
+  opacity: 0.92;
+}
+
 .services-vertical-line {
   position: absolute;
   left: 50%;
@@ -178,7 +200,7 @@ html, body {
   width: 45%;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
   position: relative;
-  border-radius: 40px;
+  border-radius: 18px;
   text-align: left;
 }
 
@@ -213,7 +235,7 @@ html, body {
   width: 60px;
   height: 60px;
   background-color: #234756;
-  border-radius: 10px;
+  border-radius: 14px;
   padding: 10px;
   object-fit: contain;
   margin-right: 1rem;
@@ -222,8 +244,8 @@ html, body {
 .services-card__number {
   color: #2347561A;
   font-size: 4rem;
-  font-weight: bold;
   line-height: 1;
+  font-weight: bolder;
 }
 
 .services-card__subheading {
@@ -233,7 +255,7 @@ html, body {
 }
 
 .services-card__desc {
-  color: #6C6C6C;
+  color: #222222;
   font-size: 1rem;
   line-height: 1.5;
   margin-bottom: 1rem;
@@ -256,113 +278,71 @@ html, body {
   color: var(--white);
 }
 
-
-
 .services-card__btn:hover {
   transform: translateY(4px);
   box-shadow: 0 2px 8px #234756;
-  /* background-color: rgba(7, 251, 255, 0.1); */
 }
 
-
-
-/* Responsive adjustments for specific screen sizes */
+/* Responsive */
 @media (max-width: 768px) {
   .section--hero {
     height: 80vh;
     padding: 2rem 1rem;
   }
-  .hero__title {
-    font-size: 2rem;
-  }
-  .hero__subtitle {
-    font-size: 1.1rem;
-  }
+  .hero__title { font-size: 2rem; }
+  .hero__subtitle { font-size: 1.1rem; }
+
   .services-section--cards {
     padding: 2rem 1rem;
     margin-top: 2rem;
     margin-bottom: 2rem;
   }
+
+  .services-intro__title { font-size: 1.8rem; }
+  .services-intro__desc { font-size: 1rem; }
+
   .services-card {
     width: 100%;
     float: none;
     text-align: left;
     margin-bottom: 2rem;
   }
-  .services-vertical-line {
-    display: none;
-  }
-  .services-card__number {
-    font-size: 2.5rem;
-  }
-  .services-card__subheading {
-    font-size: 1.3rem;
-  }
-  .services-card__icon {
-    width: 50px;
-    height: 50px;
-  }
+  .services-vertical-line { display: none; }
+  .services-card__number { font-size: 2.5rem; }
+  .services-card__subheading { font-size: 1.3rem; }
+  .services-card__icon { width: 50px; height: 50px; }
 }
 
 @media (max-width: 425px) {
-  .section--hero {
-    height: 70vh;
-    padding: 1.5rem 0.75rem;
-  }
-  .hero__title {
-    font-size: 1.8rem;
-  }
-  .hero__subtitle {
-    font-size: 1rem;
-  }
-  .services-section--cards {
-    padding: 1.5rem 0.75rem;
-    margin-top: 1.5rem;
-    margin-bottom: 1.5rem;
-  }
-  .services-card__subheading {
-    font-size: 1.2rem;
-  }
+  .section--hero { height: 70vh; padding: 1.5rem 0.75rem; }
+  .hero__title { font-size: 1.8rem; }
+  .hero__subtitle { font-size: 1rem; }
+
+  .services-section--cards { padding: 1.5rem 0.75rem; margin-top: 1.5rem; margin-bottom: 1.5rem; }
+
+  .services-intro__title { font-size: 1.6rem; }
+  .services-intro__desc { font-size: 0.98rem; }
+
+  .services-card__subheading { font-size: 1.2rem; }
 }
 
 @media (max-width: 375px) {
-  .section--hero {
-    height: 60vh;
-    padding: 1.2rem 0.5rem;
-  }
-  .hero__title {
-    font-size: 1.6rem;
-  }
-  .hero__subtitle {
-    font-size: 0.9rem;
-  }
-  .services-section--cards {
-    padding: 1.2rem 0.5rem;
-    margin-top: 1.2rem;
-    margin-bottom: 1.2rem;
-  }
-  .services-card__subheading {
-    font-size: 1.1rem;
-  }
+  .section--hero { height: 60vh; padding: 1.2rem 0.5rem; }
+  .hero__title { font-size: 1.6rem; }
+  .hero__subtitle { font-size: 0.9rem; }
+
+  .services-section--cards { padding: 1.2rem 0.5rem; margin-top: 1.2rem; margin-bottom: 1.2rem; }
+
+  .services-intro__title { font-size: 1.45rem; }
 }
 
 @media (max-width: 320px) {
-  .section--hero {
-    height: 50vh;
-    padding: 1rem 0.4rem;
-  }
-  .hero__title {
-    font-size: 1.4rem;
-  }
-  .hero__subtitle {
-    font-size: 0.8rem;
-  }
-  .services-section--cards {
-    padding: 1rem 0.4rem;
-    margin-top: 1rem;
-    margin-bottom: 1rem;
-  }
-  .services-card__subheading {
-    font-size: 1rem;
-  }
+  .section--hero { height: 50vh; padding: 1rem 0.4rem; }
+  .hero__title { font-size: 1.4rem; }
+  .hero__subtitle { font-size: 0.8rem; }
+
+  .services-section--cards { padding: 1rem 0.4rem; margin-top: 1rem; margin-bottom: 1rem; }
+
+  .services-intro__title { font-size: 1.35rem; }
+  .services-card__subheading { font-size: 1rem; }
 }

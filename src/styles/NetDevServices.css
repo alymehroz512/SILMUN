@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700&display=block');
+
+/* Variables (shared palette) */
+:root {
+  --brand: #07FBFF;
+  --ink-900: #0b1b24;
+  --ink-700: #3b5462;
+  --ink-600: #6C6C6C;
+  --white: #fff;
+  --shadow-strong: 0 18px 50px rgba(0, 0, 0, 0.18);
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.07);
+  --shadow-card-hover: 0 16px 38px rgba(0, 0, 0, 0.12);
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --smoky-bg: rgba(7, 251, 255, 0.1);
+  --smoky-blur: blur(5px);
+  --card-button: #234756;
+  --card-button-hover: #222222;
+  --hero-gradient: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.65) 100%);
+}
+
+/* ============= HERO (matches other pages) ============= */
+.netdev-hero {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 70vh;
+  padding: 6rem 1.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.netdev-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--hero-gradient);
+}
+
+.netdev-hero-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+}
+
+.netdev-hero-eyebrow {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 500;
+  font-size: 29px;        /* eyebrow size */
+  color: var(--brand);    /* #07FBFF */
+  margin: 0 0 0.5rem 0;
+  text-transform: uppercase;
+}
+
+.netdev-hero-title {
+  font-family: 'Barlow', sans-serif;
+  color: var(--white);
+  font-size: 52px;        /* set 65px if you want larger */
+  line-height: 1.08;
+  margin: 0;
+  font-weight: lighter;
+}
+
+/* ============= CONTENT SECTION ============= */
+.netdev-section {
+  position: relative;
+  padding: 4rem 1.5rem;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+}
+
+.netdev-background-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: #F2F2F24D;
+  opacity: 0.1;
+  z-index: -1;
+}
+
+.netdev-subheading {
+  font-size: 2rem;
+  color: #234756;
+  margin-bottom: 1.5rem;
+  font-family: 'Barlow', sans-serif;
+  text-align: left;
+}
+
+/* Bullets (shared look) */
+.bullet-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  min-height: 100%;
+}
+
+.bullet-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+}
+
+.bullet-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: var(--card-button);
+  margin-right: 1rem;
+}
+
+.bullet-content h4 {
+  font-size: 1.4rem;
+  color: #234756;
+  margin-bottom: 0.5rem;
+  font-family: 'Barlow', sans-serif;
+}
+
+.bullet-content p {
+  font-size: 1.1rem;
+  color: var(--ink-600);
+  line-height: 1.6;
+  font-family: 'Barlow', sans-serif;
+}
+
+/* ============= Image column: match height + hover zoom ============= */
+.netdev-img-col {
+  display: flex;
+}
+
+.netdev-image-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;           /* clip zoom */
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.netdev-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;          /* crop to fill */
+  transform: scale(1);
+  transition: transform 0.5s ease;
+  will-change: transform;
+}
+
+.netdev-image-wrap:hover .netdev-image {
+  transform: scale(1.08);
+}
+
+/* ============= Responsive ============= */
+@media (max-width: 1200px) {
+  .netdev-hero-title { font-size: 56px; }
+}
+
+@media (max-width: 992px) {
+  .netdev-hero { min-height: 60vh; padding: 5rem 1.25rem; }
+  .netdev-hero-title { font-size: 48px; }
+  .netdev-hero-eyebrow { font-size: 24px; }
+}
+
+@media (max-width: 768px) {
+  .netdev-section { padding: 2rem 1rem; }
+  .netdev-subheading { font-size: 1.8rem; }
+
+  .bullet-item { flex-direction: row; text-align: left; }
+  .bullet-icon { margin-right: 1rem; width: 36px; height: 36px; font-size: 1.8rem; }
+  .bullet-content h4 { font-size: 1.2rem; }
+  .bullet-content p { font-size: 1rem; }
+
+  .netdev-hero-title { font-size: 40px; }
+  .netdev-hero-eyebrow { font-size: 22px; }
+
+  /* On small screens, columns stack so let image size naturally */
+  .netdev-image { height: auto; }
+}
+
+@media (max-width: 576px) {
+  .netdev-hero { min-height: 55vh; padding: 4rem 1rem; }
+  .netdev-hero-title { font-size: 34px; }
+  .netdev-hero-eyebrow { font-size: 20px; }
+}
+
+@media (max-width: 425px) {
+  .netdev-subheading { font-size: 1.6rem; }
+}
+
+@media (max-width: 375px) {
+  .netdev-subheading { font-size: 1.4rem; }
+}
+
+@media (max-width: 320px) {
+  .netdev-subheading { font-size: 1.2rem; }
+}

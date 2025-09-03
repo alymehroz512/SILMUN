@@ -18,6 +18,7 @@ function Services() {
   const heroRef = useRef(null);
   const heroInView = useInView(heroRef, { once: false, margin: "-20% 0px" });
   const heroControls = useAnimation();
+
   // Refs and animation controls for fourth section
   const fourthSectionRef = useRef(null);
   const fourthSectionInView = useInView(fourthSectionRef, { margin: "-100px" });
@@ -32,11 +33,13 @@ function Services() {
     hidden: { opacity: 0, y: 100, filter: "blur(5px)" },
     visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.8, ease: "easeOut" } },
   };
+
   // Animation variants for fourth section
   const fourthSectionVariants = {
     hidden: { opacity: 0, y: 50 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } },
   };
+
   // Animation variants for cards
   const cardVariantsLeft = {
     hidden: { opacity: 0, x: -100 },
@@ -113,21 +116,42 @@ function Services() {
           </motion.div>
         </div>
       </section>
-      {/* FOURTH SECTION */}
+
+      {/* CARDS SECTION */}
       <section className="services-section services-section--cards" ref={fourthSectionRef}>
         <div
           className="services-cards__background"
           style={{ backgroundImage: `url(${ThirdSectionBackgroundImage})` }}
         ></div>
         <div className="container">
+          {/* NEW: Section heading + description (centered) */}
           <motion.div
-            className="row justify-content-center mt-5 mb-5"
+            className="row justify-content-center"
+            variants={fourthSectionVariants}
+            initial="hidden"
+            animate={fourthSectionControls}
+          >
+            <div className="col-12">
+              <div className="services-intro text-center">
+                <h2 className="services-intro__title">Our Services</h2>
+                <p className="services-intro__desc">
+                  Explore how Silmun helps teams ship faster and smarter. From AI and DevOps to Salesforce,
+                  ServiceNow, MERN, UI/UX, .NET, and E-Commerce, our specialists plug into your workflow,
+                  adapt to your goals, and scale with your growth.
+                </p>
+              </div>
+            </div>
+          </motion.div>
+
+          <motion.div
+            className="row justify-content-center mt-4 mb-5"
             variants={fourthSectionVariants}
             initial="hidden"
             animate={fourthSectionControls}
           >
             <div className="col-12 position-relative">
               <div className="services-vertical-line"></div>
+
               {/* Card 1 - AI (Left) */}
               <motion.div
                 className="services-card services-card--left"
@@ -157,6 +181,7 @@ function Services() {
                   </Link>
                 </div>
               </motion.div>
+
               {/* Card 2 - DevOps (Right) */}
               <motion.div
                 className="services-card services-card--right"
@@ -186,6 +211,7 @@ function Services() {
                   </Link>
                 </div>
               </motion.div>
+
               {/* Card 3 - Salesforce (Left) */}
               <motion.div
                 className="services-card services-card--left"
@@ -215,6 +241,7 @@ function Services() {
                   </Link>
                 </div>
               </motion.div>
+
               {/* Card 4 - ServiceNow (Right) */}
               <motion.div
                 className="services-card services-card--right"
@@ -239,11 +266,12 @@ function Services() {
                     incident management, workflow optimization, and custom
                     application development to enhance enterprise efficiency.
                   </p>
-                  <Link to="#" className="services-card__btn">
+                  <Link to="/servicenow-services" className="services-card__btn">
                     Read More
                   </Link>
                 </div>
               </motion.div>
+
               {/* Card 5 - MERN Stack (Left) */}
               <motion.div
                 className="services-card services-card--left"
@@ -270,11 +298,12 @@ function Services() {
                     efficiency. Every project is executed with modern web
                     standards in mind for robust and long-term viability.
                   </p>
-                  <Link to="#" className="services-card__btn">
+                  <Link to="/stack-services" className="services-card__btn">
                     Read More
                   </Link>
                 </div>
               </motion.div>
+
               {/* Card 6 - UI/UX (Right) */}
               <motion.div
                 className="services-card services-card--right"
@@ -299,11 +328,12 @@ function Services() {
                     functionality to deliver seamless, responsive experiences
                     aligned with your business goals.
                   </p>
-                  <Link to="#" className="services-card__btn">
+                  <Link to="/uiux-services" className="services-card__btn">
                     Read More
                   </Link>
                 </div>
               </motion.div>
+
               {/* Card 7 - .NET Development (Left) */}
               <motion.div
                 className="services-card services-card--left"
@@ -331,11 +361,12 @@ function Services() {
                     reliability and flexibility to adapt to evolving business
                     needs.
                   </p>
-                  <Link to="#" className="services-card__btn">
+                  <Link to="/netdev-services" className="services-card__btn">
                     Read More
                   </Link>
                 </div>
               </motion.div>
+
               {/* Card 8 - E-Commerce (Right) */}
               <motion.div
                 className="services-card services-card--right"
@@ -362,7 +393,7 @@ function Services() {
                     user expectations but also drive conversion and enhance brand
                     consistency.
                   </p>
-                  <Link to="#" className="services-card__btn">
+                  <Link to="/ecom-services" className="services-card__btn">
                     Read More
                   </Link>
                 </div>
