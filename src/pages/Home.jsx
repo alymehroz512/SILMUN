@@ -206,10 +206,10 @@ function Home() {
           style={{ y: parallaxY }}
         >
           <motion.div className="row justify-content-start hero__row mt-5 mb-5" variants={containerVariants}>
-            <motion.div className="col-12 col-md-12 hero__col hero__col--content text-start" variants={itemVariants}>
+            <motion.div className="col-12 col-md-8 hero__col hero__col--content text-start" variants={itemVariants}>
               <motion.h1 className="hero__title text-uppercase mt-5" variants={itemVariants}>
-                <span style={{ color: "#fff" }}>
-                  Empowering Businesses with <br />
+                <span style={{ color: "#fff" , fontWeight: 'lighter' }}>
+                  Empowering Businesses<br />with
                 </span>{" "}
                 <span className="hero__brand">
                   <TypeAnimation
@@ -217,7 +217,7 @@ function Home() {
                     wrapper="span"
                     cursor={true}
                     repeat={Infinity}
-                    style={{ color: "#07FBFF" }}
+                    style={{ color: "#07FBFF" , fontWeight: 'lighter' }}
                   />
                 </span>
               </motion.h1>
