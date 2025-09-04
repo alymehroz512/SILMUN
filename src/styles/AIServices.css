@@ -87,7 +87,7 @@
 
 /* ============= NEW: Duo Row ============= */
 .ai-duo-row { margin-top: 2rem; gap: 1.5rem 0; align-items: flex-start; }
-.ai-duo-title { color: #222222; margin-top: .25rem; }
+.ai-duo-title { color: #222222; margin-top: 0.25rem; font-size: 60px; }
 
 /* Right column becomes a vertical stack with a left border */
 .ai-cards-col {
@@ -154,3 +154,5 @@
 @media (max-width: 425px) { .ai-subheading { font-size: 1.6rem; } }
 @media (max-width: 375px) { .ai-subheading { font-size: 1.4rem; } }
 @media (max-width: 320px) { .ai-subheading { font-size: 1.2rem; } }
+
+

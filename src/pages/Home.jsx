@@ -3,8 +3,8 @@ import { Link } from "react-router-dom";
 import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
 import useEmblaCarousel from "embla-carousel-react";
-import Autoplay from "embla-carousel-autoplay";
-import { FiChevronLeft, FiChevronRight } from "react-icons/fi"; // ⬅️ NEW
+import AutoScroll from "embla-carousel-auto-scroll";
+import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import "../styles/Home.css";
 
 import HomeHeroImage from "../assets/home/heroSection.png";
@@ -96,109 +96,103 @@ function Home() {
     },
   ];
 
-  const recruitmentSolutions = [
-    { title: "IT Staffing Services", icon: RS1 },
-    { title: "Technical Talent Acquisition", icon: RS2 },
-    { title: "Executive Search (CTO, CIO, etc.)", icon: RS3 },
-    { title: "Contract & Remote Hiring", icon: RS4 },
-    { title: "Freelance & Project-Based", icon: RS5 },
-    { title: "Staff Augmentation", icon: RS6 },
-    { title: "Recruitment Process Outsourcing (RPO)", icon: RS7 },
-    { title: "Offshore / Nearshore Hiring Solutions", icon: RS8 },
-  ];
+  // const recruitmentSolutions = [
+  //   { title: "IT Staffing Services", icon: RS1 },
+  //   { title: "Technical Talent Acquisition", icon: RS2 },
+  //   { title: "Executive Search (CTO, CIO, etc.)", icon: RS3 },
+  //   { title: "Contract & Remote Hiring", icon: RS4 },
+  //   { title: "Freelance & Project-Based", icon: RS5 },
+  //   { title: "Staff Augmentation", icon: RS6 },
+  //   { title: "Recruitment Process Outsourcing (RPO)", icon: RS7 },
+  //   { title: "Offshore / Nearshore Hiring Solutions", icon: RS8 },
+  // ];
 
   const keywords = ["INNOVATIVE", "RELIABLE", "EFFICIENT", "COST EFFECTIVE"];
 
-  // Motion variants
+  /* ===== Zoom-In Variants (for non-carousel sections only) ===== */
   const containerVariants = {
     hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.2, delayChildren: 0.3 },
-    },
+    visible: { opacity: 1, transition: { staggerChildren: 0.15, delayChildren: 0.15 } },
   };
-
   const itemVariants = {
-    hidden: { opacity: 0, y: 50, filter: "blur(5px)" },
-    visible: {
-      opacity: 1,
-      y: 0,
-      filter: "blur(0px)",
-      transition: { duration: 0.8, ease: [0.6, -0.05, 0.01, 0.99] },
-    },
-  };
-
-  const heroVariants = {
-    hidden: { opacity: 0, scale: 0.95, filter: "blur(5px)" },
+    hidden: { opacity: 0, scale: 0.86, filter: "blur(4px)" },
     visible: {
       opacity: 1,
       scale: 1,
       filter: "blur(0px)",
-      transition: { duration: 1, ease: "easeOut", staggerChildren: 0.2 },
+      transition: { duration: 0.6, ease: [0.2, 0.8, 0.2, 1] },
     },
   };
-
-  const scrollVariants = {
-    hidden: { opacity: 0, y: 100 },
+  const heroVariants = {
+    hidden: { opacity: 0, scale: 0.9, filter: "blur(6px)" },
     visible: {
       opacity: 1,
-      y: 0,
-      transition: { duration: 0.8, ease: [0.4, 0, 0.2, 1] },
+      scale: 1,
+      filter: "blur(0px)",
+      transition: { duration: 0.8, ease: "easeOut", when: "beforeChildren", staggerChildren: 0.12 },
     },
   };
 
-  // Refs for scroll/view
+  // Refs / inView
   const heroRef = useRef(null);
   const firstSectionRef = useRef(null);
   const industriesRef = useRef(null);
-  const recruitmentRef = useRef(null);
+  // const recruitmentRef = useRef(null);
 
   const heroInView = useInView(heroRef, { once: false, margin: "-10% 0px" });
   const firstSectionInView = useInView(firstSectionRef, { once: false, margin: "-10% 0px" });
   const industriesInView = useInView(industriesRef, { once: false, margin: "-10% 0px" });
-  const recruitmentInView = useInView(recruitmentRef, { once: false, margin: "-10% 0px" });
+  // const recruitmentInView = useInView(recruitmentRef, { once: false, margin: "-10% 0px" });
 
-  // Parallax
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start end", "end start"],
-  });
+  // Parallax for hero
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start end", "end start"] });
   const parallaxY = useTransform(scrollYProgress, [0, 1], [0, -50]);
 
-  // Embla + Autoplay (continuous)
-  const autoplay = useRef(
-    Autoplay({
-      delay: 2000,
+  const autoScroll = useRef(
+    AutoScroll({
+      speed: 1.6,
+      direction: "backward",   // 👈 move right → left
       stopOnMouseEnter: true,
-      stopOnInteraction: false, // keep running after clicks/drags
+      stopOnInteraction: false,
+      startOnInit: true,
     })
   );
 
   const [emblaRef, emblaApi] = useEmblaCarousel(
-    { loop: true, slidesToScroll: 1, align: "start" },
-    [autoplay.current]
+    {
+      loop: true,
+      align: "start",
+      dragFree: true, // smooth continuous glide
+    },
+    [autoScroll.current]
   );
 
-  // Handlers for next/prev
-  const scrollPrev = useCallback(() => {
+  // Controls mapped to visual direction:
+  const handleNext = useCallback(() => {
     if (!emblaApi) return;
-    emblaApi.scrollPrev();
-    autoplay.current && autoplay.current.reset();
+    autoScroll.current?.stop?.();
+    emblaApi.scrollNext(); // opposite of auto direction
+    autoScroll.current?.play && setTimeout(() => autoScroll.current.play(), 400);
   }, [emblaApi]);
 
-  const scrollNext = useCallback(() => {
+  const handlePrev = useCallback(() => {
     if (!emblaApi) return;
-    emblaApi.scrollNext();
-    autoplay.current && autoplay.current.reset();
+    autoScroll.current?.stop?.();
+    emblaApi.scrollPrev(); // same as auto direction (right→left)
+    autoScroll.current?.play && setTimeout(() => autoScroll.current.play(), 400);
   }, [emblaApi]);
 
+  // Pause auto-scroll if the section isn't in view (optional; smoother on some GPUs)
   useEffect(() => {
-    if (emblaApi && industriesInView) emblaApi.reInit();
-  }, [emblaApi, industriesInView]);
+    const plugin = autoScroll.current;
+    if (!plugin?.play || !plugin?.stop) return;
+    if (industriesInView) plugin.play();
+    else plugin.stop();
+  }, [industriesInView]);
 
   return (
     <>
-      {/* HERO SECTION */}
+      {/* HERO */}
       <section
         className="section section--hero"
         style={{ backgroundImage: `url(${HomeHeroImage})` }}
@@ -211,14 +205,8 @@ function Home() {
           variants={heroVariants}
           style={{ y: parallaxY }}
         >
-          <motion.div
-            className="row justify-content-start hero__row mt-5 mb-5"
-            variants={containerVariants}
-          >
-            <motion.div
-              className="col-12 col-md-12 hero__col hero__col--content text-start"
-              variants={itemVariants}
-            >
+          <motion.div className="row justify-content-start hero__row mt-5 mb-5" variants={containerVariants}>
+            <motion.div className="col-12 col-md-12 hero__col hero__col--content text-start" variants={itemVariants}>
               <motion.h1 className="hero__title text-uppercase mt-5" variants={itemVariants}>
                 <span style={{ color: "#fff" }}>
                   Empowering Businesses with <br />
@@ -241,16 +229,10 @@ function Home() {
                 <div className="hero__keywords-inline d-none d-sm-flex align-items-center gap-2 flex-wrap flex-lg-nowrap">
                   {["INNOVATIVE", "RELIABLE", "EFFICIENT", "COST EFFECTIVE"].map((keyword, index) => (
                     <React.Fragment key={index}>
-                      <motion.span
-                        className="hero__badge"
-                        style={{ marginTop: "-3px", color: "#fff" }}
-                        variants={itemVariants}
-                      >
+                      <motion.span className="hero__badge" style={{ marginTop: "-3px", color: "#fff" }} variants={itemVariants}>
                         {keyword}
                       </motion.span>
-                      {index < keywords.length - 1 && (
-                        <div className="vr hero__vr" style={{ backgroundColor: "#07FBFF" }}></div>
-                      )}
+                      {index < keywords.length - 1 && <div className="vr hero__vr" style={{ backgroundColor: "#07FBFF" }}></div>}
                     </React.Fragment>
                   ))}
                 </div>
@@ -272,7 +254,7 @@ function Home() {
         </motion.div>
       </section>
 
-      {/* FIRST SECTION: OUR PRESENCE */}
+      {/* OUR PRESENCE */}
       <section
         className="section section--first"
         ref={firstSectionRef}
@@ -302,7 +284,7 @@ function Home() {
                   <motion.div
                     className="presence__image-wrapper"
                     variants={itemVariants}
-                    whileHover={{ scale: 1.1, rotate: 5 }}
+                    whileHover={{ scale: 1.08, rotate: 3 }}
                   >
                     <motion.img
                       src={country.img}
@@ -321,7 +303,7 @@ function Home() {
         </motion.div>
       </section>
 
-      {/* INDUSTRIES WE SERVE */}
+      {/* INDUSTRIES — Carousel (no on-scroll animations inside) */}
       <section className="section section--industries" ref={industriesRef}>
         <motion.div
           className="container industries"
@@ -329,64 +311,52 @@ function Home() {
           animate={industriesInView ? "visible" : "hidden"}
           variants={containerVariants}
         >
-          <motion.header className="industries__header text-center mb-5" variants={itemVariants}>
+          <motion.header className="industries__header text-center mb-3" variants={itemVariants}>
             <motion.h1 className="industries__title" style={{ color: "#222222" }} variants={itemVariants}>
               Industries We Serve
             </motion.h1>
             <motion.p className="industries__description" style={{ color: "#6C6C6C" }} variants={itemVariants}>
               At Silmun, we provide tailored recruitment and technology solutions across industries,
-              streamlining hiring and enhancing operations. Our expertise drives innovation, growth,
-              and long-term success.
+              streamlining hiring and enhancing operations.
             </motion.p>
           </motion.header>
 
-          <div className="industries__carousel mt-5 mb-4" ref={emblaRef}>
+          {/* Embla viewport */}
+          <div className="industries__carousel mt-4 mb-3" ref={emblaRef}>
             <div className="industries__carousel-container">
               {industries.map((industry, i) => (
-                <motion.div
-                  className="industries__carousel-slide"
-                  key={i}
-                  initial="hidden"
-                  animate={industriesInView ? "visible" : "hidden"}
-                  variants={scrollVariants}
-                  whileHover={{ scale: 1.05 }}
-                >
+                <div className="industries__carousel-slide" key={i}>
                   <div className="industries__item">
-                    <motion.div
+                    <div
                       className="industries__item-bg"
                       style={{ backgroundImage: `url(${industry.image})` }}
-                      variants={itemVariants}
-                    ></motion.div>
-                    <motion.div className="industries__item-content" variants={containerVariants}>
-                      <motion.h3 className="industries__item-title" variants={itemVariants}>
-                        {industry.name}
-                      </motion.h3>
-                      <motion.p className="industries__item-text" variants={itemVariants}>
-                        {industry.description}
-                      </motion.p>
-                    </motion.div>
+                    ></div>
+                    <div className="industries__item-content">
+                      <h3 className="industries__item-title">{industry.name}</h3>
+                      <p className="industries__item-text">{industry.description}</p>
+                    </div>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
 
-          {/* ⬇️ NEW: Carousel Controls (below the carousel) */}
+          {/* Prev/Next controls (icons + text) */}
           <div className="industries__controls">
-            <button className="industries__btn" onClick={scrollPrev} aria-label="Previous">
+            <button className="industries__btn" onClick={handlePrev} aria-label="Previous">
               <FiChevronLeft className="industries__btn-icon" />
-              <span>Previous</span>
+              {/* <span>Previous</span> */}
             </button>
-            <button className="industries__btn" onClick={scrollNext} aria-label="Next">
-              <span>Next</span>
+            <button className="industries__btn" onClick={handleNext} aria-label="Next">
+              {/* <span>Next</span> */}
               <FiChevronRight className="industries__btn-icon" />
             </button>
           </div>
         </motion.div>
       </section>
 
-      {/* RECRUITMENT SOLUTIONS */}
-      <section className="section section--recruitment" ref={recruitmentRef}>
+      {/* RECRUITMENT SOLUTIONS (no icon spin) */}
+      {/* <section className="section section--recruitment" ref={recruitmentRef}>
         <motion.div
           className="container recruitment"
           initial="hidden"
@@ -406,13 +376,9 @@ function Home() {
                   variants={itemVariants}
                   whileHover={{ scale: 1.05, boxShadow: "0 16px 38px rgba(0, 0, 0, 0.12)" }}
                 >
-                  <motion.div
-                    className="recruitment-card__icon"
-                    variants={itemVariants}
-                    whileHover={{ rotate: 360, transition: { duration: 0.5 } }}
-                  >
-                    <motion.img src={item.icon} alt={`${item.title} icon`} variants={itemVariants} />
-                  </motion.div>
+                  <div className="recruitment-card__icon">
+                    <img src={item.icon} alt={`${item.title} icon`} />
+                  </div>
                   <motion.h5 className="recruitment-card__title" variants={itemVariants}>
                     {item.title}
                   </motion.h5>
@@ -421,7 +387,7 @@ function Home() {
             ))}
           </motion.div>
         </motion.div>
-      </section>
+      </section> */}
     </>
   );
 }

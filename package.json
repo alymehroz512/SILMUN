@@ -15,6 +15,7 @@
     "@react-three/fiber": "^9.3.0",
     "bootstrap": "^5.3.7",
     "emailjs-com": "^3.2.0",
+    "embla-carousel-auto-scroll": "^8.6.0",
     "embla-carousel-autoplay": "^8.6.0",
     "embla-carousel-react": "^8.6.0",
     "framer-motion": "^12.23.12",

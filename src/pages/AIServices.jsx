@@ -151,10 +151,10 @@ function AIServices() {
           {/* CONTENT (Row 2 - NEW) */}
           <div className="row ai-duo-row">
             {/* LEFT: new heading */}
-            <div className="col-md-6">
-              <h3 className="ai-subheading ai-duo-title">
-                Driving Innovation and Growth through Artificial Intelligence
-              </h3>
+            <div className="col-md-6 ai-duo-col-left-sticky">
+              <p className="ai-subheading ai-duo-title">
+                Driving Innovation and Growth <br /> through Artificial Intelligence
+              </p>
             </div>
 
             {/* RIGHT: rows with scroll reveal + hr separators */}
