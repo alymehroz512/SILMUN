@@ -122,7 +122,7 @@ function Services() {
                 style={{ color: "#fff", fontSize: "52px" }}
                 variants={bottomToTop}
               >
-                Smart solutions. Seamless delivery. Measurable <br /> impact
+                Smart solutions, Seamless delivery and Measurable impact
               </motion.h1>
             </motion.div>
           </motion.div>

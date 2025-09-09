@@ -26,6 +26,16 @@ import Country4 from "../assets/home/Country4.png";
 import Country5 from "../assets/home/Country5.png";
 import Country6 from "../assets/home/Country6.png";
 
+/* ===== NEW IMPORTS FOR SERVICES ===== */
+import ServiceBackgroundImage from "../assets/home/ServiceBackgroundImage.png";
+import SF from "../assets/home/SF.png";
+import Figma from "../assets/home/Figma.png";
+import SN from "../assets/home/SN.png";
+import Net from "../assets/home/Net.png";
+import Dops from "../assets/home/Dops.png";
+import AI from "../assets/home/AI.png";
+import Ecom from "../assets/home/Ecom.png";
+
 function Home() {
   const presence = [
     { name: "USA", img: Country1, alt: "USA flag" },
@@ -47,7 +57,18 @@ function Home() {
     { name: "AI Driven Solutions", image: CarouselImage8, description: "Leveraging AI technology to optimize business operations with data-driven insights, automation, and intelligent decision-making for growth." },
   ];
 
-  const keywords = ["INNOVATIVE", "RELIABLE", "EFFICIENT", "COST EFFECTIVE"];
+  /* ===== NEW: SERVICES (logo ticker) ===== */
+  const services = [
+    { name: "Salesforce", img: SF, to: "/services/salesforce-services" },
+    { name: "UI/UX (Figma)", img: Figma, to: "/services/uiux-services" },
+    { name: "ServiceNow", img: SN, to: "/services/servicenow-services" },
+    { name: ".NET", img: Net, to: "/services/netdev-services" },
+    { name: "DevOps", img: Dops, to: "/services/devops-services" },
+    { name: "AI/ML", img: AI, to: "/services/ai-services" },
+    { name: "E-commerce", img: Ecom, to: "/services/ecom-services" },
+  ];
+
+  // const keywords = ["INNOVATIVE", "RELIABLE", "EFFICIENT", "COST EFFECTIVE"];
 
   // ===== Anim variants
   const containerVariants = { hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.15, delayChildren: 0.15 } } };
@@ -99,22 +120,14 @@ function Home() {
         <motion.div className="container-xxl home-hero" initial="hidden" animate={heroInView ? "visible" : "hidden"} variants={heroVariants} style={{ y: parallaxY }}>
           <motion.div className="row justify-content-start home-hero__row g-3" variants={containerVariants}>
             <motion.div className="col-12 col-md-10 col-lg-9 home-hero__col text-start d-flex flex-column justify-content-center" variants={itemVariants}>
-              <motion.h1 className="home-hero__title text-uppercase"
-                variants={itemVariants}
-                style={{marginTop: '7rem'}}
-              >
+              <motion.h1 className="home-hero__title text-uppercase" variants={itemVariants} style={{ marginTop: "7rem" }}>
                 <span className="home-hero__title-light">
                   Empowering Businesses
                   <br />
                   with
                 </span>{" "}
                 <span className="home-hero__brand">
-                  <TypeAnimation
-                    sequence={["Exceptional Talent", 2000, "", 1000]}
-                    wrapper="span"
-                    cursor={true}
-                    repeat={Infinity}
-                  />
+                  <TypeAnimation sequence={["Exceptional Talent", 2000, "", 1000]} wrapper="span" cursor={true} repeat={Infinity} />
                 </span>
               </motion.h1>
 
@@ -127,18 +140,18 @@ function Home() {
               <motion.div className="home-hero__keywords" variants={containerVariants}>
                 {/* Desktop / tablet inline */}
                 <div className="home-hero__keywords-inline d-none d-sm-flex align-items-center gap-2 flex-wrap flex-lg-nowrap">
-                  {keywords.map((keyword, index) => (
+                  {["INNOVATIVE", "RELIABLE", "EFFICIENT", "COST EFFECTIVE"].map((keyword, index) => (
                     <React.Fragment key={index}>
-                      <motion.span className="home-hero__badge" variants={itemVariants} style={{marginTop: '-0.2rem'}}>
+                      <motion.span className="home-hero__badge" variants={itemVariants} style={{ marginTop: "-0.2rem" }}>
                         {keyword}
                       </motion.span>
-                      {index < keywords.length - 1 && <div className="vr home-hero__vr" style={{width: '2px' , color: '#07fbff'}} />}
+                      {index < 3 && <div className="vr home-hero__vr" style={{ width: "2px", color: "#07fbff" }} />}
                     </React.Fragment>
                   ))}
                 </div>
                 {/* Mobile stacked */}
                 <ul className="home-hero__keywords-list d-sm-none list-unstyled mb-0">
-                  {keywords.map((keyword, index) => (
+                  {["INNOVATIVE", "RELIABLE", "EFFICIENT", "COST EFFECTIVE"].map((keyword, index) => (
                     <motion.li key={index} className="home-hero__badge" variants={itemVariants}>
                       {keyword}
                     </motion.li>
@@ -152,6 +165,35 @@ function Home() {
             </motion.div>
           </motion.div>
         </motion.div>
+      </section>
+
+      {/* ===== OUR SERVICES (NEW) ===== */}
+      <section
+        className="home-section home-services-section"
+        style={{ backgroundImage: `url(${ServiceBackgroundImage})` }}
+      >
+        <div className="container-xxl home-services">
+          <header className="home-services__header text-center mt-5">
+            <h2 className="home-services__title">Our Services</h2>
+            <p className="home-services__desc">
+              We unite people, digital expertise, and opportunities to simplify recruitment and drive transformation.
+              With the right talent and tools, we help businesses innovate and grow with confidence.
+            </p>
+          </header>
+
+          <div className="home-services__ticker">
+            <div className="home-services__mask">
+              <div className="home-services__track">
+                {[...services, ...services].map((svc, i) => (
+                  <Link to={svc.to} className="home-services__item mb-5" key={i} aria-label={svc.name}>
+                    <img src={svc.img} alt={svc.name} className="home-services__logo" loading="lazy" />
+                    <span className="home-services__label">{svc.name}</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* ===== OUR PRESENCE ===== */}
