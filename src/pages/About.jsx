@@ -311,12 +311,12 @@ function About() {
                 variants={itemVariants}
                 whileHover={{ scale: 1.05, rotate: 2 }}
               />
-              <motion.div className="about-fourth__overlap-row" variants={itemVariants}>
+              {/* <motion.div className="about-fourth__overlap-row" variants={itemVariants}>
                 <motion.p className="about-fourth__overlap-description" variants={itemVariants}>
                   Enabling businesses with elite talent to drive innovation,
                   optimize operations, and secure long-term growth and success.
                 </motion.p>
-              </motion.div>
+              </motion.div> */}
             </motion.div>
             <motion.div className="col-md-6 about-fourth__col--content order-md-2 order-1" variants={itemVariants}>
               <motion.div className="about-fourth__content" variants={containerVariants}>
