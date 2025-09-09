@@ -238,31 +238,41 @@ img,svg,video{ max-width:100%; height:auto; display:block; }
 
 
 
-
-
-
-
-
 /* ==========================================================
-   OUR SERVICES (ticker with hover labels)
+   OUR SERVICES (inside hero, centered, transparent)
    ========================================================== */
-.home-services-section{
-  padding:4rem 1rem 5rem;
-  height: 90vh;
-  background-size:cover; background-position:center; background-repeat:no-repeat;
-}
-.home-services{ width:100%; max-width:1200px; margin:0 auto; }
-.home-services__header{ margin-bottom:2rem; }
 
-.home-services__title{
-  margin:0; font-size:55px; line-height:1.1; color:#222222;
-}
-.home-services__desc{
-  max-width:1000px; margin:1rem auto 0; color:#222222; font-size:22px; line-height:1.8;
+/* place the ticker block centered within hero */
+.home-services-inline{
+  margin-top: 2.2rem;
+  display: flex;
+  justify-content: center;   /* horizontal center */
+  align-items: center;       /* align within the line */
 }
 
-.home-services__ticker{ position:relative; padding:1.5rem 0 2.5rem; }
-.home-services__mask{ overflow:hidden; }
+/* fully transparent wrapper */
+.home-services-panel{
+  background: transparent;
+  backdrop-filter: none;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+}
+
+/* center the marquee container itself */
+.home-services__ticker{
+  position: relative;
+  padding: 1rem 0 2rem;
+  display: flex;
+  justify-content: center;
+}
+.home-services__mask{
+  overflow: hidden;
+  width: min(100%, 1100px);   /* keeps it tight and centered */
+  margin: 0 auto;
+}
+
+/* scrolling track */
 .home-services__track{
   display:flex; align-items:center; gap:2rem;
   width:max-content;
@@ -273,71 +283,51 @@ img,svg,video{ max-width:100%; height:auto; display:block; }
 
 @keyframes home-services-marquee{
   from{ transform: translateX(0); }
-  to{ transform: translateX(-50%); } /* requires duplicated items */
+  to{ transform: translateX(-50%); } /* duplicate items for seamless loop */
 }
 
+/* tiles: NO background, NO shadow */
 .home-services__item{
   position:relative; flex:0 0 auto;
-  width:140px; height:140px; border-radius:28px;
-  background:rgba(255,255,255,.85);
+  width:140px; height:140px;
+  border-radius: 0;
+  background: transparent;   /* requested */
+  box-shadow: none;          /* requested */
   display:flex; align-items:center; justify-content:center;
-  box-shadow:var(--shadow-card);
-  text-decoration:none; transition:transform .2s ease, box-shadow .2s ease;
+  text-decoration:none; transition:transform .2s ease;
 }
-.home-services__item:hover{ transform:translateY(-2px); box-shadow:var(--shadow-card-hover); }
+.home-services__item:hover{ transform:translateY(-2px); }
 
 .home-services__logo{ max-width:72%; max-height:72%; object-fit:contain; }
 
+/* label on hover; white for contrast over hero */
 .home-services__label{
   position:absolute; left:0; right:0; bottom:-36px; text-align:center;
-  font-weight:700; font-size:16px; color:#222222;
+  font-weight:700; font-size:16px; color:#fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,.55);
   opacity:0; transform:translateY(6px);
   transition:opacity .25s ease, transform .25s ease;
   pointer-events:none;
 }
 .home-services__item:hover .home-services__label{ opacity:1; transform:translateY(0); }
 
-/* Responsive tweaks */
-@media (max-width:992px){
+/* Responsive scaling */
+@media (max-width:1200px){
   .home-services__item{ width:128px; height:128px; }
 }
 @media (max-width:768px){
-  .home-services__item{ width:115px; height:115px; border-radius:24px; }
+  .home-services__item{ width:115px; height:115px; }
 }
 @media (max-width:576px){
-  .home-services__item{ width:100px; height:100px; border-radius:22px; }
+  .home-services__item{ width:100px; height:100px; }
   .home-services__label{ font-size:14px; bottom:-28px; }
 }
 @media (max-width:425px){
   .home-services__item{ width:92px; height:92px; }
 }
 
-/* Match title/desc scale with your existing breakpoints */
-@media (max-width:1200px){
-  .home-services__title{ font-size:52px; }
-  .home-services__desc{ font-size:21px; }
-}
-@media (max-width:992px){
-  .home-services__title{ font-size:48px; }
-  .home-services__desc{ font-size:20px; }
-}
-@media (max-width:768px){
-  .home-services__title{ font-size:40px; }
-  .home-services__desc{ font-size:19px; }
-}
-@media (max-width:576px){
-  .home-services__title{ font-size:36px; }
-  .home-services__desc{ font-size:18px; }
-}
-@media (max-width:425px){
-  .home-services__title{ font-size:32px; }
-  .home-services__desc{ font-size:17px; }
-}
-@media (max-width:375px){
-  .home-services__title{ font-size:30px; }
-  .home-services__desc{ font-size:16px; }
-}
-@media (max-width:320px){
-  .home-services__title{ font-size:28px; }
-  .home-services__desc{ font-size:15px; }
-}
+
+
+
+
+

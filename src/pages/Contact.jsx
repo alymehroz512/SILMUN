@@ -346,9 +346,7 @@ function Contact() {
                 <div className="contact-card">
                   <FaEnvelope className="contact-icon" aria-hidden="true" />
                   <p className="contact-card-text">
-                    yoganco@example.com
-                    <br />
-                    yoganco@example.com
+                    fsaeed@silmuninc.com
                   </p>
                 </div>
               </motion.div>

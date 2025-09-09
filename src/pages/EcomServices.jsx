@@ -158,7 +158,9 @@ export default function EcomServices() {
         <div className="container position-relative">
           <div className="row">
             <div className="col-12 col-md-6">
-              <p className="ais-hero-eyebrow fw-bolder text-uppercase">E-COMMERCE</p>
+              <p className="ais-hero-eyebrow fw-bolder text-uppercase">
+                E-COMMERCE
+              </p>
               <p className="ais-hero-title">
                 Innovating the future of online retail
               </p>
@@ -178,16 +180,23 @@ export default function EcomServices() {
           <div className="row g-4 align-items-center mb-5">
             {/* LEFT: heading + paragraph */}
             <div className="col-12 col-lg-6 mb-5">
+              <h1
+                className="ais-band-title-eyebrow text-uppercase fw-bolder"
+                style={{ fontSize: "70px" }}
+              >
+                E-Commerce
+              </h1>
+              <hr />
               <h2 className="ais-band-title">
                 How Silmun Powers E-Commerce Success
               </h2>
               <p className="ais-band-body">
-                <span className="fw-bolder">E-commerce</span> in this domain we help businesses
-                implement robust e-commerce solutions that drive sales,
-                streamline operations, and enhance customer experiences. From
-                responsive storefronts to secure payment systems, our E-commerce
-                services enable industries to build scalable and efficient
-                digital platforms that meet modern business demands.
+                <span className="fw-bolder">E-commerce</span> in this domain we
+                help businesses implement robust e-commerce solutions that drive
+                sales, streamline operations, and enhance customer experiences.
+                From responsive storefronts to secure payment systems, our
+                E-commerce services enable industries to build scalable and
+                efficient digital platforms that meet modern business demands.
               </p>
             </div>
 

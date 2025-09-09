@@ -150,7 +150,9 @@ export default function StackServices() {
         <div className="container position-relative">
           <div className="row">
             <div className="col-12 col-md-6">
-              <p className="ais-hero-eyebrow text-uppercase fw-bolder">MERN STACK</p>
+              <p className="ais-hero-eyebrow text-uppercase fw-bolder">
+                MERN STACK
+              </p>
               <p className="ais-hero-title">
                 Scalable apps built with MERN expertise
               </p>
@@ -170,15 +172,22 @@ export default function StackServices() {
           <div className="row g-4 align-items-center mb-5">
             {/* LEFT: heading + paragraph */}
             <div className="col-12 col-lg-6 mb-5">
+              <h1
+                className="ais-band-title-eyebrow text-uppercase fw-bolder"
+                style={{ fontSize: "70px" }}
+              >
+                MERN Stack
+              </h1>
+              <hr />
               <h2 className="ais-band-title">
                 How Silmun Powers MERN Stack Success
               </h2>
               <p className="ais-band-body">
-                <span className="fw-bolder">MERN Stack</span> enables
-                businesses to build fast, scalable, and modern web applications.
-                We help industries implement MongoDB, Express.js, React, and
-                Node.js to create seamless user experiences and robust back-end
-                systems. From responsive front-end design to scalable server
+                <span className="fw-bolder">MERN Stack</span> enables businesses
+                to build fast, scalable, and modern web applications. We help
+                industries implement MongoDB, Express.js, React, and Node.js to
+                create seamless user experiences and robust back-end systems.
+                From responsive front-end design to scalable server
                 architecture, our MERN solutions empower businesses to innovate,
                 enhance performance, and deliver value efficiently. By combining
                 strategy with technology, we ensure MERN Stack becomes a
@@ -208,7 +217,8 @@ export default function StackServices() {
             <div className="col-12 col-lg-6 ais-left position-relative">
               <div ref={leftRef} className="ais-left-sticky">
                 <p className="ais-heading mt-5">
-                  Fueling Modern <br /> Web Experiences with the MERN <br /> Stack
+                  Fueling Modern <br /> Web Experiences with the MERN <br />{" "}
+                  Stack
                 </p>
               </div>
             </div>

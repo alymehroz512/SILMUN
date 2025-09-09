@@ -18,33 +18,27 @@ export default function AIServices() {
   const items = [
     {
       title: "AI in Business Operations",
-      body:
-        "We help industries integrate AI into day-to-day operations, from automating repetitive processes to optimizing resource allocation. By implementing AI-driven workflows, businesses achieve higher accuracy, reduce costs, and free up teams to focus on strategic goals.",
+      body: "We help industries integrate AI into day-to-day operations, from automating repetitive processes to optimizing resource allocation. By implementing AI-driven workflows, businesses achieve higher accuracy, reduce costs, and free up teams to focus on strategic goals.",
     },
     {
       title: "AI in Data Analytics",
-      body:
-        "Our solutions connect businesses to the power of AI-driven analytics. We implement tools that process large datasets, uncover trends, and predict outcomes — enabling companies to make data-backed decisions with speed and confidence.",
+      body: "Our solutions connect businesses to the power of AI-driven analytics. We implement tools that process large datasets, uncover trends, and predict outcomes — enabling companies to make data-backed decisions with speed and confidence.",
     },
     {
       title: "AI in Customer Engagement",
-      body:
-        "We deploy AI solutions that personalize experiences and improve service quality. From intelligent chatbots to predictive support systems, we help businesses enhance customer satisfaction and build lasting loyalty through smarter interactions.",
+      body: "We deploy AI solutions that personalize experiences and improve service quality. From intelligent chatbots to predictive support systems, we help businesses enhance customer satisfaction and build lasting loyalty through smarter interactions.",
     },
     {
       title: "AI in Industry Innovation",
-      body:
-        "We partner with industries to apply AI in reshaping traditional models. Whether in healthcare, retail, finance, or manufacturing, our AI implementations foster innovation, unlock new opportunities, and ensure businesses stay ahead in competitive markets.",
+      body: "We partner with industries to apply AI in reshaping traditional models. Whether in healthcare, retail, finance, or manufacturing, our AI implementations foster innovation, unlock new opportunities, and ensure businesses stay ahead in competitive markets.",
     },
     {
       title: "AI in Industry Innovation",
-      body:
-        "We partner with industries to apply AI in reshaping traditional models. Whether in healthcare, retail, finance, or manufacturing, our AI implementations foster innovation, unlock new opportunities, and ensure businesses stay ahead in competitive markets.",
+      body: "We partner with industries to apply AI in reshaping traditional models. Whether in healthcare, retail, finance, or manufacturing, our AI implementations foster innovation, unlock new opportunities, and ensure businesses stay ahead in competitive markets.",
     },
     {
       title: "AI in Industry Innovation",
-      body:
-        "We partner with industries to apply AI in reshaping traditional models. Whether in healthcare, retail, finance, or manufacturing, our AI implementations foster innovation, unlock new opportunities, and ensure businesses stay ahead in competitive markets.",
+      body: "We partner with industries to apply AI in reshaping traditional models. Whether in healthcare, retail, finance, or manufacturing, our AI implementations foster innovation, unlock new opportunities, and ensure businesses stay ahead in competitive markets.",
     },
   ];
 
@@ -95,7 +89,9 @@ export default function AIServices() {
       // If we have a last-target article, compute end from its PARAGRAPH bottom
       if (lastTargetRef.current) {
         const lastPara = lastTargetRef.current.querySelector(".ais-item-body");
-        const targetRect = (lastPara || lastTargetRef.current).getBoundingClientRect();
+        const targetRect = (
+          lastPara || lastTargetRef.current
+        ).getBoundingClientRect();
 
         const stickyH = stickyEl.offsetHeight;
         const targetBottom = window.scrollY + targetRect.bottom;
@@ -159,7 +155,9 @@ export default function AIServices() {
         <div className="container position-relative">
           <div className="row">
             <div className="col-12 col-md-6">
-              <p className="ais-hero-eyebrow text-uppercase fw-bolder">ARTIFICIAL INTELLIGENCE</p>
+              <p className="ais-hero-eyebrow text-uppercase fw-bolder">
+                ARTIFICIAL INTELLIGENCE
+              </p>
               <p className="ais-hero-title">
                 Harnessing artificial intelligence to power <br />
                 real-world innovation
@@ -180,6 +178,13 @@ export default function AIServices() {
           <div className="row g-4 align-items-center mb-5">
             {/* LEFT: heading + paragraph */}
             <div className="col-12 col-lg-6 mb-5">
+              <h1
+                className="ais-band-title-eyebrow text-uppercase fw-bolder"
+                style={{ fontSize: "70px" }}
+              >
+                ai
+              </h1>
+              <hr />
               <h2 className="ais-band-title">
                 How Silmun Powers Artificial Intelligence Innovation
               </h2>
@@ -210,12 +215,16 @@ export default function AIServices() {
 
           {/* Sticky content lives INSIDE the same section & background */}
           <>
-            <div  ref={sectionRef} className="ais-wrap row g-0 p-0 mb-0 align-items-start">
+            <div
+              ref={sectionRef}
+              className="ais-wrap row g-0 p-0 mb-0 align-items-start"
+            >
               {/* LEFT column (equal width) */}
               <div className="col-12 col-lg-6 ais-left position-relative">
                 <div ref={leftRef} className="ais-left-sticky">
                   <p className="ais-heading mt-5">
-                    Driving Innovation and Growth <br /> through Artificial Intelligence
+                    Driving Innovation and Growth <br /> through Artificial
+                    Intelligence
                   </p>
                 </div>
               </div>

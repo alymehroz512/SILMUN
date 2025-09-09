@@ -179,12 +179,17 @@ export default function NetDevServices() {
           <div className="row g-4 align-items-center mb-5">
             {/* LEFT: heading + paragraph */}
             <div className="col-12 col-lg-6 mb-5">
-              <h2 className="ais-band-title">
-                How Silmun Drives .NET Success
-              </h2>
+              <h1
+                className="ais-band-title-eyebrow text-uppercase fw-bolder"
+                style={{ fontSize: "70px" }}
+              >
+                .NET Development
+              </h1>
+              <hr />
+              <h2 className="ais-band-title">How Silmun Drives .NET Success</h2>
               <p className="ais-band-body">
-                <span className="fw-bolder">.NetDev</span> a robust
-                framework for building secure, scalable, and high-performance
+                <span className="fw-bolder">.NetDev</span> a robust framework
+                for building secure, scalable, and high-performance
                 applications. We help businesses implement .NET solutions to
                 develop enterprise-grade web, desktop, and mobile applications.
                 From architecture design to deployment, our .NET services ensure
@@ -217,7 +222,8 @@ export default function NetDevServices() {
             <div className="col-12 col-lg-6 ais-left position-relative">
               <div ref={leftRef} className="ais-left-sticky">
                 <p className="ais-heading mt-5">
-                  Boosting Productivity and Growth through <br /> .NET Development
+                  Boosting Productivity and Growth through <br /> .NET
+                  Development
                 </p>
               </div>
             </div>

@@ -148,7 +148,9 @@ export default function DevopsServices() {
         <div className="container position-relative">
           <div className="row">
             <div className="col-12 col-md-8">
-              <p className="ais-hero-eyebrow text-uppercase fw-bolder">DEVOPS</p>
+              <p className="ais-hero-eyebrow text-uppercase fw-bolder">
+                DEVOPS
+              </p>
               <p className="ais-hero-title">
                 Transforming operations through DevOps-driven innovation
               </p>
@@ -168,12 +170,19 @@ export default function DevopsServices() {
           <div className="row g-4 align-items-center mb-5">
             {/* LEFT: heading + paragraph */}
             <div className="col-12 col-lg-6 mb-5">
+              <h1
+                className="ais-band-title-eyebrow text-uppercase fw-bolder"
+                style={{ fontSize: "70px" }}
+              >
+                DevOps
+              </h1>
+              <hr />
               <h2 className="ais-band-title">
                 How Silmun Drives DevOps Success
               </h2>
               <p className="ais-band-body">
-                <span className="fw-bolder">DevOps</span> is at the core
-                of faster, more reliable software delivery. We implement DevOps
+                <span className="fw-bolder">DevOps</span> is at the core of
+                faster, more reliable software delivery. We implement DevOps
                 practices to automate deployments, streamline release cycles,
                 and enhance collaboration between development and operations
                 teams. From continuous integration to infrastructure as code,

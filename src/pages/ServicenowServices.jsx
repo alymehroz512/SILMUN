@@ -151,7 +151,9 @@ export default function ServicenowServices() {
         <div className="container position-relative">
           <div className="row">
             <div className="col-12 col-md-8">
-              <p className="ais-hero-eyebrow text-uppercase fw-bolder">SERVICE NOW</p>
+              <p className="ais-hero-eyebrow text-uppercase fw-bolder">
+                SERVICE NOW
+              </p>
               <p className="ais-hero-title">
                 Helping businesses work smarter with ServiceNow expertise
               </p>
@@ -171,12 +173,19 @@ export default function ServicenowServices() {
           <div className="row g-4 align-items-center mb-5">
             {/* LEFT: heading + paragraph */}
             <div className="col-12 col-lg-6 mb-5">
+              <h1
+                className="ais-band-title-eyebrow text-uppercase fw-bolder"
+                style={{ fontSize: "70px" }}
+              >
+                service now
+              </h1>
+              <hr />
               <h2 className="ais-band-title">
                 How Silmun Powers ServiceNow Success
               </h2>
               <p className="ais-band-body">
-                <span className="fw-bolder">ServiceNow</span> powers
-                smarter workflows and enterprise efficiency. We help businesses
+                <span className="fw-bolder">ServiceNow</span> powers smarter
+                workflows and enterprise efficiency. We help businesses
                 implement ServiceNow solutions to automate IT, HR, and customer
                 service processes. From streamlining approvals to real-time
                 reporting, our ServiceNow services enable organizations to

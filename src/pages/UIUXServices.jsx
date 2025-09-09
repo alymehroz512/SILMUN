@@ -151,7 +151,9 @@ export default function UIUXServices() {
         <div className="container position-relative">
           <div className="row">
             <div className="col-12 col-md-6">
-              <p className="ais-hero-eyebrow text-uppercase fw-bolder">UI/UX Design</p>
+              <p className="ais-hero-eyebrow text-uppercase fw-bolder">
+                UI/UX Design
+              </p>
               <p className="ais-hero-title">
                 Crafting Intuitive, Inclusive Experiences <br /> that Delight
                 Users
@@ -172,16 +174,23 @@ export default function UIUXServices() {
           <div className="row g-4 align-items-center mb-5">
             {/* LEFT: heading + paragraph */}
             <div className="col-12 col-lg-6 mb-5">
+              <h1
+                className="ais-band-title-eyebrow text-uppercase fw-bolder"
+                style={{ fontSize: "70px" }}
+              >
+                UI UX
+              </h1>
+              <hr />
               <h2 className="ais-band-title">
                 How Silmun Shapes UI/UX Success
               </h2>
               <p className="ais-band-body">
-                <span className="fw-bolder">Design</span> is key to
-                creating meaningful, user-centric digital experiences. We help
-                businesses implement design strategies that enhance usability,
-                engagement, and brand perception. From intuitive interfaces to
-                seamless user journeys, our UI/UX solutions ensure applications
-                and platforms are both functional and visually compelling.
+                <span className="fw-bolder">Design</span> is key to creating
+                meaningful, user-centric digital experiences. We help businesses
+                implement design strategies that enhance usability, engagement,
+                and brand perception. From intuitive interfaces to seamless user
+                journeys, our UI/UX solutions ensure applications and platforms
+                are both functional and visually compelling.
               </p>
             </div>
 

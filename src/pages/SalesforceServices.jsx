@@ -151,7 +151,9 @@ export default function SalesforceServices() {
         <div className="container position-relative">
           <div className="row">
             <div className="col-12 col-md-8">
-              <p className="ais-hero-eyebrow text-uppercase fw-bolder">SALES FORCE</p>
+              <p className="ais-hero-eyebrow text-uppercase fw-bolder">
+                SALES FORCE
+              </p>
               <p className="ais-hero-title">
                 Simplifying complexity <br /> with Salesforce innovation
               </p>
@@ -171,6 +173,13 @@ export default function SalesforceServices() {
           <div className="row g-4 align-items-center mb-5">
             {/* LEFT: heading + paragraph */}
             <div className="col-12 col-lg-6 mb-5">
+              <h1
+                className="ais-band-title-eyebrow text-uppercase fw-bolder"
+                style={{ fontSize: "70px" }}
+              >
+                Sales force
+              </h1>
+              <hr />
               <h2 className="ais-band-title">
                 How Silmun Powers Salesforce Transformation
               </h2>
