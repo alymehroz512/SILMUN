@@ -49,7 +49,7 @@ export default function NetDevServices() {
   ];
 
   // Sticky should stop when the last item with this title finishes
-  const targetTitle = "NetDev in Enterprise Transformation";
+  const targetTitle = "Custom Solutions";
   const lastTargetIndex = (() => {
     let idx = -1;
     items.forEach((it, i) => {
