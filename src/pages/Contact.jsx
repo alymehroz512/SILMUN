@@ -17,26 +17,45 @@ function Contact() {
   // Refs and animation controls for sections
   const heroSectionRef = useRef(null);
   const secondSectionRef = useRef(null);
-  const heroSectionInView = useInView(heroSectionRef, { once: false, margin: "-20% 0px" });
-  const secondSectionInView = useInView(secondSectionRef, { once: false, margin: "-20% 0px" });
+  const heroSectionInView = useInView(heroSectionRef, {
+    once: false,
+    margin: "-20% 0px",
+  });
+  const secondSectionInView = useInView(secondSectionRef, {
+    once: false,
+    margin: "-20% 0px",
+  });
   const heroSectionControls = useAnimation();
   const secondSectionControls = useAnimation();
 
   // Animation variants for sections and inputs (top to bottom with blur)
   const topToBottom = {
     hidden: { opacity: 0, y: -100, filter: "blur(5px)" },
-    visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.8, ease: "easeOut" } },
+    visible: {
+      opacity: 1,
+      y: 0,
+      filter: "blur(0px)",
+      transition: { duration: 0.8, ease: "easeOut" },
+    },
   };
 
   // Animation variants for contact cards (left and right)
   const cardVariantsLeft = {
     hidden: { opacity: 0, x: -100 },
-    visible: { opacity: 1, x: 0, transition: { duration: 0.6, ease: "easeOut" } },
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: { duration: 0.6, ease: "easeOut" },
+    },
   };
 
   const cardVariantsRight = {
     hidden: { opacity: 0, x: 100 },
-    visible: { opacity: 1, x: 0, transition: { duration: 0.6, ease: "easeOut" } },
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: { duration: 0.6, ease: "easeOut" },
+    },
   };
 
   // Control hero section animation
@@ -94,24 +113,24 @@ function Contact() {
             animate={heroSectionControls}
           >
             <motion.div
-              className="col-md-8 hero__col hero__col--content text-start"
+              className="col-md-6 hero__col hero__col--content text-start"
+            style={{ marginTop: "5rem" }} 
               variants={topToBottom}
             >
-              <motion.h1
-                className="hero__title text-capitalize mt-5"
+              <motion.span
+                className="hero__title text-uppercase mt-5"
                 style={{ color: "#07FBFF" }}
                 variants={topToBottom}
               >
-                Contact Us
-              </motion.h1>
-              <motion.p
-                className="second__title text-start mb-5"
+                Let's Connect
+              </motion.span>
+              <motion.h1
+                className="second__title text-start mb-5 fw-light"
                 style={{ color: "#fff" }}
                 variants={topToBottom}
               >
-                Reach out to connect with top talent and enhance your business
-                performance.
-              </motion.p>
+                Unlock measurable results
+              </motion.h1>
             </motion.div>
           </motion.div>
         </div>
@@ -123,7 +142,11 @@ function Contact() {
         ref={secondSectionRef}
       >
         <div className="container-fluid second">
-          <motion.div variants={topToBottom} initial="hidden" animate={secondSectionControls}>
+          <motion.div
+            variants={topToBottom}
+            initial="hidden"
+            animate={secondSectionControls}
+          >
             <div className="row g-5 mt-3 mb-3">
               {/* Left Column - Map */}
               <motion.div className="col-lg-6" variants={topToBottom}>
@@ -139,6 +162,7 @@ function Contact() {
                   ></iframe>
                 </div>
               </motion.div>
+
               {/* Right Column - Contact Form */}
               <motion.div className="col-lg-6" variants={topToBottom}>
                 <motion.h3
@@ -160,7 +184,10 @@ function Contact() {
                 <div role="form" onSubmit={handleSubmit}>
                   <div className="row g-3">
                     <div className="col-md-6">
-                      <motion.div className="form-floating" variants={topToBottom}>
+                      <motion.div
+                        className="form-floating"
+                        variants={topToBottom}
+                      >
                         <input
                           type="text"
                           className="form-control"
@@ -176,7 +203,10 @@ function Contact() {
                       </motion.div>
                     </div>
                     <div className="col-md-6">
-                      <motion.div className="form-floating" variants={topToBottom}>
+                      <motion.div
+                        className="form-floating"
+                        variants={topToBottom}
+                      >
                         <input
                           type="email"
                           className="form-control"
@@ -192,7 +222,10 @@ function Contact() {
                       </motion.div>
                     </div>
                     <div className="col-md-6">
-                      <motion.div className="form-floating" variants={topToBottom}>
+                      <motion.div
+                        className="form-floating"
+                        variants={topToBottom}
+                      >
                         <input
                           type="tel"
                           className="form-control"
@@ -208,7 +241,10 @@ function Contact() {
                       </motion.div>
                     </div>
                     <div className="col-md-6">
-                      <motion.div className="form-floating" variants={topToBottom}>
+                      <motion.div
+                        className="form-floating"
+                        variants={topToBottom}
+                      >
                         <input
                           type="text"
                           className="form-control"
@@ -224,7 +260,10 @@ function Contact() {
                       </motion.div>
                     </div>
                     <div className="col-12">
-                      <motion.div className="form-floating" variants={topToBottom}>
+                      <motion.div
+                        className="form-floating"
+                        variants={topToBottom}
+                      >
                         <textarea
                           className="form-control"
                           id="message"
@@ -250,6 +289,7 @@ function Contact() {
                         style={{
                           backgroundColor: "var(--card-button)",
                           color: "var(--white)",
+                          borderRadius: "50px",
                         }}
                         onClick={handleSubmit}
                         variants={topToBottom}
@@ -261,31 +301,33 @@ function Contact() {
                 </div>
               </motion.div>
             </div>
+
             {/* Contact Cards */}
-            <div className="row g-4 mt-4 contact-cards">
+            <div className="row g-4 mt-4 contact-cards justify-content-center">
               <motion.div
-                className="col-md-4"
+                className="col-12 col-sm-6 col-md-4"
                 variants={cardVariantsLeft}
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: false, margin: "-50px" }}
               >
-                <div className="contact-card text-center">
-                  <FaMapMarkerAlt className="contact-icon" />
+                <div className="contact-card">
+                  <FaMapMarkerAlt className="contact-icon" aria-hidden="true" />
                   <p className="contact-card-text">
                     121 King Street, 32 Jacob Way Collegeville, PA – 19426 USA
                   </p>
                 </div>
               </motion.div>
+
               <motion.div
-                className="col-md-4"
+                className="col-12 col-sm-6 col-md-4"
                 variants={cardVariantsRight}
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: false, margin: "-50px" }}
               >
-                <div className="contact-card text-center">
-                  <FaPhoneAlt className="contact-icon" />
+                <div className="contact-card">
+                  <FaPhoneAlt className="contact-icon" aria-hidden="true" />
                   <p className="contact-card-text">
                     +1(800) 060-07-30
                     <br />
@@ -293,15 +335,16 @@ function Contact() {
                   </p>
                 </div>
               </motion.div>
+
               <motion.div
-                className="col-md-4"
+                className="col-12 col-sm-6 col-md-4"
                 variants={cardVariantsLeft}
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: false, margin: "-50px" }}
               >
-                <div className="contact-card text-center">
-                  <FaEnvelope className="contact-icon" />
+                <div className="contact-card">
+                  <FaEnvelope className="contact-icon" aria-hidden="true" />
                   <p className="contact-card-text">
                     yoganco@example.com
                     <br />

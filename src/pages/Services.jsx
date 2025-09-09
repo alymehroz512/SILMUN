@@ -27,17 +27,31 @@ function Services() {
   // Animation variants for hero section
   const topToBottom = {
     hidden: { opacity: 0, y: -100, filter: "blur(5px)" },
-    visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.8, ease: "easeOut" } },
+    visible: {
+      opacity: 1,
+      y: 0,
+      filter: "blur(0px)",
+      transition: { duration: 0.8, ease: "easeOut" },
+    },
   };
   const bottomToTop = {
     hidden: { opacity: 0, y: 100, filter: "blur(5px)" },
-    visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.8, ease: "easeOut" } },
+    visible: {
+      opacity: 1,
+      y: 0,
+      filter: "blur(0px)",
+      transition: { duration: 0.8, ease: "easeOut" },
+    },
   };
 
   // Animation variants for fourth section
   const fourthSectionVariants = {
     hidden: { opacity: 0, y: 50 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.8, ease: "easeOut" },
+    },
   };
 
   // Animation variants for cards
@@ -92,33 +106,34 @@ function Services() {
             animate={heroControls}
           >
             <motion.div
-              className="col-12 col-md-12 hero__col hero__col--content text-start"
+              className="col-12 col-md-8 hero__col hero__col--content text-start"
+              style={{marginTop: '5rem'}}
               variants={bottomToTop}
             >
-              <motion.h1
-                className="hero__title text-capitalize"
-                style={{ color: "#07FBFF" }}
+              <motion.span
+                className="hero__title text-uppercase"
+                style={{ color: "#07FBFF", fontSize: "29px" }}
                 variants={topToBottom}
               >
-                Recruitment & Staffing Services
-              </motion.h1>
-              <motion.p
-                className="hero__subtitle w-75"
-                style={{ color: "#fff" }}
+                Services
+              </motion.span>
+              <motion.h1
+                className="hero__subtitle fw-light"
+                style={{ color: "#fff", fontSize: "52px" }}
                 variants={bottomToTop}
               >
-                Our recruitment services deliver top-tier professionals across
-                key technology domains, driving innovation and operational
-                efficiency. We tailor our solutions to meet your unique needs,
-                ensuring seamless project execution and long-term success.
-              </motion.p>
+                Smart solutions. Seamless delivery. Measurable <br /> impact
+              </motion.h1>
             </motion.div>
           </motion.div>
         </div>
       </section>
 
       {/* CARDS SECTION */}
-      <section className="services-section services-section--cards" ref={fourthSectionRef}>
+      <section
+        className="services-section services-section--cards"
+        ref={fourthSectionRef}
+      >
         <div
           className="services-cards__background"
           style={{ backgroundImage: `url(${ThirdSectionBackgroundImage})` }}
@@ -133,11 +148,14 @@ function Services() {
           >
             <div className="col-12">
               <div className="services-intro text-center">
-                <h2 className="services-intro__title">Our Services</h2>
+                <h2 className="services-intro__title">
+                  Recruitment and Our Services
+                </h2>
                 <p className="services-intro__desc">
-                  Explore how Silmun helps teams ship faster and smarter. From AI and DevOps to Salesforce,
-                  ServiceNow, MERN, UI/UX, .NET, and E-Commerce, our specialists plug into your workflow,
-                  adapt to your goals, and scale with your growth.
+                  Our recruitment services deliver top-tier professionals across
+                  key technology domains, driving innovation and operational
+                  efficiency. We tailor our solutions to meet your unique needs,
+                  ensuring seamless project execution and long-term success.
                 </p>
               </div>
             </div>
@@ -165,18 +183,25 @@ function Services() {
                 <div className="services-card__content">
                   <div className="services-card__header">
                     <div className="services-card__icon-heading">
-                      <img src={AIIcon} alt="AI Icon" className="services-card__icon" />
+                      <img
+                        src={AIIcon}
+                        alt="AI Icon"
+                        className="services-card__icon"
+                      />
                       <h3 className="services-card__subheading">AI</h3>
                     </div>
                     <h2 className="services-card__number">01</h2>
                   </div>
                   <p className="services-card__desc">
-                    AI and ML technologies empower businesses to harness data for
-                    predictive insights, automation, and intelligent
+                    AI and ML technologies empower businesses to harness data
+                    for predictive insights, automation, and intelligent
                     decision-making, optimizing processes and driving innovation
                     across industries.
                   </p>
-                  <Link to="/services/ai-services" className="services-card__btn">
+                  <Link
+                    to="/services/ai-services"
+                    className="services-card__btn"
+                  >
                     Read More
                   </Link>
                 </div>
@@ -195,18 +220,25 @@ function Services() {
                 <div className="services-card__content">
                   <div className="services-card__header">
                     <div className="services-card__icon-heading">
-                      <img src={DevOpsIcon} alt="DevOps Icon" className="services-card__icon" />
+                      <img
+                        src={DevOpsIcon}
+                        alt="DevOps Icon"
+                        className="services-card__icon"
+                      />
                       <h3 className="services-card__subheading">DevOps</h3>
                     </div>
                     <h2 className="services-card__number">02</h2>
                   </div>
                   <p className="services-card__desc">
-                    DevOps integrates development and IT operations to accelerate
-                    software delivery through CI/CD pipelines, infrastructure
-                    automation, and continuous monitoring, improving efficiency
-                    and collaboration.
+                    DevOps integrates development and IT operations to
+                    accelerate software delivery through CI/CD pipelines,
+                    infrastructure automation, and continuous monitoring,
+                    improving efficiency and collaboration.
                   </p>
-                  <Link to="/services/devops-services" className="services-card__btn">
+                  <Link
+                    to="/services/devops-services"
+                    className="services-card__btn"
+                  >
                     Read More
                   </Link>
                 </div>
@@ -225,18 +257,25 @@ function Services() {
                 <div className="services-card__content">
                   <div className="services-card__header">
                     <div className="services-card__icon-heading">
-                      <img src={SalesforceIcon} alt="Salesforce Icon" className="services-card__icon" />
+                      <img
+                        src={SalesforceIcon}
+                        alt="Salesforce Icon"
+                        className="services-card__icon"
+                      />
                       <h3 className="services-card__subheading">Salesforce</h3>
                     </div>
                     <h2 className="services-card__number">03</h2>
                   </div>
                   <p className="services-card__desc">
                     Salesforce is a CRM platform that integrates sales, service,
-                    and marketing tools, enabling businesses to optimize customer
-                    engagement, automate processes, and drive growth through
-                    actionable insights.
+                    and marketing tools, enabling businesses to optimize
+                    customer engagement, automate processes, and drive growth
+                    through actionable insights.
                   </p>
-                  <Link to="/services/salesforce-services" className="services-card__btn">
+                  <Link
+                    to="/services/salesforce-services"
+                    className="services-card__btn"
+                  >
                     Read More
                   </Link>
                 </div>
@@ -255,7 +294,11 @@ function Services() {
                 <div className="services-card__content">
                   <div className="services-card__header">
                     <div className="services-card__icon-heading">
-                      <img src={ServiceNowIcon} alt="ServiceNow Icon" className="services-card__icon" />
+                      <img
+                        src={ServiceNowIcon}
+                        alt="ServiceNow Icon"
+                        className="services-card__icon"
+                      />
                       <h3 className="services-card__subheading">ServiceNow</h3>
                     </div>
                     <h2 className="services-card__number">04</h2>
@@ -266,7 +309,10 @@ function Services() {
                     incident management, workflow optimization, and custom
                     application development to enhance enterprise efficiency.
                   </p>
-                  <Link to="/services/servicenow-services" className="services-card__btn">
+                  <Link
+                    to="/services/servicenow-services"
+                    className="services-card__btn"
+                  >
                     Read More
                   </Link>
                 </div>
@@ -285,7 +331,11 @@ function Services() {
                 <div className="services-card__content">
                   <div className="services-card__header">
                     <div className="services-card__icon-heading">
-                      <img src={MERNIcon} alt="MERN Stack Icon" className="services-card__icon" />
+                      <img
+                        src={MERNIcon}
+                        alt="MERN Stack Icon"
+                        className="services-card__icon"
+                      />
                       <h3 className="services-card__subheading">MERN Stack</h3>
                     </div>
                     <h2 className="services-card__number">05</h2>
@@ -293,12 +343,15 @@ function Services() {
                   <p className="services-card__desc">
                     Comprehensive MERN stack development leveraging MongoDB,
                     Express, React, and Node.js to build dynamic, full-stack
-                    applications. These solutions are designed for scalability and
-                    real-time performance, offering flexibility and high
+                    applications. These solutions are designed for scalability
+                    and real-time performance, offering flexibility and high
                     efficiency. Every project is executed with modern web
                     standards in mind for robust and long-term viability.
                   </p>
-                  <Link to="/services/stack-services" className="services-card__btn">
+                  <Link
+                    to="/services/stack-services"
+                    className="services-card__btn"
+                  >
                     Read More
                   </Link>
                 </div>
@@ -317,18 +370,25 @@ function Services() {
                 <div className="services-card__content">
                   <div className="services-card__header">
                     <div className="services-card__icon-heading">
-                      <img src={UIUXIcon} alt="UI/UX Icon" className="services-card__icon" />
+                      <img
+                        src={UIUXIcon}
+                        alt="UI/UX Icon"
+                        className="services-card__icon"
+                      />
                       <h3 className="services-card__subheading">UI / UX</h3>
                     </div>
                     <h2 className="services-card__number">06</h2>
                   </div>
                   <p className="services-card__desc">
-                    Our UI/UX services create intuitive, user-centric designs that
-                    enhance usability and engagement. We combine aesthetics with
-                    functionality to deliver seamless, responsive experiences
-                    aligned with your business goals.
+                    Our UI/UX services create intuitive, user-centric designs
+                    that enhance usability and engagement. We combine aesthetics
+                    with functionality to deliver seamless, responsive
+                    experiences aligned with your business goals.
                   </p>
-                  <Link to="/services/uiux-services" className="services-card__btn">
+                  <Link
+                    to="/services/uiux-services"
+                    className="services-card__btn"
+                  >
                     Read More
                   </Link>
                 </div>
@@ -347,8 +407,14 @@ function Services() {
                 <div className="services-card__content">
                   <div className="services-card__header">
                     <div className="services-card__icon-heading">
-                      <img src={DotNetIcon} alt=".NET Icon" className="services-card__icon" />
-                      <h3 className="services-card__subheading">.NET Development</h3>
+                      <img
+                        src={DotNetIcon}
+                        alt=".NET Icon"
+                        className="services-card__icon"
+                      />
+                      <h3 className="services-card__subheading">
+                        .NET Development
+                      </h3>
                     </div>
                     <h2 className="services-card__number">07</h2>
                   </div>
@@ -356,12 +422,15 @@ function Services() {
                     .NET-based application development tailored to meet
                     enterprise-level requirements with secure, high-performance
                     solutions. The power of the .NET framework is utilized to
-                    deliver scalable, efficient applications that support complex
-                    business operations. These applications are designed for both
-                    reliability and flexibility to adapt to evolving business
-                    needs.
+                    deliver scalable, efficient applications that support
+                    complex business operations. These applications are designed
+                    for both reliability and flexibility to adapt to evolving
+                    business needs.
                   </p>
-                  <Link to="/services/netdev-services" className="services-card__btn">
+                  <Link
+                    to="/services/netdev-services"
+                    className="services-card__btn"
+                  >
                     Read More
                   </Link>
                 </div>
@@ -380,7 +449,11 @@ function Services() {
                 <div className="services-card__content">
                   <div className="services-card__header">
                     <div className="services-card__icon-heading">
-                      <img src={ECommerceIcon} alt="E-Commerce Icon" className="services-card__icon" />
+                      <img
+                        src={ECommerceIcon}
+                        alt="E-Commerce Icon"
+                        className="services-card__icon"
+                      />
                       <h3 className="services-card__subheading">E-Commerce</h3>
                     </div>
                     <h2 className="services-card__number">08</h2>
@@ -388,12 +461,15 @@ function Services() {
                   <p className="services-card__desc">
                     Design solutions focused on creating user interfaces and
                     experiences that are intuitive, responsive, and visually
-                    appealing. The process prioritizes usability, engagement, and
-                    functionality, ensuring that digital products not only meet
-                    user expectations but also drive conversion and enhance brand
-                    consistency.
+                    appealing. The process prioritizes usability, engagement,
+                    and functionality, ensuring that digital products not only
+                    meet user expectations but also drive conversion and enhance
+                    brand consistency.
                   </p>
-                  <Link to="/services/ecom-services" className="services-card__btn">
+                  <Link
+                    to="/services/ecom-services"
+                    className="services-card__btn"
+                  >
                     Read More
                   </Link>
                 </div>

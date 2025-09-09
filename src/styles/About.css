@@ -94,9 +94,7 @@ body {
   display: inline-block;
   font-size: 29px;
   line-height: 1.2;
-  letter-spacing: 0.16em;
   text-transform: uppercase;
-  font-weight: 700;
   color: var(--brand);
   margin-bottom: 0.5rem;
 }
