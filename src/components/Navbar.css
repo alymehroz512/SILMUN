@@ -13,12 +13,8 @@ html, body {
   width: 100%;
   z-index: 999;
   will-change: transform;
-  transition: background-color 0.3s ease;
-  background-color: transparent;
-}
-
-.custom-navbar.scrolled {
-  background-color: rgba(0, 0, 0, 0.8) !important;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  background-color: rgba(0, 0, 0, 0.85); /* always black */
 }
 
 .navbar-brand-logo {
@@ -80,17 +76,39 @@ html, body {
   color: white !important;
 }
 
+/* Toggler */
 .custom-toggler {
   border: none !important;
   background: transparent !important;
   box-shadow: none !important;
-  padding: 0.25rem;
+  padding: 0;
+  display: inline-flex;                /* keep icon visible & centered */
+  align-items: center;
+  justify-content: center;
+  width: 44px;                         /* ensure hit-area */
+  height: 44px;
+  z-index: 1000;                       /* stay above collapse content */
 }
 
-.custom-bars-icon {
-  font-size: 1.6rem;
-  color: white;
+.custom-toggler:focus {
+  box-shadow: none !important;
+  outline: none;
 }
+
+/* Toggler icon size */
+.custom-bars-icon {
+  font-size: 2.4rem;   /* was 1.8rem */
+  line-height: 1;
+  color: white;
+  pointer-events: none;
+}
+
+/* Optional: slightly larger hit-area to match bigger icon */
+.custom-toggler {
+  width: 48px;         /* was 44px */
+  height: 48px;        /* was 44px */
+}
+
 
 /* Responsive */
 @media (max-width: 991px) {
@@ -111,12 +129,5 @@ html, body {
     padding-left: 1rem;
     gap: 1.2rem;
     margin-bottom: 1rem;
-  }
-}
-
-/* ✅ Always show background color on mobile & tablet */
-@media (max-width: 768px) {
-  .custom-navbar {
-    background-color: rgba(0, 0, 0, 0.8) !important;
   }
 }

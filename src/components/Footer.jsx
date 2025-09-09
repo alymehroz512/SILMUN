@@ -76,17 +76,30 @@ const Footer = () => {
           <Col md={3} className="text-start text-md-right mb-4">
             <h5 className="mb-3 fw-semibold contact-links">Contact Us</h5>
             <div className="contact-info d-flex flex-column align-items-start align-items-md-start">
-              <span className="mb-2">
-                <FaMapMarkerAlt className="me-2" />
-                123 Business St, City, Country
+              <span className="mb-2 d-inline-flex align-items-start">
+                <FaMapMarkerAlt
+                  className="me-2 mt-1 flex-shrink-0"
+                  aria-hidden="true"
+                />
+                <span className="m-0 p-0">
+                  121 King Street, 32 Jacob Way Collegeville, PA – 19426 USA
+                </span>
               </span>
-              <span className="mb-2">
-                <FaEnvelope className="me-2" />
-                info@company.com
+
+              <span className="mb-2 d-inline-flex align-items-start">
+                <FaEnvelope
+                  className="me-2 mt-1 flex-shrink-0"
+                  aria-hidden="true"
+                />
+                <span className="m-0 p-0">fsaeed@silmuninc.com</span>
               </span>
-              <span>
-                <FaPhone className="me-2" />
-                +123456789
+
+              <span className="d-inline-flex align-items-start">
+                <FaPhone
+                  className="me-2 mt-1 flex-shrink-0"
+                  aria-hidden="true"
+                />
+                <span className="m-0 p-0">+1 218-831-0231</span>
               </span>
             </div>
           </Col>

@@ -124,6 +124,7 @@ html, body {
   font-size: 1.1rem;
 }
 
+
 .alert-success {
   background-color: #d4edda;
   color: #155724;
@@ -141,11 +142,10 @@ html, body {
 
 .contact-card {
   background-color: var(--white);
-  border-radius: 40px;
+  border-radius: 20px;
   box-shadow: var(--shadow-card);
   padding: 2rem;
   transition: box-shadow 0.3s ease, transform 0.2s ease;
-
   /* Center everything inside the card */
   display: flex;
   flex-direction: column;
@@ -153,6 +153,7 @@ html, body {
   justify-content: center;
   text-align: center;
   min-height: 180px;
+  cursor: pointer;
 }
 
 .contact-card:hover {
@@ -173,7 +174,7 @@ html, body {
 }
 
 .contact-card-text {
-  font-size: 1rem;
+  font-size: 1.2rem;
   color: var(--ink-600);
   margin-bottom: 0;
   max-width: 22ch;

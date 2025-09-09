@@ -333,7 +333,7 @@ function Home() {
                             className="home-services__logo"
                             loading="lazy"
                           />
-                          <span className="home-services__label">
+                          <span className="home-services__label fw-light">
                             {svc.name}
                           </span>
                         </Link>

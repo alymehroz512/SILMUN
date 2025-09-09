@@ -282,7 +282,7 @@ function Contact() {
                         <label htmlFor="message">Inquiry Details</label>
                       </motion.div>
                     </div>
-                    <div className="col-12 text-start">
+                    <div className="col-12 text-start mt-5">
                       <motion.button
                         type="submit"
                         className="btn submit-btn text-uppercase"
@@ -303,7 +303,7 @@ function Contact() {
             </div>
 
             {/* Contact Cards */}
-            <div className="row g-4 mt-4 contact-cards justify-content-center">
+            <div className="row g-4 mt-5 contact-cards justify-content-center">
               <motion.div
                 className="col-12 col-sm-6 col-md-4"
                 variants={cardVariantsLeft}
@@ -329,9 +329,7 @@ function Contact() {
                 <div className="contact-card">
                   <FaPhoneAlt className="contact-icon" aria-hidden="true" />
                   <p className="contact-card-text">
-                    +1(800) 060-07-30
-                    <br />
-                    +2(800) 030-09-85
+                    +1 218-831-0231
                   </p>
                 </div>
               </motion.div>

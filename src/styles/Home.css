@@ -247,7 +247,7 @@ img,svg,video{ max-width:100%; height:auto; display:block; }
   margin-top: 2.2rem;
   display: flex;
   justify-content: center;   /* horizontal center */
-  align-items: center;       /* align within the line */
+  align-items: center;      /* align within the line */
 }
 
 /* fully transparent wrapper */
