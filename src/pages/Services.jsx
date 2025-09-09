@@ -188,7 +188,7 @@ function Services() {
                         alt="AI Icon"
                         className="services-card__icon"
                       />
-                      <h3 className="services-card__subheading">AI</h3>
+                      <h3 className="services-card__subheading">AI / ML</h3>
                     </div>
                     <h2 className="services-card__number">01</h2>
                   </div>
