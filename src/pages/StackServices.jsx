@@ -1,196 +1,235 @@
-import React, { useRef } from "react";
-import { motion, useInView } from "framer-motion";
-import "../styles/StackServices.css";
+// src/pages/StackServices.jsx
+import React, { useEffect, useRef } from "react";
+import "../styles/AIServices.css";
 
-import BackgroundImage from "../assets/services/servicesSecondSectionImage.svg";
-import StackServicesImage1 from "../assets/services/StackServicesImage1.jpg";
-import CardsHeroImage from "../assets/services/CardsHeroImage.png";
+// Reuse existing visuals or swap to stack-specific ones if you have them
+import ServicesHero from "../assets/services/serviceshero.png";
+import StackImage from "../assets/services/StackServicesImage.png"; // placeholder; replace when you add a Stack/MERN visual
+import ContentImage from "../assets/services/ContentImage.png";
 
-/* ===== Framer Motion variants (unified with other pages) ===== */
-const fadeDown = {
-  hidden: { opacity: 0, y: -40, filter: "blur(6px)" },
-  visible: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.6, ease: "easeOut" },
-  },
-};
+export default function StackServices() {
+  const sectionRef = useRef(null);
+  const leftRef = useRef(null);
+  const lastTargetRef = useRef(null);
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 40, filter: "blur(6px)" },
-  visible: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.6, ease: "easeOut" },
-  },
-};
-
-const containerStagger = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
-};
-
-/* Reversible show/hide row on scroll (same behavior as other pages) */
-function RevealRow({ title, desc }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { amount: 0.7, margin: "-10% 0px -10% 0px" });
-
-  return (
-    <motion.article
-      ref={ref}
-      className="stack-row"
-      initial={{ opacity: 0, y: 30, filter: "blur(4px)" }}
-      animate={{
-        opacity: inView ? 1 : 0,
-        y: inView ? 0 : 30,
-        filter: inView ? "blur(0px)" : "blur(4px)",
-      }}
-      transition={{ duration: 0.45, ease: "easeOut" }}
-    >
-      <h4 className="stack-row-title">{title}</h4>
-      <p className="stack-row-desc">{desc}</p>
-    </motion.article>
-  );
-}
-
-function StackServices() {
-  // Standardized to FOUR rows for consistency
-  const rows = [
+  // ---- Content (MERN / full-stack flavored) ----
+  const items = [
     {
-      title: "Full-Stack Development",
-      desc: "We provide end-to-end MERN Stack solutions, covering front-end interfaces, server-side logic, and database management for cohesive applications.",
+      title: "Frontend Engineering (React/Next.js)",
+      body: "We build responsive, accessible, and fast UIs with React and Next.js—SSR/SSG for SEO, code-splitting for performance, and design systems for consistency.",
     },
     {
-      title: "Scalable Web Applications",
-      desc: "Our MERN implementations ensure applications can handle growth, traffic spikes, and evolving business requirements with ease.",
+      title: "Backend APIs (Node.js/Express)",
+      body: "Production-grade REST/GraphQL APIs with layered architecture, validation, rate limiting, caching, and observability baked in from day one.",
     },
     {
-      title: "Interactive User Experiences",
-      desc: "We leverage React to build responsive, intuitive interfaces that enhance engagement and usability across devices.",
+      title: "Data Layer (MongoDB & Beyond)",
+      body: "Schema design, indexing, and aggregation pipelines tuned for scale. We add Redis for hot paths and use S3/Blob storage for large assets.",
     },
     {
-      title: "Efficient Backend Systems",
-      desc: "Using Node.js and Express.js, we create fast, secure, and reliable server-side applications that support business operations.",
+      title: "Auth, Security & Payments",
+      body: "OAuth, JWT, and SSO with role-based access. OWASP hygiene, secrets management, audit logs—and Stripe/PayPal integrations that are safe and PCI-aware.",
     },
     {
-      title: "Data Management with MongoDB",
-      desc: "We implement MongoDB for flexible, high-performance data storage, ensuring quick access and seamless integration across applications.",
+      title: "Performance, Testing & DX",
+      body: "Lighthouse/CLS budgets, image optimization, and CDN strategies. Unit/integration/E2E tests with CI to keep changes shippable and teams confident.",
     },
     {
-      title: "Agile Deployment & Support",
-      desc: "Our MERN solutions are designed for iterative development, rapid deployment, and continuous improvement to keep businesses ahead in digital innovation.",
+      title: "Full-Stack in Enterprise Transformation",
+      body: "We standardize scaffolds, golden paths, and env parity so feature teams move fast—shipping stable releases across web and mobile, at enterprise scale.",
     },
   ];
 
+  // Sticky should stop when the last item with this title finishes
+  const targetTitle = "Full-Stack in Enterprise Transformation";
+  const lastTargetIndex = (() => {
+    let idx = -1;
+    items.forEach((it, i) => {
+      if (it.title.trim().toLowerCase() === targetTitle.toLowerCase()) idx = i;
+    });
+    return idx === -1 ? items.length - 1 : idx;
+  })();
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const stickyEl = leftRef.current;
+    if (!section || !stickyEl) return;
+
+    // Detect fixed navbar height (fallback 80px)
+    const nav = document.querySelector(".navbar, header, .site-nav");
+    const getNavH = () => (nav ? nav.offsetHeight : 80);
+
+    const applyNavHVar = () => {
+      section.style.setProperty("--nav-h", getNavH() + "px");
+    };
+    applyNavHVar();
+
+    const onScroll = () => {
+      const navH = getNavH();
+
+      // Disable sticky on <992px
+      if (window.matchMedia("(max-width: 991px)").matches) {
+        stickyEl.classList.remove("is-fixed", "is-abs");
+        stickyEl.style.width = "";
+        stickyEl.style.left = "";
+        stickyEl.style.top = "";
+        return;
+      }
+
+      // Section metrics (for start threshold)
+      const rect = section.getBoundingClientRect();
+      const secTop = window.scrollY + rect.top;
+      const start = secTop - navH;
+
+      // Fallback end = section bottom
+      let end = window.scrollY + rect.bottom - navH;
+
+      // Prefer ending when the last target paragraph bottom reaches sticky bottom
+      if (lastTargetRef.current) {
+        const lastPara = lastTargetRef.current.querySelector(".ais-item-body");
+        const targetRect = (
+          lastPara || lastTargetRef.current
+        ).getBoundingClientRect();
+        const stickyH = stickyEl.offsetHeight;
+        const targetBottom = window.scrollY + targetRect.bottom;
+        end = targetBottom - stickyH - navH;
+      }
+
+      if (window.scrollY < start) {
+        // Before section
+        stickyEl.classList.remove("is-fixed", "is-abs");
+        stickyEl.style.width = "";
+        stickyEl.style.left = "";
+        stickyEl.style.top = "";
+      } else if (window.scrollY >= start && window.scrollY < end) {
+        // Fixed within the section
+        const parentRect = stickyEl.parentElement.getBoundingClientRect(); // Bootstrap col
+        stickyEl.style.left = parentRect.left + "px";
+        stickyEl.style.width = parentRect.width + "px";
+        stickyEl.style.top = ""; // use CSS top: var(--nav-h)
+        stickyEl.classList.add("is-fixed");
+        stickyEl.classList.remove("is-abs");
+      } else {
+        // After end: freeze as absolute inside its column
+        stickyEl.classList.remove("is-fixed");
+        stickyEl.classList.add("is-abs");
+
+        const asideRect = stickyEl.parentElement.getBoundingClientRect();
+        const asideTopDoc = window.scrollY + asideRect.top;
+        const startAbs = asideTopDoc - navH;
+        const topAbs = Math.max(0, end - startAbs);
+
+        stickyEl.style.top = topAbs + "px";
+        stickyEl.style.width = "";
+        stickyEl.style.left = "";
+      }
+    };
+
+    const onResize = () => {
+      applyNavHVar();
+      onScroll();
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [lastTargetIndex]);
+
   return (
-    <>
-      {/* HERO (matches ServiceNow hero styling) */}
+    <div className="ais-page">
+      {/* ===== HERO SECTION ===== */}
       <section
-        className="stack-hero"
-        style={{ backgroundImage: `url(${CardsHeroImage})` }}
+        className="ais-hero"
+        style={{ backgroundImage: `url(${ServicesHero})` }}
       >
-        <div className="stack-hero-overlay" />
-        <div className="container">
+        <div className="container position-relative">
           <div className="row">
-            {/* keep hero content width consistent across pages */}
-            <div className="col-md-6">
-              <motion.div
-                className="stack-hero-copy"
-                variants={fadeDown}
-                initial="hidden"
-                animate="visible"
-              >
-                <p className="stack-hero-eyebrow mt-5">MERN STACK</p>
-                <h1 className="stack-hero-title mb-5">
-                  Scalable apps built with MERN expertise
-                </h1>
-              </motion.div>
+            <div className="col-12 col-md-6">
+              <p className="ais-hero-eyebrow text-uppercase fw-bolder">MERN STACK</p>
+              <p className="ais-hero-title">
+                Scalable apps built with MERN expertise
+              </p>
             </div>
+            <div className="d-none d-md-block col-md-6" />
           </div>
         </div>
       </section>
 
-      {/* CONTENT (identical structure & feel) */}
+      {/* ===== ONE SECTION: BAND + STICKY (single background) ===== */}
       <section
-        className="stack-section"
-        style={{ backgroundImage: `url(${BackgroundImage})` }}
+        className="ais-band ais-section-bg mb-5"
+        style={{ backgroundImage: `url(${ContentImage})` }}
       >
-        <div className="stack-background-overlay" />
-
-        <div className="container position-relative">
-          {/* Row 1: Left text + Right image (equal heights) */}
-          <motion.div
-            className="row justify-content-center mt-5 mb-5 align-items-stretch"
-            variants={containerStagger}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: false, amount: 0.22 }}
-          >
+        <div className="container mt-5 mb-5">
+          {/* Band top row */}
+          <div className="row g-4 align-items-center mb-5">
             {/* LEFT: heading + paragraph */}
-            <motion.div
-              className="col-md-6 stack-content-left"
-              variants={fadeDown}
-            >
-              <h3 className="stack-subheading mt-5 mb-3">
+            <div className="col-12 col-lg-6 mb-5">
+              <h2 className="ais-band-title">
                 How Silmun Powers MERN Stack Success
-              </h3>
+              </h2>
+              <p className="ais-band-body">
+                <span className="fw-bolder">MERN Stack</span> enables
+                businesses to build fast, scalable, and modern web applications.
+                We help industries implement MongoDB, Express.js, React, and
+                Node.js to create seamless user experiences and robust back-end
+                systems. From responsive front-end design to scalable server
+                architecture, our MERN solutions empower businesses to innovate,
+                enhance performance, and deliver value efficiently. By combining
+                strategy with technology, we ensure MERN Stack becomes a
+                practical tool that accelerates digital transformation.
+              </p>
+            </div>
 
-              <motion.p className="stack-paragraph mb-0" variants={fadeUp}>
-                MERN Stack enables businesses to build fast, scalable, and
-                modern web applications. We help industries implement MongoDB,
-                Express.js, React, and Node.js to create seamless user
-                experiences and robust back-end systems. From responsive
-                front-end design to scalable server architecture, our MERN
-                solutions empower businesses to innovate, enhance performance,
-                and deliver value efficiently. By combining strategy with
-                technology, we ensure MERN Stack becomes a practical tool that
-                accelerates digital transformation.
-              </motion.p>
-            </motion.div>
-
-            {/* RIGHT: image auto-matches left column height */}
-            <motion.div className="col-md-6 stack-img-col" variants={fadeUp}>
-              <div className="stack-image-wrap">
+            {/* RIGHT: image with hover-zoom */}
+            <div className="col-12 col-lg-6 mb-5">
+              <div className="ais-zoom-wrap">
                 <img
-                  src={StackServicesImage1}
-                  alt="MERN Stack Services"
-                  className="stack-image"
+                  src={StackImage}
+                  alt="Modern Stack / MERN"
+                  className="ais-band-img"
+                  loading="lazy"
                 />
               </div>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
 
-          {/* Row 2: Left heading + Right rows with left border and HRs */}
-          <div className="row stack-duo-row">
-            {/* LEFT: section heading */}
-            <motion.div
-              className="col-md-6"
-              variants={fadeDown}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: false, amount: 0.3 }}
-            >
-              <h3 className="stack-subheading stack-duo-title">
-                Fueling Modern Web Experiences with the MERN Stack
-              </h3>
-            </motion.div>
+          {/* Sticky content inside the same background section */}
+          <div
+            ref={sectionRef}
+            className="ais-wrap row g-0 p-0 mb-0 align-items-start"
+          >
+            {/* LEFT column (sticky) */}
+            <div className="col-12 col-lg-6 ais-left position-relative">
+              <div ref={leftRef} className="ais-left-sticky">
+                <p className="ais-heading mt-5">
+                  Fueling Modern <br /> Web Experiences with the MERN <br /> Stack
+                </p>
+              </div>
+            </div>
 
-            {/* RIGHT: rows */}
-            <div className="col-md-6 stack-rows-col">
-              {rows.map((r, idx) => (
-                <React.Fragment key={idx}>
-                  <RevealRow title={r.title} desc={r.desc} />
-                  {idx !== rows.length - 1 && <hr className="stack-row-hr" />}
-                </React.Fragment>
+            {/* RIGHT column (page-scrolling) */}
+            <div className="col-12 col-lg-6 ais-right">
+              {items.map((it, idx) => (
+                <article
+                  key={idx}
+                  className="ais-item mt-5 mb-5 p-5"
+                  ref={idx === lastTargetIndex ? lastTargetRef : null}
+                >
+                  <h3 className="ais-item-title">{it.title}</h3>
+                  <p className="ais-item-body">{it.body}</p>
+                </article>
               ))}
             </div>
           </div>
+          {/* end sticky block */}
         </div>
       </section>
-    </>
+    </div>
   );
 }
-
-export default StackServices;

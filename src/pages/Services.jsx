@@ -176,7 +176,7 @@ function Services() {
                     decision-making, optimizing processes and driving innovation
                     across industries.
                   </p>
-                  <Link to="/ai-services" className="services-card__btn">
+                  <Link to="/services/ai-services" className="services-card__btn">
                     Read More
                   </Link>
                 </div>
@@ -206,7 +206,7 @@ function Services() {
                     automation, and continuous monitoring, improving efficiency
                     and collaboration.
                   </p>
-                  <Link to="/devops-services" className="services-card__btn">
+                  <Link to="/services/devops-services" className="services-card__btn">
                     Read More
                   </Link>
                 </div>
@@ -236,7 +236,7 @@ function Services() {
                     engagement, automate processes, and drive growth through
                     actionable insights.
                   </p>
-                  <Link to="/salesforce-services" className="services-card__btn">
+                  <Link to="/services/salesforce-services" className="services-card__btn">
                     Read More
                   </Link>
                 </div>
@@ -266,7 +266,7 @@ function Services() {
                     incident management, workflow optimization, and custom
                     application development to enhance enterprise efficiency.
                   </p>
-                  <Link to="/servicenow-services" className="services-card__btn">
+                  <Link to="/services/servicenow-services" className="services-card__btn">
                     Read More
                   </Link>
                 </div>
@@ -298,7 +298,7 @@ function Services() {
                     efficiency. Every project is executed with modern web
                     standards in mind for robust and long-term viability.
                   </p>
-                  <Link to="/stack-services" className="services-card__btn">
+                  <Link to="/services/stack-services" className="services-card__btn">
                     Read More
                   </Link>
                 </div>
@@ -328,7 +328,7 @@ function Services() {
                     functionality to deliver seamless, responsive experiences
                     aligned with your business goals.
                   </p>
-                  <Link to="/uiux-services" className="services-card__btn">
+                  <Link to="/services/uiux-services" className="services-card__btn">
                     Read More
                   </Link>
                 </div>
@@ -361,7 +361,7 @@ function Services() {
                     reliability and flexibility to adapt to evolving business
                     needs.
                   </p>
-                  <Link to="/netdev-services" className="services-card__btn">
+                  <Link to="/services/netdev-services" className="services-card__btn">
                     Read More
                   </Link>
                 </div>
@@ -393,7 +393,7 @@ function Services() {
                     user expectations but also drive conversion and enhance brand
                     consistency.
                   </p>
-                  <Link to="/ecom-services" className="services-card__btn">
+                  <Link to="/services/ecom-services" className="services-card__btn">
                     Read More
                   </Link>
                 </div>

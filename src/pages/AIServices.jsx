@@ -1,176 +1,243 @@
-import React, { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import React, { useEffect, useRef } from "react";
 import "../styles/AIServices.css";
 
-import BackgroundImage from "../assets/services/servicesSecondSectionImage.svg";
-import AIServicesImage from "../assets/services/AIServicesImage1.svg";
-import CardsHeroImage from "../assets/services/CardsHeroImage.png";
+// Hero background
+import ServicesHero from "../assets/services/serviceshero.png";
+// Image for the new two-column band
+import AIImage from "../assets/services/AI.png";
+// Shared background for band + sticky (single image now)
+import ContentImage from "../assets/services/ContentImage.png";
 
-// ===== Framer Motion variants =====
-const fadeDown = {
-  hidden: { opacity: 0, y: -40, filter: "blur(6px)" },
-  visible: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.6, ease: "easeOut" },
-  },
-};
+export default function AIServices() {
+  const sectionRef = useRef(null);
+  const leftRef = useRef(null);
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 40, filter: "blur(6px)" },
-  visible: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.6, ease: "easeOut" },
-  },
-};
+  // We'll tag the last "AI in Industry Innovation" item with this ref
+  const lastTargetRef = useRef(null);
 
-const containerStagger = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
-};
-
-// Reusable row that shows/hides based on scroll
-function RevealRow({ title, desc }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { amount: 0.7, margin: "-10% 0px -10% 0px" });
-
-  return (
-    <motion.article
-      ref={ref}
-      className="ai-row"
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: inView ? 1 : 0, y: inView ? 0 : 30 }}
-      transition={{ duration: 0.45, ease: "easeOut" }}
-    >
-      <h4 className="ai-row-title">{title}</h4>
-      <p className="ai-row-desc">{desc}</p>
-    </motion.article>
-  );
-}
-
-function AIServices() {
-  const rows = [
+  const items = [
     {
       title: "AI in Business Operations",
-      desc:
+      body:
         "We help industries integrate AI into day-to-day operations, from automating repetitive processes to optimizing resource allocation. By implementing AI-driven workflows, businesses achieve higher accuracy, reduce costs, and free up teams to focus on strategic goals.",
     },
     {
       title: "AI in Data Analytics",
-      desc:
+      body:
         "Our solutions connect businesses to the power of AI-driven analytics. We implement tools that process large datasets, uncover trends, and predict outcomes — enabling companies to make data-backed decisions with speed and confidence.",
     },
     {
       title: "AI in Customer Engagement",
-      desc:
+      body:
         "We deploy AI solutions that personalize experiences and improve service quality. From intelligent chatbots to predictive support systems, we help businesses enhance customer satisfaction and build lasting loyalty through smarter interactions.",
     },
     {
       title: "AI in Industry Innovation",
-      desc:
+      body:
+        "We partner with industries to apply AI in reshaping traditional models. Whether in healthcare, retail, finance, or manufacturing, our AI implementations foster innovation, unlock new opportunities, and ensure businesses stay ahead in competitive markets.",
+    },
+    {
+      title: "AI in Industry Innovation",
+      body:
+        "We partner with industries to apply AI in reshaping traditional models. Whether in healthcare, retail, finance, or manufacturing, our AI implementations foster innovation, unlock new opportunities, and ensure businesses stay ahead in competitive markets.",
+    },
+    {
+      title: "AI in Industry Innovation",
+      body:
         "We partner with industries to apply AI in reshaping traditional models. Whether in healthcare, retail, finance, or manufacturing, our AI implementations foster innovation, unlock new opportunities, and ensure businesses stay ahead in competitive markets.",
     },
   ];
 
+  // Find the last index whose title matches "AI in Industry Innovation"
+  const targetTitle = "AI in Industry Innovation";
+  const lastTargetIndex = (() => {
+    let idx = -1;
+    items.forEach((it, i) => {
+      if (it.title.trim().toLowerCase() === targetTitle.toLowerCase()) idx = i;
+    });
+    return idx === -1 ? items.length - 1 : idx; // fallback to last item if not found
+  })();
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const stickyEl = leftRef.current;
+    if (!section || !stickyEl) return;
+
+    // Detect fixed navbar height (fallback 80px)
+    const nav = document.querySelector(".navbar, header, .site-nav");
+    const getNavH = () => (nav ? nav.offsetHeight : 80);
+
+    const applyNavHVar = () => {
+      section.style.setProperty("--nav-h", getNavH() + "px");
+    };
+    applyNavHVar();
+
+    const onScroll = () => {
+      const navH = getNavH();
+
+      // Disable sticky on <992px
+      if (window.matchMedia("(max-width: 991px)").matches) {
+        stickyEl.classList.remove("is-fixed", "is-abs");
+        stickyEl.style.width = "";
+        stickyEl.style.left = "";
+        stickyEl.style.top = "";
+        return;
+      }
+
+      // Section metrics (for start threshold)
+      const rect = section.getBoundingClientRect();
+      const secTop = window.scrollY + rect.top;
+      const start = secTop - navH;
+
+      // Default end = section bottom (fallback)
+      let end = window.scrollY + rect.bottom - navH;
+
+      // If we have a last-target article, compute end from its PARAGRAPH bottom
+      if (lastTargetRef.current) {
+        const lastPara = lastTargetRef.current.querySelector(".ais-item-body");
+        const targetRect = (lastPara || lastTargetRef.current).getBoundingClientRect();
+
+        const stickyH = stickyEl.offsetHeight;
+        const targetBottom = window.scrollY + targetRect.bottom;
+
+        // Keep sticky fixed until the paragraph's BOTTOM reaches
+        // the sticky's BOTTOM (just under the navbar)
+        end = targetBottom - stickyH - navH;
+      }
+
+      if (window.scrollY < start) {
+        // Before section
+        stickyEl.classList.remove("is-fixed", "is-abs");
+        stickyEl.style.width = "";
+        stickyEl.style.left = "";
+        stickyEl.style.top = "";
+      } else if (window.scrollY >= start && window.scrollY < end) {
+        // Inside: fixed
+        const parentRect = stickyEl.parentElement.getBoundingClientRect(); // Bootstrap col
+        stickyEl.style.left = parentRect.left + "px";
+        stickyEl.style.width = parentRect.width + "px";
+        stickyEl.style.top = ""; // fixed uses CSS top: var(--nav-h)
+        stickyEl.classList.add("is-fixed");
+        stickyEl.classList.remove("is-abs");
+      } else {
+        // After end: absolute (freeze exactly where it left off)
+        stickyEl.classList.remove("is-fixed");
+        stickyEl.classList.add("is-abs");
+
+        // Absolute top relative to the LEFT Bootstrap col
+        const asideRect = stickyEl.parentElement.getBoundingClientRect();
+        const asideTopDoc = window.scrollY + asideRect.top;
+        const startAbs = asideTopDoc - navH;
+        const topAbs = Math.max(0, end - startAbs);
+
+        stickyEl.style.top = topAbs + "px";
+        stickyEl.style.width = "";
+        stickyEl.style.left = "";
+      }
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", () => {
+      applyNavHVar();
+      onScroll();
+    });
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [lastTargetIndex]);
+
   return (
-    <>
-      {/* HERO */}
+    <div className="ais-page">
+      {/* ===== HERO SECTION ===== */}
       <section
-        className="ai-hero"
-        style={{ backgroundImage: `url(${CardsHeroImage})` }}
+        className="ais-hero"
+        style={{ backgroundImage: `url(${ServicesHero})` }}
       >
-        <div className="ai-hero-overlay" />
-        <div className="container">
+        <div className="container position-relative">
           <div className="row">
-            <div className="col-md-6">
-              <motion.div
-                className="ai-hero-copy"
-                variants={fadeDown}
-                initial="hidden"
-                animate="visible"
-              >
-                <p className="ai-hero-eyebrow mt-5">Artificial Intelligence</p>
-                <h1 className="ai-hero-title mb-5">
-                  Harnessing artificial intelligence to power real-world
-                  innovation
-                </h1>
-              </motion.div>
+            <div className="col-12 col-md-6">
+              <p className="ais-hero-eyebrow text-uppercase fw-bolder">ARTIFICIAL INTELLIGENCE</p>
+              <p className="ais-hero-title">
+                Harnessing artificial intelligence to power <br />
+                real-world innovation
+              </p>
             </div>
+            <div className="d-none d-md-block col-md-6" />
           </div>
         </div>
       </section>
 
-      {/* CONTENT (Row 1) */}
+      {/* ===== ONE SECTION: BAND + STICKY (single background) ===== */}
       <section
-        className="ai-section"
-        style={{ backgroundImage: `url(${BackgroundImage})`, opacity: "1" }}
+        className="ais-band ais-section-bg mb-5"
+        style={{ backgroundImage: `url(${ContentImage})` }}
       >
-        <div className="ai-background-overlay"></div>
-
-        <div className="container position-relative">
-          <motion.div
-            className="row justify-content-center mt-5 mb-5 align-items-stretch"
-            variants={containerStagger}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: false, amount: 0.22 }}
-          >
-            {/* LEFT: heading + paragraph only */}
-            <motion.div className="col-md-6 ai-content-left" variants={fadeDown}>
-              <h3 className="ai-subheading mt-5 mb-3">
+        <div className="container mt-5 mb-5">
+          {/* Band top row */}
+          <div className="row g-4 align-items-center mb-5">
+            {/* LEFT: heading + paragraph */}
+            <div className="col-12 col-lg-6 mb-5">
+              <h2 className="ais-band-title">
                 How Silmun Powers Artificial Intelligence Innovation
-              </h3>
-
-              <motion.p className="ai-paragraph mb-0" variants={fadeUp}>
-                Artificial Intelligence is at the heart of smarter business
-                operations. We leverage AI to streamline workflows, automate
-                repetitive tasks, and uncover insights that drive better
-                decision-making. From predictive analytics to intelligent
-                chatbots, our AI solutions help companies reduce costs, enhance
-                customer experiences, and improve efficiency. By combining
-                technology with strategy, we ensure AI becomes a practical tool
-                that supports your growth.
-              </motion.p>
-            </motion.div>
-
-            {/* RIGHT: image matches content height */}
-            <motion.div className="col-md-6 ai-img-col" variants={fadeUp}>
-              <div className="ai-image-wrap">
-                <img
-                  src={AIServicesImage}
-                  alt="AI Services"
-                  className="ai-image"
-                />
-              </div>
-            </motion.div>
-          </motion.div>
-
-          {/* CONTENT (Row 2 - NEW) */}
-          <div className="row ai-duo-row">
-            {/* LEFT: new heading */}
-            <div className="col-md-6 ai-duo-col-left-sticky">
-              <p className="ai-subheading ai-duo-title">
-                Driving Innovation and Growth <br /> through Artificial Intelligence
+              </h2>
+              <p className="ais-band-body">
+                <span className="fw-bolder">Artificial Intelligence</span> is at
+                the heart of smarter business operations. We leverage AI to
+                streamline workflows, automate repetitive tasks, and uncover
+                insights that drive better decision-making. From predictive
+                analytics to intelligent chatbots, our AI solutions help
+                companies reduce costs, enhance customer experiences, and
+                improve efficiency. By combining technology with strategy, we
+                ensure AI becomes a practical tool that supports your growth.
               </p>
             </div>
 
-            {/* RIGHT: rows with scroll reveal + hr separators */}
-            <div className="col-md-6 ai-cards-col">
-              {rows.map((r, idx) => (
-                <React.Fragment key={idx}>
-                  <RevealRow title={r.title} desc={r.desc} />
-                  {idx !== rows.length - 1 && <hr className="ai-row-hr" />}
-                </React.Fragment>
-              ))}
+            {/* RIGHT: image with hover-zoom */}
+            <div className="col-12 col-lg-6 mb-5">
+              <div className="ais-zoom-wrap">
+                <img
+                  src={AIImage}
+                  alt="Artificial Intelligence"
+                  className="ais-band-img"
+                  loading="lazy"
+                />
+              </div>
             </div>
           </div>
+
+          {/* Sticky content lives INSIDE the same section & background */}
+          <>
+            <div  ref={sectionRef} className="ais-wrap row g-0 p-0 mb-0 align-items-start">
+              {/* LEFT column (equal width) */}
+              <div className="col-12 col-lg-6 ais-left position-relative">
+                <div ref={leftRef} className="ais-left-sticky">
+                  <p className="ais-heading mt-5">
+                    Driving Innovation and Growth <br /> through Artificial Intelligence
+                  </p>
+                </div>
+              </div>
+
+              {/* RIGHT column (equal width) */}
+              <div className="col-12 col-lg-6 ais-right">
+                {items.map((it, idx) => (
+                  <article
+                    key={idx}
+                    className="ais-item mt-5 mb-5 p-5"
+                    ref={idx === lastTargetIndex ? lastTargetRef : null}
+                  >
+                    <h3 className="ais-item-title">{it.title}</h3>
+                    <p className="ais-item-body">{it.body}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </>
+          {/* end sticky block */}
         </div>
       </section>
-    </>
+    </div>
   );
 }
-
-export default AIServices;
