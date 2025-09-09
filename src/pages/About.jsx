@@ -109,15 +109,16 @@ function About() {
           >
             {/* Use col-md-4 for hero content */}
             <motion.div
-              className="col-12 col-md-4 hero__col hero__col--content text-start"
+              className="col-12 col-md-8 hero__col hero__col--content text-start"
+              style={{marginTop: '5rem'}}
               variants={itemVariants}
             >
               <motion.span className="hero__eyebrow" variants={itemVariants}>
                 ABOUT US
               </motion.span>
 
-              <motion.h1 className="hero__title" variants={itemVariants}>
-                Aligning people, solutions, and success.
+              <motion.h1 className="hero__title fw-light" variants={itemVariants} style={{fontSize: '52px'}}>
+                Aligning people, solutions, <br /> and success.
               </motion.h1>
             </motion.div>
           </motion.div>
@@ -252,7 +253,7 @@ function About() {
           variants={containerVariants}
         >
           <motion.header className="first__header" variants={itemVariants}>
-            <motion.h1 className="first__eyebrow" variants={itemVariants}>
+            <motion.h1 className="first__eyebrow" variants={itemVariants} style={{fontSize: '55px'}}>
               OUR PRESENCE
             </motion.h1>
             <motion.p className="first__lead" variants={itemVariants}>

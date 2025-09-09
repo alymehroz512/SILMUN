@@ -18,15 +18,6 @@ import CarouselImage6 from "../assets/home/CarouselImage6.png";
 import CarouselImage7 from "../assets/home/CarouselImage7.png";
 import CarouselImage8 from "../assets/home/CarouselImage8.png";
 
-import RS1 from "../assets/home/RS1.svg";
-import RS2 from "../assets/home/RS2.svg";
-import RS3 from "../assets/home/RS3.svg";
-import RS4 from "../assets/home/RS4.svg";
-import RS5 from "../assets/home/RS5.svg";
-import RS6 from "../assets/home/RS6.svg";
-import RS7 from "../assets/home/RS7.svg";
-import RS8 from "../assets/home/RS8.svg";
-
 import OurPresence from "../assets/home/our-presence.png";
 import Country1 from "../assets/home/Country1.jpg";
 import Country2 from "../assets/home/Country2.jpg";
@@ -46,143 +37,54 @@ function Home() {
   ];
 
   const industries = [
-    {
-      name: "Healthcare Services",
-      image: CarouselImage1,
-      description:
-        "Providing innovative solutions to enhance patient care, streamline operations, and improve overall healthcare outcomes across the industry.",
-    },
-    {
-      name: "FinTech & Banking",
-      image: CarouselImage2,
-      description:
-        "Offering advanced technology solutions that improve security, efficiency, and customer experience in the financial and banking sectors.",
-    },
-    {
-      name: "E-Commerce & Retail",
-      image: CarouselImage3,
-      description:
-        "Delivering end-to-end e-commerce solutions, from custom storefronts to secure payment systems, for a seamless online shopping experience.",
-    },
-    {
-      name: "Edu. Techs & E-learning",
-      image: CarouselImage4,
-      description:
-        "Creating scalable, technology-driven platforms that enhance learning engagement, accessibility, and educational outcomes across all sectors.",
-    },
-    {
-      name: "Logistics & Supply Chain",
-      image: CarouselImage5,
-      description:
-        "Streamlining logistics and supply chain operations with technology-driven solutions for improved efficiency, visibility, and performance.",
-    },
-    {
-      name: "CRM Services",
-      image: CarouselImage6,
-      description:
-        "Offering CRM solutions with Salesforce and ServiceNow to automate workflows, optimize customer relationships, and drive business efficiency.",
-    },
-    {
-      name: "Startups & SMBs",
-      image: CarouselImage7,
-      description:
-        "Providing scalable solutions, strategic planning, and technology to foster the growth and long-term success of startups and SMBs.",
-    },
-    {
-      name: "AI Driven Solutions",
-      image: CarouselImage8,
-      description:
-        "Leveraging AI technology to optimize business operations with data-driven insights, automation, and intelligent decision-making for growth.",
-    },
+    { name: "Healthcare Services", image: CarouselImage1, description: "Providing innovative solutions to enhance patient care, streamline operations, and improve overall healthcare outcomes across the industry." },
+    { name: "FinTech & Banking", image: CarouselImage2, description: "Offering advanced technology solutions that improve security, efficiency, and customer experience in the financial and banking sectors." },
+    { name: "E-Commerce & Retail", image: CarouselImage3, description: "Delivering end-to-end e-commerce solutions, from custom storefronts to secure payment systems, for a seamless online shopping experience." },
+    { name: "Edu. Techs & E-learning", image: CarouselImage4, description: "Creating scalable, technology-driven platforms that enhance learning engagement, accessibility, and educational outcomes across all sectors." },
+    { name: "Logistics & Supply Chain", image: CarouselImage5, description: "Streamlining logistics and supply chain operations with technology-driven solutions for improved efficiency, visibility, and performance." },
+    { name: "CRM Services", image: CarouselImage6, description: "Offering CRM solutions with Salesforce and ServiceNow to automate workflows, optimize customer relationships, and drive business efficiency." },
+    { name: "Startups & SMBs", image: CarouselImage7, description: "Providing scalable solutions, strategic planning, and technology to foster the growth and long-term success of startups and SMBs." },
+    { name: "AI Driven Solutions", image: CarouselImage8, description: "Leveraging AI technology to optimize business operations with data-driven insights, automation, and intelligent decision-making for growth." },
   ];
-
-  // const recruitmentSolutions = [
-  //   { title: "IT Staffing Services", icon: RS1 },
-  //   { title: "Technical Talent Acquisition", icon: RS2 },
-  //   { title: "Executive Search (CTO, CIO, etc.)", icon: RS3 },
-  //   { title: "Contract & Remote Hiring", icon: RS4 },
-  //   { title: "Freelance & Project-Based", icon: RS5 },
-  //   { title: "Staff Augmentation", icon: RS6 },
-  //   { title: "Recruitment Process Outsourcing (RPO)", icon: RS7 },
-  //   { title: "Offshore / Nearshore Hiring Solutions", icon: RS8 },
-  // ];
 
   const keywords = ["INNOVATIVE", "RELIABLE", "EFFICIENT", "COST EFFECTIVE"];
 
-  /* ===== Zoom-In Variants (for non-carousel sections only) ===== */
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.15, delayChildren: 0.15 } },
-  };
-  const itemVariants = {
-    hidden: { opacity: 0, scale: 0.86, filter: "blur(4px)" },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      filter: "blur(0px)",
-      transition: { duration: 0.6, ease: [0.2, 0.8, 0.2, 1] },
-    },
-  };
-  const heroVariants = {
-    hidden: { opacity: 0, scale: 0.9, filter: "blur(6px)" },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      filter: "blur(0px)",
-      transition: { duration: 0.8, ease: "easeOut", when: "beforeChildren", staggerChildren: 0.12 },
-    },
-  };
+  // ===== Anim variants
+  const containerVariants = { hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.15, delayChildren: 0.15 } } };
+  const itemVariants = { hidden: { opacity: 0, scale: 0.86, filter: "blur(4px)" }, visible: { opacity: 1, scale: 1, filter: "blur(0px)", transition: { duration: 0.6, ease: [0.2, 0.8, 0.2, 1] } } };
+  const heroVariants = { hidden: { opacity: 0, scale: 0.9, filter: "blur(6px)" }, visible: { opacity: 1, scale: 1, filter: "blur(0px)", transition: { duration: 0.8, ease: "easeOut", when: "beforeChildren", staggerChildren: 0.12 } } };
 
   // Refs / inView
   const heroRef = useRef(null);
   const firstSectionRef = useRef(null);
   const industriesRef = useRef(null);
-  // const recruitmentRef = useRef(null);
 
   const heroInView = useInView(heroRef, { once: false, margin: "-10% 0px" });
   const firstSectionInView = useInView(firstSectionRef, { once: false, margin: "-10% 0px" });
   const industriesInView = useInView(industriesRef, { once: false, margin: "-10% 0px" });
-  // const recruitmentInView = useInView(recruitmentRef, { once: false, margin: "-10% 0px" });
 
   // Parallax for hero
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start end", "end start"] });
   const parallaxY = useTransform(scrollYProgress, [0, 1], [0, -50]);
 
-  const autoScroll = useRef(
-    AutoScroll({
-      speed: 1.6,
-      direction: "backward",   // 👈 move right → left
-      stopOnMouseEnter: true,
-      stopOnInteraction: false,
-      startOnInit: true,
-    })
-  );
+  // Embla auto scroll
+  const autoScroll = useRef(AutoScroll({ speed: 1.6, direction: "backward", stopOnMouseEnter: true, stopOnInteraction: false, startOnInit: true }));
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "start", dragFree: true, skipSnaps: false, containScroll: "trimSnaps" }, [autoScroll.current]);
 
-  const [emblaRef, emblaApi] = useEmblaCarousel(
-    {
-      loop: true,
-      align: "start",
-      dragFree: true, // smooth continuous glide
-    },
-    [autoScroll.current]
-  );
-
-  // Controls mapped to visual direction:
   const handleNext = useCallback(() => {
     if (!emblaApi) return;
     autoScroll.current?.stop?.();
-    emblaApi.scrollNext(); // opposite of auto direction
+    emblaApi.scrollNext();
     autoScroll.current?.play && setTimeout(() => autoScroll.current.play(), 400);
   }, [emblaApi]);
 
   const handlePrev = useCallback(() => {
     if (!emblaApi) return;
     autoScroll.current?.stop?.();
-    emblaApi.scrollPrev(); // same as auto direction (right→left)
+    emblaApi.scrollPrev();
     autoScroll.current?.play && setTimeout(() => autoScroll.current.play(), 400);
   }, [emblaApi]);
 
-  // Pause auto-scroll if the section isn't in view (optional; smoother on some GPUs)
   useEffect(() => {
     const plugin = autoScroll.current;
     if (!plugin?.play || !plugin?.stop) return;
@@ -192,148 +94,119 @@ function Home() {
 
   return (
     <>
-      {/* HERO */}
-      <section
-        className="section section--hero"
-        style={{ backgroundImage: `url(${HomeHeroImage})` }}
-        ref={heroRef}
-      >
-        <motion.div
-          className="container hero"
-          initial="hidden"
-          animate={heroInView ? "visible" : "hidden"}
-          variants={heroVariants}
-          style={{ y: parallaxY }}
-        >
-          <motion.div className="row justify-content-start hero__row mt-5 mb-5" variants={containerVariants}>
-            <motion.div className="col-12 col-md-8 hero__col hero__col--content text-start" variants={itemVariants}>
-              <motion.h1 className="hero__title text-uppercase mt-5" variants={itemVariants}>
-                <span style={{ color: "#fff" , fontWeight: 'lighter' }}>
-                  Empowering Businesses<br />with
+      {/* ===== HERO ===== */}
+      <section className="home-section home-hero-section" style={{ backgroundImage: `url(${HomeHeroImage})` }} ref={heroRef}>
+        <motion.div className="container-xxl home-hero" initial="hidden" animate={heroInView ? "visible" : "hidden"} variants={heroVariants} style={{ y: parallaxY }}>
+          <motion.div className="row justify-content-start home-hero__row g-3" variants={containerVariants}>
+            <motion.div className="col-12 col-md-10 col-lg-9 home-hero__col text-start d-flex flex-column justify-content-center" variants={itemVariants}>
+              <motion.h1 className="home-hero__title text-uppercase"
+                variants={itemVariants}
+                style={{marginTop: '7rem'}}
+              >
+                <span className="home-hero__title-light">
+                  Empowering Businesses
+                  <br />
+                  with
                 </span>{" "}
-                <span className="hero__brand">
+                <span className="home-hero__brand">
                   <TypeAnimation
                     sequence={["Exceptional Talent", 2000, "", 1000]}
                     wrapper="span"
                     cursor={true}
                     repeat={Infinity}
-                    style={{ color: "#07FBFF" , fontWeight: 'lighter' }}
                   />
                 </span>
               </motion.h1>
-              <motion.p className="hero__subtitle w-75" variants={itemVariants}>
-                We deliver specialized talent across diverse technology domains, helping
-                organizations build the teams that turn vision into reality.
+
+              <motion.p className="home-hero__subtitle" variants={itemVariants}>
+                We deliver specialized talent across diverse technology domains,
+                helping organizations build the teams that turn vision into
+                reality.
               </motion.p>
-              <motion.div className="hero__keywords" variants={containerVariants}>
-                <div className="hero__keywords-inline d-none d-sm-flex align-items-center gap-2 flex-wrap flex-lg-nowrap">
-                  {["INNOVATIVE", "RELIABLE", "EFFICIENT", "COST EFFECTIVE"].map((keyword, index) => (
+
+              <motion.div className="home-hero__keywords" variants={containerVariants}>
+                {/* Desktop / tablet inline */}
+                <div className="home-hero__keywords-inline d-none d-sm-flex align-items-center gap-2 flex-wrap flex-lg-nowrap">
+                  {keywords.map((keyword, index) => (
                     <React.Fragment key={index}>
-                      <motion.span className="hero__badge" style={{ marginTop: "-3px", color: "#fff" }} variants={itemVariants}>
+                      <motion.span className="home-hero__badge" variants={itemVariants} style={{marginTop: '-0.2rem'}}>
                         {keyword}
                       </motion.span>
-                      {index < keywords.length - 1 && <div className="vr hero__vr" style={{ backgroundColor: "#07FBFF" }}></div>}
+                      {index < keywords.length - 1 && <div className="vr home-hero__vr" style={{width: '2px' , color: '#07fbff'}} />}
                     </React.Fragment>
                   ))}
                 </div>
-                <ul className="hero__keywords-list d-sm-none list-unstyled">
+                {/* Mobile stacked */}
+                <ul className="home-hero__keywords-list d-sm-none list-unstyled mb-0">
                   {keywords.map((keyword, index) => (
-                    <motion.li key={index} className="hero__badge" variants={itemVariants}>
+                    <motion.li key={index} className="home-hero__badge" variants={itemVariants}>
                       {keyword}
                     </motion.li>
                   ))}
                 </ul>
               </motion.div>
-              <motion.div className="hero__actions" variants={itemVariants}>
-                <Link to="/contact" className="btn btn--outline text-uppercase">
-                  get in touch
-                </Link>
+
+              <motion.div className="home-hero__actions" variants={itemVariants}>
+                <Link to="/contact" className="btn btn--outline text-uppercase">get in touch</Link>
               </motion.div>
             </motion.div>
           </motion.div>
         </motion.div>
       </section>
 
-      {/* OUR PRESENCE */}
-      <section
-        className="section section--first"
-        ref={firstSectionRef}
-        style={{ backgroundImage: `url(${OurPresence})` }}
-      >
-        <motion.div
-          className="container first mt-5 mb-5"
-          initial="hidden"
-          animate={firstSectionInView ? "visible" : "hidden"}
-          variants={containerVariants}
-        >
-          <motion.header className="first__header" variants={itemVariants}>
-            <motion.h1 className="first__eyebrow" variants={itemVariants}>
+      {/* ===== OUR PRESENCE ===== */}
+      <section className="home-section home-presence-section" ref={firstSectionRef} style={{ backgroundImage: `url(${OurPresence})` }}>
+        <motion.div className="container-xxl home-presence" initial="hidden" animate={firstSectionInView ? "visible" : "hidden"} variants={containerVariants}>
+          <motion.header className="home-presence__header text-center" variants={itemVariants}>
+            <motion.h1 className="home-presence__title" variants={itemVariants}>
               OUR PRESENCE
             </motion.h1>
-            <motion.p className="first__lead" variants={itemVariants}>
-              We are a trusted recruitment partner helping businesses secure the right talent to
-              excel in the digital era. With expertise across multiple technology domains, we match
-              organizations with skilled professionals who bring innovation, agility, and results.
-              Besides being a service provider we specialize in providing tailored solutions.
+            <motion.p className="home-presence__lead" variants={itemVariants}>
+              We are a trusted recruitment partner helping businesses secure the
+              right talent to excel in the digital era. With expertise across
+              multiple technology domains, we match organizations with skilled
+              professionals who bring innovation, agility, and results. Besides
+              being a service provider we specialize in providing tailored
+              solutions.
             </motion.p>
           </motion.header>
-          <motion.div className="presence__container mt-5 mb-0" variants={containerVariants}>
-            <div className="presence__grid">
-              {presence.map((country, index) => (
-                <motion.div className="presence__item" key={index} variants={itemVariants}>
-                  <motion.div
-                    className="presence__image-wrapper"
-                    variants={itemVariants}
-                    whileHover={{ scale: 1.08, rotate: 3 }}
-                  >
-                    <motion.img
-                      src={country.img}
-                      alt={country.alt}
-                      className="presence__image"
-                      variants={itemVariants}
-                    />
-                  </motion.div>
-                  <motion.h5 className="presence__title" variants={itemVariants}>
-                    {country.name}
-                  </motion.h5>
+
+          <motion.div className="home-presence__grid mt-4" variants={containerVariants}>
+            {presence.map((country, index) => (
+              <motion.div className="home-presence__item" key={index} variants={itemVariants}>
+                <motion.div className="home-presence__image-wrap" variants={itemVariants} whileHover={{ scale: 1.08, rotate: 3 }}>
+                  <motion.img src={country.img} alt={country.alt} className="home-presence__image" loading="lazy" />
                 </motion.div>
-              ))}
-            </div>
+                <motion.h5 className="home-presence__country" variants={itemVariants}>
+                  {country.name}
+                </motion.h5>
+              </motion.div>
+            ))}
           </motion.div>
         </motion.div>
       </section>
 
-      {/* INDUSTRIES — Carousel (no on-scroll animations inside) */}
-      <section className="section section--industries" ref={industriesRef}>
-        <motion.div
-          className="container industries"
-          initial="hidden"
-          animate={industriesInView ? "visible" : "hidden"}
-          variants={containerVariants}
-        >
-          <motion.header className="industries__header text-center mb-3" variants={itemVariants}>
-            <motion.h1 className="industries__title" style={{ color: "#222222" }} variants={itemVariants}>
-              Industries We Serve
-            </motion.h1>
-            <motion.p className="industries__description" style={{ color: "#6C6C6C" }} variants={itemVariants}>
-              At Silmun, we provide tailored recruitment and technology solutions across industries,
-              streamlining hiring and enhancing operations.
+      {/* ===== INDUSTRIES (Embla Carousel) ===== */}
+      <section className="home-section home-industries-section" ref={industriesRef}>
+        <motion.div className="container-xxl home-industries" initial="hidden" animate={industriesInView ? "visible" : "hidden"} variants={containerVariants}>
+          <motion.header className="home-industries__header text-center" variants={itemVariants}>
+            <motion.h1 className="home-industries__title" variants={itemVariants}>Industries We Serve</motion.h1>
+            <motion.p className="home-industries__desc" variants={itemVariants}>
+              At Silmun, we provide tailored recruitment and technology
+              solutions across industries, streamlining hiring and enhancing
+              operations.
             </motion.p>
           </motion.header>
 
-          {/* Embla viewport */}
-          <div className="industries__carousel mt-4 mb-3" ref={emblaRef}>
-            <div className="industries__carousel-container">
+          <div className="home-industries__embla mt-3" ref={emblaRef}>
+            <div className="home-industries__embla-container">
               {industries.map((industry, i) => (
-                <div className="industries__carousel-slide" key={i}>
-                  <div className="industries__item">
-                    <div
-                      className="industries__item-bg"
-                      style={{ backgroundImage: `url(${industry.image})` }}
-                    ></div>
-                    <div className="industries__item-content">
-                      <h3 className="industries__item-title">{industry.name}</h3>
-                      <p className="industries__item-text">{industry.description}</p>
+                <div className="home-industries__slide" key={i}>
+                  <div className="home-industries__card">
+                    <div className="home-industries__bg" style={{ backgroundImage: `url(${industry.image})` }} />
+                    <div className="home-industries__content">
+                      <h3 className="home-industries__name">{industry.name}</h3>
+                      <p className="home-industries__text">{industry.description}</p>
                     </div>
                   </div>
                 </div>
@@ -341,53 +214,16 @@ function Home() {
             </div>
           </div>
 
-          {/* Prev/Next controls (icons + text) */}
-          <div className="industries__controls">
-            <button className="industries__btn" onClick={handlePrev} aria-label="Previous">
-              <FiChevronLeft className="industries__btn-icon" />
-              {/* <span>Previous</span> */}
+          <div className="home-industries__controls">
+            <button className="home-industries__btn" onClick={handlePrev} aria-label="Previous">
+              <FiChevronLeft className="home-industries__btn-icon" />
             </button>
-            <button className="industries__btn" onClick={handleNext} aria-label="Next">
-              {/* <span>Next</span> */}
-              <FiChevronRight className="industries__btn-icon" />
+            <button className="home-industries__btn" onClick={handleNext} aria-label="Next">
+              <FiChevronRight className="home-industries__btn-icon" />
             </button>
           </div>
         </motion.div>
       </section>
-
-      {/* RECRUITMENT SOLUTIONS (no icon spin) */}
-      {/* <section className="section section--recruitment" ref={recruitmentRef}>
-        <motion.div
-          className="container recruitment"
-          initial="hidden"
-          animate={recruitmentInView ? "visible" : "hidden"}
-          variants={containerVariants}
-        >
-          <motion.header className="recruitment__header text-center mb-5" variants={itemVariants}>
-            <motion.h2 className="recruitment__title" variants={itemVariants}>
-              Recruitment Solutions
-            </motion.h2>
-          </motion.header>
-          <motion.div className="row g-4 recruitment__grid mb-3" variants={containerVariants}>
-            {recruitmentSolutions.map((item, idx) => (
-              <div className="col-12 col-sm-6 col-lg-3" key={idx}>
-                <motion.div
-                  className="recruitment-card"
-                  variants={itemVariants}
-                  whileHover={{ scale: 1.05, boxShadow: "0 16px 38px rgba(0, 0, 0, 0.12)" }}
-                >
-                  <div className="recruitment-card__icon">
-                    <img src={item.icon} alt={`${item.title} icon`} />
-                  </div>
-                  <motion.h5 className="recruitment-card__title" variants={itemVariants}>
-                    {item.title}
-                  </motion.h5>
-                </motion.div>
-              </div>
-            ))}
-          </motion.div>
-        </motion.div>
-      </section> */}
     </>
   );
 }
