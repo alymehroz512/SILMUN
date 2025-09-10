@@ -155,7 +155,7 @@ export default function AIServices() {
         <div className="container position-relative">
           <div className="row">
             <div className="col-12 col-md-6">
-              <p className="ais-hero-eyebrow text-uppercase fw-bolder">
+              <p className="ais-hero-eyebrow text-uppercase">
                 ARTIFICIAL INTELLIGENCE
               </p>
               <p className="ais-hero-title">
@@ -179,7 +179,7 @@ export default function AIServices() {
             {/* LEFT: heading + paragraph */}
             <div className="col-12 col-lg-6 mb-5">
               <h1
-                className="ais-band-title-eyebrow text-uppercase fw-bolder"
+                className="ais-band-title-eyebrow text-uppercase"
                 style={{ fontSize: "70px" }}
               >
                 ai

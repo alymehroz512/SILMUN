@@ -148,7 +148,7 @@ export default function DevopsServices() {
         <div className="container position-relative">
           <div className="row">
             <div className="col-12 col-md-8">
-              <p className="ais-hero-eyebrow text-uppercase fw-bolder">
+              <p className="ais-hero-eyebrow text-uppercase">
                 DEVOPS
               </p>
               <p className="ais-hero-title">
@@ -171,7 +171,7 @@ export default function DevopsServices() {
             {/* LEFT: heading + paragraph */}
             <div className="col-12 col-lg-6 mb-5">
               <h1
-                className="ais-band-title-eyebrow text-uppercase fw-bolder"
+                className="ais-band-title-eyebrow text-uppercase"
                 style={{ fontSize: "70px" }}
               >
                 DevOps

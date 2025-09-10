@@ -298,7 +298,7 @@ img,svg,video{ max-width:100%; height:auto; display:block; }
 }
 .home-services__item:hover{ transform:translateY(-2px); }
 
-.home-services__logo{ max-width:72%; max-height:72%; object-fit:contain; }
+.home-services__logo{ max-width:82%; max-height:92%; object-fit:contain; }
 
 /* label on hover; white for contrast over hero */
 .home-services__label{

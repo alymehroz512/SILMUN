@@ -150,7 +150,7 @@ export default function StackServices() {
         <div className="container position-relative">
           <div className="row">
             <div className="col-12 col-md-6">
-              <p className="ais-hero-eyebrow text-uppercase fw-bolder">
+              <p className="ais-hero-eyebrow text-uppercase">
                 MERN STACK
               </p>
               <p className="ais-hero-title">
@@ -173,7 +173,7 @@ export default function StackServices() {
             {/* LEFT: heading + paragraph */}
             <div className="col-12 col-lg-6 mb-5">
               <h1
-                className="ais-band-title-eyebrow text-uppercase fw-bolder"
+                className="ais-band-title-eyebrow text-uppercase"
                 style={{ fontSize: "70px" }}
               >
                 MERN Stack
