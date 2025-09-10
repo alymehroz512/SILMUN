@@ -120,7 +120,7 @@ const Footer = () => {
           <Col xs={6} className="text-end py-0">
             <div className="social-icons">
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/company/silmun-inc/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mx-1 social-icon"

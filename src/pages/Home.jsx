@@ -239,19 +239,42 @@ function Home() {
                   with
                 </span>{" "}
                 <span className="home-hero__brand">
-                  <TypeAnimation
-                    sequence={["Exceptional Talent", 2000, "", 1000]}
-                    wrapper="span"
-                    cursor={true}
-                    repeat={Infinity}
-                  />
+                  {/* Desktop/Tablet: improved typing animation (no cursor) */}
+                  <span className="typefx d-none d-sm-inline">
+                    <TypeAnimation
+                      sequence={[
+                        "Exceptional Talent",
+                        1800,
+                        "",
+                        400,
+                        "Elite Engineers",
+                        1800,
+                        "",
+                        400,
+                        "AI-Driven Teams",
+                        1800,
+                        "",
+                        400,
+                      ]}
+                      speed={64} // smoother typing
+                      deletionSpeed={68} // smoother backspace
+                      preRenderFirstString // avoid initial blank flash
+                      wrapper="span"
+                      cursor={false} // Hides the (|) cursor
+                      repeat={Infinity}
+                    />
+                  </span>
+
+                  {/* Mobile: no typing effect, just clean static text */}
+                  <span className="typefx-fallback d-inline d-sm-none">
+                    Exceptional Talent
+                  </span>
                 </span>
               </motion.h1>
 
               <motion.p className="home-hero__subtitle" variants={itemVariants}>
-                We deliver specialized talent across diverse technology domains,
-                helping organizations build the teams that turn vision into
-                reality.
+                Discover how our blend of staffing and digital services creates
+                practical solutions that drive efficiency and long-term growth.
               </motion.p>
 
               <motion.div
@@ -277,14 +300,20 @@ function Home() {
                       {index < 3 && (
                         <div
                           className="vr home-hero__vr"
-                          style={{ width: "2px", color: "#07fbff" }}
+                          style={{
+                            width: "2px",
+                            color: "#07fbff",
+                            borderRadius: "2px",
+                            boxShadow:
+                              "0 0 10px rgba(7,251,255,.6), 0 0 2px rgba(7,251,255,.85) inset",
+                          }}
                         />
                       )}
                     </React.Fragment>
                   ))}
                 </div>
                 {/* Mobile stacked */}
-                <ul className="home-hero__keywords-list d-sm-none list-unstyled mb-0">
+                <ul className="home-hero__keywords-list d-none list-unstyled mb-0">
                   {[
                     "INNOVATIVE",
                     "RELIABLE",
@@ -311,40 +340,40 @@ function Home() {
                 </Link>
               </motion.div>
             </motion.div>
-            {/* ===== SERVICES TICKER (centered, no tile bg) ===== */}
-            <motion.section
-              className="home-services-inline"
-              variants={itemVariants}
-            >
-              <div className="home-services-panel">
-                <div className="home-services__ticker">
-                  <div className="home-services__mask">
-                    <div className="home-services__track">
-                      {[...services, ...services].map((svc, i) => (
-                        <Link
-                          to={svc.to}
-                          className="home-services__item mb-5"
-                          key={i}
-                          aria-label={svc.name}
-                        >
-                          <img
-                            src={svc.img}
-                            alt={svc.name}
-                            className="home-services__logo"
-                            loading="lazy"
-                          />
-                          <span className="home-services__label fw-light">
-                            {svc.name}
-                          </span>
-                        </Link>
-                      ))}
-                    </div>
+          </motion.div>
+          {/* ===== SERVICES TICKER (centered, no tile bg) ===== */}
+          <motion.section
+            className="home-services-inline"
+            variants={itemVariants}
+          >
+            <div className="home-services-panel">
+              <div className="home-services__ticker">
+                <div className="home-services__mask">
+                  <div className="home-services__track">
+                    {[...services, ...services].map((svc, i) => (
+                      <Link
+                        to={svc.to}
+                        className="home-services__item mb-5"
+                        key={i}
+                        aria-label={svc.name}
+                      >
+                        <img
+                          src={svc.img}
+                          alt={svc.name}
+                          className="home-services__logo"
+                          loading="lazy"
+                        />
+                        <span className="home-services__label fw-light">
+                          {svc.name}
+                        </span>
+                      </Link>
+                    ))}
                   </div>
                 </div>
               </div>
-            </motion.section>
-            {/* ===== /SERVICES TICKER ===== */}
-          </motion.div>
+            </div>
+          </motion.section>
+          {/* ===== /SERVICES TICKER ===== */}
         </motion.div>
       </section>
 

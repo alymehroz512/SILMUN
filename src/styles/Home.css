@@ -138,7 +138,7 @@ img,svg,video{ max-width:100%; height:auto; display:block; }
   position:relative; width:100%; height:400px; padding:2rem;
   display:flex; flex-direction:column; justify-content:flex-end; align-items:flex-start;
   border-radius:40px; overflow:hidden; box-shadow:var(--shadow-card);
-  transition:transform .3s ease, box-shadow .3s ease;
+  transition:transform .3s ease, box-shadow .3s ease; cursor: pointer;
 }
 .home-industries__bg{ position:absolute; inset:0; background-size:cover; background-position:center; transition:filter .4s ease, transform .4s ease; z-index:0; }
 .home-industries__card::after{
@@ -302,8 +302,8 @@ img,svg,video{ max-width:100%; height:auto; display:block; }
 
 /* label on hover; white for contrast over hero */
 .home-services__label{
-  position:absolute; left:0; right:0; bottom:-36px; text-align:center;
-  font-weight:700; font-size:16px; color:#fff;
+  position:absolute; left:0; right:0; bottom:-18px; text-align:center;
+  font-size:20px; color:#fff;
   text-shadow: 0 1px 2px rgba(0,0,0,.55);
   opacity:0; transform:translateY(6px);
   transition:opacity .25s ease, transform .25s ease;
@@ -320,11 +320,42 @@ img,svg,video{ max-width:100%; height:auto; display:block; }
 }
 @media (max-width:576px){
   .home-services__item{ width:100px; height:100px; }
-  .home-services__label{ font-size:14px; bottom:-28px; }
+  .home-services__label{ font-size:14px; bottom:-20px; }
 }
 @media (max-width:425px){
   .home-services__item{ width:92px; height:92px; }
 }
+
+
+
+/* ==========================================================
+   IMPROVED TYPING EFFECT (NO CURSOR, MOBILE-HIDE)
+   ========================================================== */
+.typefx {
+  display: inline-block;
+  min-width: 16ch; /* prevent layout jump while swapping phrases */
+  color: var(--brand);
+  text-shadow: 0 0 10px rgba(7, 251, 255, 0.18);
+}
+
+/* Safety: if library ever injects a cursor span, nuke it */
+.typefx .typewriter-cursor { display: none !important; }
+
+/* Mobile: typing hidden (we also used Bootstrap d-none/d-sm-inline) */
+@media (max-width: 576px) {
+  .typefx { display: none !important; }
+  .typefx-fallback { display: inline !important; }
+}
+
+
+
+
+
+
+
+
+
+
 
 
 

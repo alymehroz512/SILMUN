@@ -1,9 +1,17 @@
 import React, { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { motion, useInView, useAnimation } from "framer-motion";
+import {
+  motion,
+  useInView,
+  useAnimation,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import "../styles/Services.css";
+
 import HeroBackgroundImage from "../assets/services/serviceshero.png";
 import ThirdSectionBackgroundImage from "../assets/services/servicesSecondSectionImage.svg";
+
 import AIIcon from "../assets/services/CardIcon1.svg";
 import DevOpsIcon from "../assets/services/CardIcon2.svg";
 import SalesforceIcon from "../assets/services/CardIcon3.svg";
@@ -14,37 +22,51 @@ import DotNetIcon from "../assets/services/CardIcon7.svg";
 import ECommerceIcon from "../assets/services/CardIcon8.svg";
 
 function Services() {
-  // Refs and animation controls for hero section
+  // ===== HERO (match About) =====
   const heroRef = useRef(null);
-  const heroInView = useInView(heroRef, { once: false, margin: "-20% 0px" });
-  const heroControls = useAnimation();
+  const heroInView = useInView(heroRef, { once: false, margin: "-10% 0px" });
 
-  // Refs and animation controls for fourth section
+  // About-like animation variants
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.2, delayChildren: 0.3 },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 50, filter: "blur(5px)" },
+    visible: {
+      opacity: 1,
+      y: 0,
+      filter: "blur(0px)",
+      transition: { duration: 0.8, ease: [0.6, -0.05, 0.01, 0.99] },
+    },
+  };
+
+  const heroVariants = {
+    hidden: { opacity: 0, scale: 0.95, filter: "blur(5px)" },
+    visible: {
+      opacity: 1,
+      scale: 1,
+      filter: "blur(0px)",
+      transition: { duration: 1, ease: "easeOut", staggerChildren: 0.2 },
+    },
+  };
+
+  // Parallax effect for hero content
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start end", "end start"],
+  });
+  const parallaxY = useTransform(scrollYProgress, [0, 1], [0, -50]);
+
+  // ===== CARDS SECTION =====
   const fourthSectionRef = useRef(null);
   const fourthSectionInView = useInView(fourthSectionRef, { margin: "-100px" });
   const fourthSectionControls = useAnimation();
 
-  // Animation variants for hero section
-  const topToBottom = {
-    hidden: { opacity: 0, y: -100, filter: "blur(5px)" },
-    visible: {
-      opacity: 1,
-      y: 0,
-      filter: "blur(0px)",
-      transition: { duration: 0.8, ease: "easeOut" },
-    },
-  };
-  const bottomToTop = {
-    hidden: { opacity: 0, y: 100, filter: "blur(5px)" },
-    visible: {
-      opacity: 1,
-      y: 0,
-      filter: "blur(0px)",
-      transition: { duration: 0.8, ease: "easeOut" },
-    },
-  };
-
-  // Animation variants for fourth section
   const fourthSectionVariants = {
     hidden: { opacity: 0, y: 50 },
     visible: {
@@ -54,7 +76,6 @@ function Services() {
     },
   };
 
-  // Animation variants for cards
   const cardVariantsLeft = {
     hidden: { opacity: 0, x: -100 },
     visible: (i) => ({
@@ -72,64 +93,53 @@ function Services() {
     }),
   };
 
-  // Control hero section animation
   useEffect(() => {
-    if (heroInView) {
-      heroControls.start("visible");
-    } else {
-      heroControls.start("hidden");
-    }
-  }, [heroInView, heroControls]);
-
-  // Control fourth section animation
-  useEffect(() => {
-    if (fourthSectionInView) {
-      fourthSectionControls.start("visible");
-    } else {
-      fourthSectionControls.start("hidden");
-    }
+    if (fourthSectionInView) fourthSectionControls.start("visible");
+    else fourthSectionControls.start("hidden");
   }, [fourthSectionInView, fourthSectionControls]);
 
   return (
-    <>
-      {/* HERO SECTION */}
+    <main className="services-page">
+      {/* ===== HERO SECTION (identical behavior to About, but no bg block behind text) ===== */}
       <section
         className="section section--hero"
         style={{ backgroundImage: `url(${HeroBackgroundImage})` }}
         ref={heroRef}
       >
-        <div className="container hero">
+        <motion.div
+          className="container hero"
+          initial="hidden"
+          animate={heroInView ? "visible" : "hidden"}
+          variants={heroVariants}
+          style={{ y: parallaxY }}
+        >
           <motion.div
             className="row justify-content-start hero__row mt-5 mb-5"
-            variants={topToBottom}
-            initial="hidden"
-            animate={heroControls}
+            variants={containerVariants}
           >
             <motion.div
               className="col-12 col-md-8 hero__col hero__col--content text-start"
-              style={{marginTop: '5rem'}}
-              variants={bottomToTop}
+              style={{ marginTop: "5rem" }}
+              variants={itemVariants}
+              data-in-view={heroInView}
             >
-              <motion.span
-                className="hero__title text-uppercase"
-                style={{ color: "#07FBFF", fontSize: "29px" }}
-                variants={topToBottom}
-              >
-                Services
+              <motion.span className="hero__eyebrow" variants={itemVariants}>
+                SERVICES
               </motion.span>
+
               <motion.h1
-                className="hero__subtitle fw-light"
-                style={{ color: "#fff", fontSize: "52px" }}
-                variants={bottomToTop}
+                className="hero__title fw-light"
+                variants={itemVariants}
+                style={{ fontSize: "52px" }}
               >
-                Smart solutions, Seamless delivery and Measurable impact
+                Smart solutions, Seamless delivery, & Measurable impact.
               </motion.h1>
             </motion.div>
           </motion.div>
-        </div>
+        </motion.div>
       </section>
 
-      {/* CARDS SECTION */}
+      {/* ===== CARDS SECTION ===== */}
       <section
         className="services-section services-section--cards"
         ref={fourthSectionRef}
@@ -138,8 +148,9 @@ function Services() {
           className="services-cards__background"
           style={{ backgroundImage: `url(${ThirdSectionBackgroundImage})` }}
         ></div>
+
         <div className="container">
-          {/* NEW: Section heading + description (centered) */}
+          {/* Intro */}
           <motion.div
             className="row justify-content-center"
             variants={fourthSectionVariants}
@@ -161,6 +172,7 @@ function Services() {
             </div>
           </motion.div>
 
+          {/* Cards */}
           <motion.div
             className="row justify-content-center mt-4 mb-5"
             variants={fourthSectionVariants}
@@ -170,7 +182,7 @@ function Services() {
             <div className="col-12 position-relative">
               <div className="services-vertical-line"></div>
 
-              {/* Card 1 - AI (Left) */}
+              {/* 01 - AI / ML (Left) */}
               <motion.div
                 className="services-card services-card--left"
                 style={{ marginTop: "2rem", marginBottom: "2rem" }}
@@ -198,16 +210,13 @@ function Services() {
                     decision-making, optimizing processes and driving innovation
                     across industries.
                   </p>
-                  <Link
-                    to="/services/ai-services"
-                    className="services-card__btn"
-                  >
+                  <Link to="/services/ai-services" className="services-card__btn">
                     Read More
                   </Link>
                 </div>
               </motion.div>
 
-              {/* Card 2 - DevOps (Right) */}
+              {/* 02 - DevOps (Right) */}
               <motion.div
                 className="services-card services-card--right"
                 style={{ marginTop: "6rem", marginBottom: "2rem" }}
@@ -244,7 +253,7 @@ function Services() {
                 </div>
               </motion.div>
 
-              {/* Card 3 - Salesforce (Left) */}
+              {/* 03 - Salesforce (Left) */}
               <motion.div
                 className="services-card services-card--left"
                 style={{ marginTop: "6rem", marginBottom: "2rem" }}
@@ -281,7 +290,7 @@ function Services() {
                 </div>
               </motion.div>
 
-              {/* Card 4 - ServiceNow (Right) */}
+              {/* 04 - ServiceNow (Right) */}
               <motion.div
                 className="services-card services-card--right"
                 style={{ marginTop: "6rem", marginBottom: "2rem" }}
@@ -318,7 +327,7 @@ function Services() {
                 </div>
               </motion.div>
 
-              {/* Card 5 - MERN Stack (Left) */}
+              {/* 05 - MERN (Left) */}
               <motion.div
                 className="services-card services-card--left"
                 style={{ marginTop: "6rem", marginBottom: "2rem" }}
@@ -348,16 +357,13 @@ function Services() {
                     efficiency. Every project is executed with modern web
                     standards in mind for robust and long-term viability.
                   </p>
-                  <Link
-                    to="/services/stack-services"
-                    className="services-card__btn"
-                  >
+                  <Link to="/services/stack-services" className="services-card__btn">
                     Read More
                   </Link>
                 </div>
               </motion.div>
 
-              {/* Card 6 - UI/UX (Right) */}
+              {/* 06 - UI / UX (Right) */}
               <motion.div
                 className="services-card services-card--right"
                 style={{ marginTop: "6rem", marginBottom: "2rem" }}
@@ -385,16 +391,13 @@ function Services() {
                     with functionality to deliver seamless, responsive
                     experiences aligned with your business goals.
                   </p>
-                  <Link
-                    to="/services/uiux-services"
-                    className="services-card__btn"
-                  >
+                  <Link to="/services/uiux-services" className="services-card__btn">
                     Read More
                   </Link>
                 </div>
               </motion.div>
 
-              {/* Card 7 - .NET Development (Left) */}
+              {/* 07 - .NET (Left) */}
               <motion.div
                 className="services-card services-card--left"
                 style={{ marginTop: "6rem", marginBottom: "2rem" }}
@@ -436,7 +439,7 @@ function Services() {
                 </div>
               </motion.div>
 
-              {/* Card 8 - E-Commerce (Right) */}
+              {/* 08 - E-Commerce (Right) */}
               <motion.div
                 className="services-card services-card--right"
                 style={{ marginTop: "6rem", marginBottom: "8rem" }}
@@ -466,10 +469,7 @@ function Services() {
                     meet user expectations but also drive conversion and enhance
                     brand consistency.
                   </p>
-                  <Link
-                    to="/services/ecom-services"
-                    className="services-card__btn"
-                  >
+                  <Link to="/services/ecom-services" className="services-card__btn">
                     Read More
                   </Link>
                 </div>
@@ -478,7 +478,7 @@ function Services() {
           </motion.div>
         </div>
       </section>
-    </>
+    </main>
   );
 }
 

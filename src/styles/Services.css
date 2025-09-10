@@ -33,10 +33,7 @@ html, body {
 .section::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   background: var(--smoky-bg);
   backdrop-filter: var(--smoky-blur);
   opacity: 0;
@@ -48,12 +45,22 @@ html, body {
   opacity: 1;
 }
 
+/* ===== Remove the background block behind hero text on Services page only ===== */
+.services-page .section--hero::before,
+.services-page .hero__col::before {
+  display: none !important;
+}
+.services-page .hero__eyebrow,
+.services-page .hero__title {
+  background: transparent !important;
+}
+
 /* ==========================================================
-   HERO SECTION
+   HERO (match About page styling)
    ========================================================== */
 .section--hero {
   position: relative;
-  height: 100vh;
+  min-height: 100vh;            /* match About */
   width: 100%;
   display: flex;
   align-items: center;
@@ -61,6 +68,7 @@ html, body {
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+  padding: 3rem 1.5rem;         /* match About */
 }
 
 .hero {
@@ -73,8 +81,8 @@ html, body {
 .hero__col {
   min-width: 280px;
   max-width: 100%;
-  text-align: start;
   position: relative;
+  text-align: start;
 }
 
 .hero__col::before {
@@ -87,7 +95,7 @@ html, body {
   background: var(--smoky-bg);
   backdrop-filter: var(--smoky-blur);
   opacity: 0;
-  transition: opacity 0.8s ease;
+  transition: opacity 1s ease;
   z-index: -1;
 }
 
@@ -95,36 +103,25 @@ html, body {
   opacity: 1;
 }
 
+/* eyebrow + title (copied from About) */
+.hero__eyebrow {
+  display: inline-block;
+  font-size: 29px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--brand);
+  margin-bottom: 0.5rem;
+}
+
 .hero__title {
-  margin-bottom: 1rem;
-  font-weight: 500;
+  margin-bottom: 0.75rem;
+  line-height: 1.1;
+  color: var(--white);
+  text-transform: none;
 }
 
 .hero__subtitle {
   margin-bottom: 1.5rem;
-}
-
-.hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.btn.btn--outline {
-  background: transparent !important;
-  color: var(--white);
-  padding: 10px 22px;
-  border-radius: 50px;
-  text-decoration: none;
-  font-weight: 600;
-  border: 2px solid var(--brand);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.btn.btn--outline:hover {
-  color: var(--white);
-  transform: translateY(-4px);
-  box-shadow: 0 8px 20px rgba(7, 251, 255, 0.3);
 }
 
 /* ==========================================================
@@ -137,10 +134,7 @@ html, body {
 
 .services-cards__background {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   background-size: cover;
   background-position: center;
   z-index: -1;
@@ -149,16 +143,13 @@ html, body {
 .services-cards__background::after {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   background-color: #F2F2F24D;
   opacity: 0.1;
   z-index: 0;
 }
 
-/* NEW: Intro above cards */
+/* Intro above cards */
 .services-intro {
   max-width: 900px;
   margin: 0 auto 1rem;
@@ -280,14 +271,14 @@ html, body {
   box-shadow: 0 2px 8px #234756;
 }
 
-/* Responsive */
+/* ==========================================================
+   RESPONSIVE
+   ========================================================== */
 @media (max-width: 768px) {
-  .section--hero {
-    height: 80vh;
-    padding: 2rem 1rem;
-  }
-  .hero__title { font-size: 2rem; }
-  .hero__subtitle { font-size: 1.1rem; }
+  /* Hero (match About breakpoints) */
+  .section--hero { min-height: 80vh; padding: 2rem 1rem; }
+  .hero__eyebrow { font-size: 0.85rem; letter-spacing: 0.14em; }
+  .hero__title { font-size: 2.2rem; }
 
   .services-section--cards {
     padding: 2rem 1rem;
@@ -304,6 +295,7 @@ html, body {
     text-align: left;
     margin-bottom: 2rem;
   }
+
   .services-vertical-line { display: none; }
   .services-card__number { font-size: 2.5rem; }
   .services-card__subheading { font-size: 1.3rem; }
@@ -311,9 +303,9 @@ html, body {
 }
 
 @media (max-width: 425px) {
-  .section--hero { height: 70vh; padding: 1.5rem 0.75rem; }
-  .hero__title { font-size: 1.8rem; }
-  .hero__subtitle { font-size: 1rem; }
+  .section--hero { min-height: 70vh; padding: 1.5rem 0.75rem; }
+  .hero__eyebrow { font-size: 0.8rem; letter-spacing: 0.14em; }
+  .hero__title { font-size: 1.9rem; }
 
   .services-section--cards { padding: 1.5rem 0.75rem; margin-top: 1.5rem; margin-bottom: 1.5rem; }
 
@@ -324,9 +316,9 @@ html, body {
 }
 
 @media (max-width: 375px) {
-  .section--hero { height: 60vh; padding: 1.2rem 0.5rem; }
-  .hero__title { font-size: 1.6rem; }
-  .hero__subtitle { font-size: 0.9rem; }
+  .section--hero { min-height: 60vh; padding: 1.2rem 0.5rem; }
+  .hero__eyebrow { font-size: 0.75rem; }
+  .hero__title { font-size: 1.7rem; }
 
   .services-section--cards { padding: 1.2rem 0.5rem; margin-top: 1.2rem; margin-bottom: 1.2rem; }
 
@@ -334,9 +326,9 @@ html, body {
 }
 
 @media (max-width: 320px) {
-  .section--hero { height: 50vh; padding: 1rem 0.4rem; }
-  .hero__title { font-size: 1.4rem; }
-  .hero__subtitle { font-size: 0.8rem; }
+  .section--hero { min-height: 50vh; padding: 1rem 0.4rem; }
+  .hero__eyebrow { font-size: 0.72rem; }
+  .hero__title { font-size: 1.5rem; }
 
   .services-section--cards { padding: 1rem 0.4rem; margin-top: 1rem; margin-bottom: 1rem; }
 
