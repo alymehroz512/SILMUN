@@ -118,7 +118,7 @@ function Home() {
     },
   };
   const itemVariants = {
-    hidden: { opacity: 0, scale: 0.86, filter: "blur(4px)" },
+    hidden: { opacity: 0, scale: 0.86 },
     visible: {
       opacity: 1,
       scale: 1,
@@ -127,7 +127,7 @@ function Home() {
     },
   };
   const heroVariants = {
-    hidden: { opacity: 0, scale: 0.9, filter: "blur(6px)" },
+    hidden: { opacity: 0, scale: 0.9 },
     visible: {
       opacity: 1,
       scale: 1,
