@@ -27,13 +27,14 @@ import Country5 from "../assets/home/Country5.png";
 import Country6 from "../assets/home/Country6.png";
 
 /* ===== SERVICES ICONS ===== */
-import SF from "../assets/home/SF.png";
+import SF from "../assets/home/SF.svg";
 import Figma from "../assets/home/Figma.png";
 import SN from "../assets/home/SN.png";
 import Net from "../assets/home/Net.png";
-import Dops from "../assets/home/Dops.png";
+import Dops from "../assets/home/DevOps.png";
 import AI from "../assets/home/AI.png";
 import Ecom from "../assets/home/Ecom.png";
+import MERN from "../assets/home/MERN.png";
 
 function Home() {
   const presence = [
@@ -99,12 +100,13 @@ function Home() {
   /* ===== SERVICES (logo ticker) ===== */
   const services = [
     { name: "Salesforce", img: SF, to: "/services/salesforce-services" },
-    { name: "UI/UX (Figma)", img: Figma, to: "/services/uiux-services" },
+    { name: "UI / UX", img: Figma, to: "/services/uiux-services" },
     { name: "ServiceNow", img: SN, to: "/services/servicenow-services" },
     { name: ".NET", img: Net, to: "/services/netdev-services" },
     { name: "DevOps", img: Dops, to: "/services/devops-services" },
-    { name: "AI/ML", img: AI, to: "/services/ai-services" },
+    { name: "AI / ML", img: AI, to: "/services/ai-services" },
     { name: "E-commerce", img: Ecom, to: "/services/ecom-services" },
+    { name: "MERN Stack", img: MERN, to: "/services/stack-services" }
   ];
 
   // ===== Anim variants
@@ -353,7 +355,7 @@ function Home() {
                     {[...services, ...services].map((svc, i) => (
                       <Link
                         to={svc.to}
-                        className="home-services__item mb-5"
+                        className="home-services__item mb-3"
                         key={i}
                         aria-label={svc.name}
                       >
